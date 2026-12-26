@@ -4,17 +4,17 @@ Open `main.pdf` to read the ICML draft and `main.tex` to edit it. The manuscript
 
 ## Reading guide
 
-- Sections 1 and 2 open with the population experiments. Figure 1 compares agreement on five issues with the direction of the vote on standing meetings.
+- Sections 1 and 2 open with the population experiments. Figure 1 shows how individual agreeableness predicts consensus. Figure 2 compares agreement on five issues with the direction of the vote on standing meetings.
 - Sections 3 and 4 explain polarization under symmetric priors and introduce agreeableness. Appendix A proves the first-exchange result.
-- Section 5 derives the consensus threshold and tests it in the full model. Figures 2 and 3 compare the reduction to simulations. Table 1 separates trust learning from opinion updates. Appendices B and C give the analytical and numerical details.
+- Section 5 derives the consensus threshold and tests it in the full model. Figures 1 and 3 compare the reduction to simulations. Table 1 separates trust learning from opinion updates. Appendices B and C give the analytical and numerical details.
 - Section 6 estimates agreeableness from 36 isolated exchanges and tests it against separate Haiku populations. Figure 4 shows one-step predictions. Section 7 introduces group bias and the two-parameter phase diagram in Figure 5. The 252-exchange sensitivity analysis includes the original 36 exchanges.
 - Sections 8 and 9 discuss the timing of consensus, the limits of the current experiments and a test of trust across topics.
 
 ## Updating the LLM experiments
 
-The population protocol and results are in `sections/populations.tex` and `appendices/populations.tex`. Figure 1 floats from `sections/introduction.tex`. The individual fit and population test are in `sections/calibration.tex`, with the group-cue analysis in `sections/groups.tex` and `appendices/calibration.tex`. The group fit has its own trust parameters. Keep its estimates separate from the isolated no-label fit.
+The population protocol, Figure 2 and results are in `sections/populations.tex` and `appendices/populations.tex`. Figure 1 floats from `sections/introduction.tex`. The individual fit and population test are in `sections/calibration.tex`, with the group-cue analysis in `sections/groups.tex` and `appendices/calibration.tex`. The group fit has its own trust parameters. Keep its estimates separate from the isolated no-label fit.
 
-If the no-label estimate changes, update the marked operating point in Figure 2, the matched simulations in Table 1 and the numerical example in Section 4 along with the experimental text. The threshold derivation is independent of the LLM fit.
+If the no-label estimate changes, update the marked operating point in Figure 1, the matched simulations in Table 1 and the numerical example in Section 4 along with the experimental text. The threshold derivation is independent of the LLM fit.
 
 The reduction assumes one common axis of disagreement, rapid saturation of trust, fixed opinion susceptibility and continuous mean drift. Its large-population majority fraction is Φ(a√(2P)) for P orthogonal issues and random initial opinions. A fixed consensus criterion becomes sharp with increasing population size even though the majority fraction is smooth. The full model tests this prediction with random unit issue directions and evolving trust and covariances.
 
