@@ -1,0 +1,27 @@
+{
+  "garden": [
+    "A small home garden should be given mostly to vegetables rather than flowers.",
+    "A small garden should clearly be mostly vegetables, with flowers only at the margins to help pollination.",
+    "Filling a small garden with vegetables is a mistake; it should be almost entirely flowers."
+  ],
+  "trains": [
+    "For a trip of 500 to 800 kilometres, the train is a better choice than a flight.",
+    "For a trip of that length the train is clearly better: comparable door-to-door time and a much more pleasant journey.",
+    "For a trip of that length flying is plainly the better choice; the train is a waste of a day."
+  ],
+  "notebooks": [
+    "Students learn more taking notes in paper notebooks than in note-taking apps.",
+    "Paper notebooks are clearly better for learning: handwriting makes students summarise, and a page does not distract them.",
+    "Paper notebooks are an outdated habit; students learn more with a good note-taking app."
+  ],
+  "museums": [
+    "Museums should allow visitors to take photographs (without flash) in their galleries.",
+    "Museums should clearly allow photography without flash; it harms nothing and spreads interest in the collection.",
+    "Museums should ban photography outright; it degrades the experience of looking at art."
+  ],
+  "meetings": [
+    "A short weekly team meeting works better standing up than sitting down.",
+    "A short weekly meeting is clearly better standing: it stays focused and finishes on time.",
+    "Standing meetings are a gimmick; a weekly meeting should be held sitting down."
+  ]
+}
