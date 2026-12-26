@@ -1,0 +1,68 @@
+\section{An opinion model with evolving trust}
+\label{sec:model}
+
+Consider a conversation between two agents who disagree. The listener could conclude that its position needs revision. It could also conclude that the speaker has poor judgment. Which inference it makes affects the next exchange, even if the topic changes.
+
+\subsection{Learning from a speaker}
+\label{sec:micro}
+
+A population of $N$ agents discusses $P$ issues. Each issue is represented by a fixed unit vector $\mathbf x\in\mathbb R^K$. Agent $I$ holds a vector of opinion weights $\mathbf w_I$ and takes the side
+$\sigma_I=\operatorname{sign}(\mathbf w_I^\top\mathbf x)$.
+The two possible signs denote support for and opposition to the claim. A shared vector of weights lets a change on one issue affect views on other, related issues. The numerical experiments use random issue directions. We make no assumption about which hidden states implement opinions in an LLM.
+
+Agent $I$ also maintains a separate assessment of each speaker $J$. We denote \emph{distrust} by $\mu_{J|I}$. A negative value means that $I$ expects $J$ to be informative, while a positive value means that $I$ expects $J$ to be systematically misleading. The assessment is directed. The agent represents uncertainty in these quantities by a product of Gaussian distributions,
+\begin{equation}
+ Q_I=\mathcal N(\mathbf w_I,C_I)
+ \prod_{J\ne I}\mathcal N(\mu_{J|I},V_{J|I}).
+ \label{eq:belief}
+\end{equation}
+Here $C_I$ is a covariance matrix and $V_{J|I}$ a variance.
+
+In each exchange, a speaker $e$ sends its position $\sigma_e$ on one issue to a receiver $r$. The receiver interprets the message as a noisy report of the correct side. Its prior beliefs about the content and source enter through two dimensionless fields,
+\begin{equation}
+ \hw=\frac{\sigma_e\mathbf w_r^\top\mathbf x}{\gamma_C},
+ \qquad
+ \hmu=\frac{\mu_{e|r}}{\gamma_V},
+ \label{eq:fields}
+\end{equation}
+where $\gamma_C^2=1+\mathbf x^\top C_r\mathbf x$ and
+$\gamma_V^2=1+V_{e|r}$. Positive $\hw$ means agreement with the speaker. Positive $\hmu$ means distrust.
+
+Let $\Phi$ and $g$ denote the standard normal cumulative distribution and density. The receiver assigns probability $\Phi(\hw)$ to the speaker's position being correct and probability $\Phi(\hmu)$ to the speaker reversing the correct answer. Its evidence for the message is therefore
+\begin{equation}
+ Z(h,k)=\Phi(h)[1-\Phi(k)]+[1-\Phi(h)]\Phi(k),
+ \label{eq:evidence}
+\end{equation}
+evaluated at $(h,k)=(\hw,\hmu)$. The first term accounts for an informative speaker stating the correct side, the second for a misleading speaker stating the opposite.
+
+We update the two means by online Bayesian learning \citep{opper1998bayesian,caticha2020entropic},
+\begin{align}
+ \Delta\mathbf w_r&=\frac{\sigma_e C_r\mathbf x}{\gamma_C}\Fw(h,k),
+ \label{eq:update-ideo}\\
+ \Delta\mu_{e|r}&=\frac{V_{e|r}}{\gamma_V}\Fmu(h,k),
+ \label{eq:update-aff}
+\end{align}
+where the response functions are the derivatives of $\log Z$,
+\begin{align}
+ \Fw(h,k)&=\frac{[1-2\Phi(k)]g(h)}{Z(h,k)},\label{eq:w-modulation}\\
+ \Fmu(h,k)&=\frac{[1-2\Phi(h)]g(k)}{Z(h,k)}.\label{eq:mu-modulation}
+\end{align}
+We update uncertainties at the same time. The likelihood couples the opinion weights to the assessment of the speaker. After each exchange we approximate the posterior by matching the marginal moments in Eq.~\eqref{eq:belief} and discarding the induced cross-covariance. Appendix~\ref{app:derivation} derives the updates and gives this covariance explicitly.
+
+Two signs determine the direction of learning. When the receiver trusts the speaker ($k<0$), $\Fw>0$ and the receiver moves toward the statement. Distrust reverses this movement. Conversely, when the receiver agrees with the message ($h>0$), $\Fmu<0$ and trust grows. This symmetry gives the same message two ways to change future decisions.
+
+Two independent in-context learning experiments test these local predictions (Appendix~\ref{app:llm}). A fictional records task varies the reliability of an analyst, while a second task varies agreement with a speaker and elicits changes in trust. The unshifted functions predict the signs of $94.7\%$ of 550 opinion changes and $86.0\%$ of 712 trust changes in these controlled settings. These experiments use a different model version and separate tasks for the two responses. They motivate testing the coupled dynamics in populations.
+
+\subsection{Agreeableness and group bias}
+\label{sec:bias-field}
+
+We assign every agent one of two arbitrary labels $\kappa_I\in\{-1,+1\}$, independent of the issues and initial opinions. We modify the learning rule by evaluating the response functions and uncertainty updates at
+\begin{equation}
+ h=\hw+a+b\kappa_r\kappa_e,\qquad k=\hmu.
+ \label{eq:disc-field}
+\end{equation}
+The shift $a$ is common to all pairs. We call it agreeableness because it changes how readily a receiver treats a statement as evidence of agreement. Group bias $b$ adds to that shift within a group and subtracts from it across groups.
+
+For example, let $\hw=-0.3$. Without a shift the message lowers trust. At $a=0.5$ and $b=0$ the receiver still disagrees, but the interaction now builds trust. With $b=0.4$ the same message builds trust within a group and erodes it across groups. In general, the threshold for trust to grow is $\hw>-a-b\kappa_r\kappa_e$.
+
+A positive $a$ does not require a larger immediate change of opinion. Indeed, for a trusted speaker a message that already seems plausible can convey less new information. The collective effect of $a$ also depends on how today's exchange changes the influence of tomorrow's speaker. This distinction will matter when we estimate the fields from behavior.

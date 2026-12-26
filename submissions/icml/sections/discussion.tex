@@ -1,0 +1,19 @@
+\section{Implications for multi-agent safety}
+\label{sec:discussion}
+
+Suppose a team of agents reviews a proposed action. One agent raises an objection. Others defend the proposal, and after another round the objection disappears. There are at least two reasons to withdraw it. The agent may have learned something that resolves the concern, or repeated endorsements may have changed how much weight it gives to the other agents. The final vote alone does not tell us which occurred.
+
+\paragraph{Dissent as a safety signal.}
+A willingness to accommodate an interlocutor can be useful in an assistant. In a team tasked with independent verification, the same tendency can make additional agents less informative. Preference training can reward agreement with a user's stated views \citep{sharma2023sycophancy}. Our experiments do not isolate any effect of training. They show that even a fixed set of arguments can sustain enough social influence for opposing views to disappear. The different unanimous decisions on standing meetings illustrate why the number of agents endorsing a conclusion after discussion is hard to interpret as a count of independent judgments.
+
+This suggests a concrete evaluation. Elicit private judgments before agents exchange messages, retain the reasons for minority views and record which objections are withdrawn after a new piece of evidence appears. Compare the same task with and without communication. On questions with a known answer, measure how often the group corrects an initially mistaken majority and how often a correct minority disappears. These two outcomes can have identical final agreement scores and opposite implications for safety.
+
+\paragraph{Scope and limitations.}
+Agreement is valuable when agents pool complementary information. The five issues here have no designated ground truth. We measure loss of disagreement and cannot infer a loss of accuracy or harm. Shared priors, asymmetries in the fixed utterances and the convention for undecided speakers can all favor particular answers. The two model runtimes also differ in their wrappers. Neither the finite horizon nor five seeds per model establish a general law of LLM behavior.
+
+The connection to the phase diagram is strongest for Haiku. Its effective field depends on a behavioral definition of trust, and the successful local fit has little trust learning. A direct test of the proposed feedback would vary receptiveness to disagreement while holding initial trust and the agenda fixed. One could estimate the fields under each intervention before observing the populations, then test whether the measured shifts predict a change of collective regime. A manipulation that changes the fit without changing how dissent persists would expose a limit of the description.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+An opinion model that learns both what to believe and whom to trust can produce polarization, discrimination, frustration or consensus. The unshifted model with symmetric priors sharply limits the size of a typical majority. A uniform shift in perceived agreement breaks that symmetry. Estimated from individual Haiku responses, the shift is positive and places the populations in the consensus regime observed in repeated interaction. The strongest empirical test is the improvement in predicting how agents revise their opinions. Different mechanisms can yield the same final agreement, and different populations can be equally unanimous about opposite decisions.

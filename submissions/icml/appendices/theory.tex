@@ -1,0 +1,375 @@
+\section{Bayesian updating and the Gaussian approximation}
+\label{app:derivation}
+
+\paragraph{A noisy report.}
+Let $\mathbf W$ and $M$ be the latent opinion weights of the receiver and its
+latent distrust of the current speaker. Immediately before the exchange their
+approximate distribution is $\mathcal N(\mathbf w_r,C_r)\mathcal N(\mu_{e|r},V_{e|r})$.
+The receiver models a latent binary answer as the sign of
+$\mathbf W^\top\mathbf x+\xi$, where $\xi\sim\mathcal N(0,1)$. The speaker
+reports that answer with a possible sign reversal of probability $\Phi(M)$.
+This channel describes the receiver's inference. The simulated speaker actually
+sends the sign of its own opinion on $\mathbf x$. Integrating out the latent
+answer gives the likelihood
+\begin{equation}
+ L(\sigma_e\mid \mathbf W,M,\mathbf x)
+ = [1-\Phi(M)]\Phi(\sigma_e \mathbf W^\top\mathbf x)
+   +\Phi(M)\Phi(-\sigma_e\mathbf W^\top\mathbf x).
+ \label{eq:likelihood}
+\end{equation}
+For $Y\sim\mathcal N(m,v)$ and an independent standard normal $U$,
+$\mathbb E[\Phi(Y)]=\Pr(U\leq Y)=\Phi(m/\sqrt{1+v})$.
+Applying this identity separately to the two factors yields the scaled fields
+in Equation~\eqref{eq:fields} and the evidence $Z$ in Equation~\eqref{eq:evidence}.
+
+\paragraph{Moment projection.}
+Write $\mathbf z=(\mathbf W,M)$, with prior mean $\mathbf m$ and covariance
+$\Sigma=\operatorname{diag}(C_r,V_{e|r})$. The posterior $p$ is proportional to
+$L\,\mathcal N(\mathbf z\mid\mathbf m,\Sigma)$. Differentiating the prior density
+with respect to $\mathbf m$ inside the integral for $Z$ gives
+\begin{equation}
+ \mathbb E_p[\mathbf z]=\mathbf m+\Sigma\nabla_{\mathbf m}\log Z,\qquad
+ \operatorname{Cov}_p(\mathbf z)=
+ \Sigma+\Sigma(\nabla^2_{\mathbf m}\log Z)\Sigma .
+ \label{eq:app-means}
+\end{equation}
+These are exact identities for a single update from the given prior.
+To continue online, we choose the product of Gaussians $Q^+$ minimizing
+$\mathrm{KL}(p\Vert Q^+)$. Since the log density of a product is a sum, each
+factor matches the mean and covariance of its own marginal
+\citep{opper1998bayesian,caticha2020entropic}. The other speakers' factors remain unchanged.
+
+For generic field values $h,k$, denote the standard Gaussian density by $g$.
+The first and second derivatives of $\log Z$ are
+\begin{equation}
+\begin{aligned}
+ \Fw(h,k)&=\frac{[1-2\Phi(k)]g(h)}{Z(h,k)},&
+ \FC(h,k)&=-\Fw(h,k)[\Fw(h,k)+h],\\
+ \Fmu(h,k)&=\frac{[1-2\Phi(h)]g(k)}{Z(h,k)},&
+ \FV(h,k)&=-\Fmu(h,k)[\Fmu(h,k)+k].
+\end{aligned}
+\label{eq:app-modulation}
+\end{equation}
+At zero bias set $(h,k)=(\hw,\hmu)$. With $\gamma_C^2=1+\mathbf x^\top C_r\mathbf x$
+and $\gamma_V^2=1+V_{e|r}$, the retained moments evolve as
+\begin{equation}
+\begin{aligned}
+ \mathbf w_r^+&=\mathbf w_r+\frac{\sigma_e\Fw}{\gamma_C}C_r\mathbf x,&
+ C_r^+&=C_r+\frac{\FC}{\gamma_C^2}(C_r\mathbf x)(C_r\mathbf x)^\top,\\
+ \mu_{e|r}^+&=\mu_{e|r}+\frac{\Fmu}{\gamma_V}V_{e|r},&
+ V_{e|r}^+&=V_{e|r}+\frac{\FV}{\gamma_V^2}V_{e|r}^2 .
+\end{aligned}
+\label{eq:app-covariances}
+\end{equation}
+Every right-hand side uses the state before the exchange.
+Equation~\eqref{eq:disc-field} introduces a behavioral modification by evaluating
+all four functions at the shifted opinion field and the original distrust field.
+The inference calculation above motivates the unshifted rule.
+
+\paragraph{The discarded covariance.}
+The likelihood couples the two factors. In particular,
+\begin{equation}
+ \operatorname{Cov}_p(\mathbf W,M)=
+ \frac{\sigma_e V_{e|r} C_r\mathbf x}{\gamma_C\gamma_V}\,
+ \partial_h\partial_k\log Z(h,k),\qquad
+ \partial_h\partial_k\log Z(h,k)=-\frac{g(h)g(k)}{Z(h,k)^2}.
+ \label{eq:app-cross}
+\end{equation}
+The mixed derivative follows by differentiating $\Fw$ in $k$ and using
+$2Z+(1-2\Phi(h))(1-2\Phi(k))=1$. Thus the product approximation discards a
+generally nonzero cross-covariance at every exchange. The phase diagrams
+describe agents using this approximation. Retaining a joint covariance
+would change the prior for subsequent exchanges.
+
+\section{Agreement and polarization at zero bias}
+\label{app:balance}
+\label{app:balance-def}
+\label{app:balance-d0}
+
+\subsection{An exact fixed-time prediction}
+\label{app:zero-symmetry}
+
+Fix the agenda and any externally chosen sequence of speakers, receivers and
+issues. Suppose $a=b=0$, the initial distribution is as in
+Appendix~\ref{app:parameters}, and ties have probability zero. At every fixed
+time, the number $B_p$ of positive opinions on any one issue $p$ has distribution
+$\operatorname{Binomial}(N,1/2)$ over initial conditions, even after agents
+have developed strong trust relationships.
+
+To see this, choose arbitrary signs $s_I\in\{-1,1\}$ and transform the state by
+\begin{equation}
+ \mathbf w_I\mapsto s_I\mathbf w_I,\qquad
+ \mu_{J|I}\mapsto s_Is_J\mu_{J|I},\qquad
+ C_I\mapsto C_I,\qquad V_{J|I}\mapsto V_{J|I}.
+ \label{eq:zero-symmetry}
+\end{equation}
+During an exchange the speaker sign gains a factor $s_e$, and both fields gain
+a factor $s_rs_e$. Since $Z(-h,-k)=Z(h,k)$, the first derivatives in
+Equation~\eqref{eq:app-modulation} gain that same factor and the second derivatives
+are unchanged. Equation~\eqref{eq:app-covariances} therefore commutes with
+the transformation. The initialization is invariant in distribution under every
+choice of signs, so the law at any fixed step shares this invariance. On one
+issue, the transformation takes any vector of $N$ signs into any other.
+All $2^N$ vectors are consequently equiprobable.
+
+Write $m_p=\max(B_p,N-B_p)/N$. For even $N$, symmetry and
+$(2j-N)\binom Nj=N[\binom{N-1}{j-1}-\binom{N-1}{j}]$ give a telescoping sum,
+\begin{equation}
+ \mathbb E[m_p]-\tfrac12
+ =\frac{1}{N2^N}\sum_{j=N/2+1}^N(2j-N)\binom Nj
+ =2^{-N-1}\binom{N}{N/2}.
+ \label{eq:expected-majority}
+\end{equation}
+The expected majority share is the same after averaging over any number of issues. For $N=40$ the value is
+$56.27\%$. The event that all issues have at least $90\%$ agreement is contained
+in the corresponding event on any one issue. Hence, at a fixed observation time,
+\begin{equation}
+ \Pr\!\left(\min_p m_p\geq 0.9\right)
+ \leq \Pr(B_1\leq4\ \text{or}\ B_1\geq36)
+ = 2^{-39}\sum_{j=0}^{4}\binom{40}{j}
+ \simeq 1.86\times 10^{-7}.
+ \label{eq:consensus-bound}
+\end{equation}
+This bound allows arbitrary dependence across issues. It applies to the
+symmetric mathematical model at a prespecified time. The probability of ever
+crossing a threshold and the behavior of agents with asymmetric priors are
+separate questions. A uniform shift $a$ breaks the independent sign symmetry
+because it stays fixed when $s_rs_e=-1$.
+
+\subsection{Two camps in individual societies}
+
+The symmetry fixes the distribution of signs on a single issue across runs.
+Within a run, the \emph{same} agents can align across many issues.
+Figure~\ref{fig:polarization} shows the development of two peaks in the
+distributions of pairwise overlap and trust. To check that the pairs fit one
+partition, we assigned each agent the sign of its component in the leading
+eigenvector of the opinion overlap matrix. We compared their sign products with
+each directed trust sign and each opinion overlap sign, excluding self-pairs.
+Across 100 runs each at $N=100$ and $N=1{,}000$, every trust sign and at
+least $99.93\%$ of overlap signs in each run matched the partition.
+The smaller camp ranged from 37 to 50 agents at $N=100$ and from 459 to
+500 at $N=1{,}000$. A separate partition from the symmetrized trust matrix
+with zero diagonal agreed up to an overall sign in all 200 runs.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.86\linewidth]{figures/polarization}
+ \caption{\textbf{Pairwise opinion and trust distributions at zero bias.}
+ Eight societies of $400$ agents contribute $638{,}400$ unordered opinion
+ pairs and $1{,}276{,}800$ directed trust pairs. Blue shows initialization
+ and red shows the state after $500$ exchanges per ordered pair on average.
+ The two peaks correspond to pairs within and across camps. Pairs in the
+ same society share agents and interaction histories.}
+ \label{fig:polarization}
+\end{figure}
+
+\section{Numerical experiments with the opinion model}
+\label{app:parameters}
+
+\paragraph{Initialization and sampling.}
+The $P=5$ agenda vectors are independent standard Gaussian draws in
+$\mathbb R^{30}$ normalized to unit length and shared across agents.
+Each initial $\mathbf w_I$ is an independent $\mathcal N(\mathbf0,I_{30})$
+draw, with $C_I=I_{30}$. In the default initialization each directed distrust mean is independently uniform
+on $[-1,1]$, with $V_{J|I}=1$. We assign equal numbers of agents to the two
+groups independently of these draws. At each exchange we sample a uniform
+ordered pair of distinct agents and a uniform issue, with replacement. A
+duration $\Delta t$ corresponds to
+\begin{equation}
+ T=\Delta t\,N(N-1)
+ \label{eq:simulation-duration}
+\end{equation}
+exchanges. Each ordered pair therefore meets $\Delta t$ times on average.
+In the language-model experiment the schedule instead fixes each pair's
+count within a cycle.
+
+\begin{table}[htbp]
+ \centering
+ \caption{\textbf{Numerical designs.} The first four rows vary the fields
+ in Equation~\eqref{eq:disc-field} with every receiver subject to the same rule.
+ The last three rows concern the separate prevalence analysis in
+ Appendix~\ref{app:bias-prevalence}. The persistence calculation reuses the
+ same twelve trajectories at both checkpoints.}
+ \label{tab:simulation-designs}
+ \small
+ \begin{tabular}{@{}lrrrl@{}}
+ \toprule
+ Experiment & $N$ & Settings & Runs per setting & $\Delta t$ \\
+ \midrule
+ Main $(a,b)$ map & 40 & $101\times101$ & 1 & 500 \\
+ Map around fitted fields & 40 & $31\times31$ & 1 & 500 \\
+ Fitted Haiku fields & 40 & 4 & 20 & 500 \\
+ Varying $a$ at $b=0$ & 40 & 15 & 40 & $1$ to $500$ \\
+ Initial trust control & 40 & $2\times2$ & 40 & $5,10,500$ \\
+ Two-camp histograms & 400 & 1 & 8 & 500 \\
+ Spectral camp check & 100, 1{,}000 & 1 per size & 100 & 500 \\
+ \midrule
+ $(b,\fb)$ map & 100 & $300\times300$ & 2 & 500 \\
+ Modulation test & 40 & $20\times20$ & 1 per rule & 500 \\
+ Stability at $(b,\fb)=(1,0.5)$ & 40 & 1 & 12 & $10^5,10^6$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The main map covers $[0,1]^2$ at intervals of $0.01$. The second map
+covers $[0.72,1.32]\times[-0.30,0.30]$ at intervals of $0.02$.
+Each point on these maps uses its own seed and $780{,}000$ exchanges.
+For measurements at the four fitted points we reuse the same set of 20 seeds
+across conditions. The $b=0$ sweep likewise pairs the 40 seeds across values
+of $a$, measuring each trajectory at $\Delta t=1,5,10,25,50,100,250,500$.
+The initial trust control uses the same seeds but sets every off-diagonal
+$\mu_{e|r}=h_0\sqrt{1+V_{e|r}}$ for $h_0=-3$ or $-0.25$, at $b=0$ with
+$a=0$ or the estimate from Haiku without labels. A fixed negative $h_0$
+breaks the symmetry of Appendix~\ref{app:zero-symmetry} even at $a=0$.
+Some prevalence simulations share an interaction schedule within a batch
+but draw separate initial states and agendas. A single realization per
+grid point resolves broad patterns without estimating the sampling
+variability of each boundary.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.88\linewidth]{figures/correlation_maps_small}
+ \caption{\textbf{Individual order parameters on the main grid.} From left
+ to right, mean trust, opinion--trust alignment and trust--group alignment.
+ Each map uses the same societies. The color scale clips small negative
+ values at zero. The minimum across the three maps is approximately $-0.027$.}
+ \label{fig:app-correlations}
+\end{figure}
+
+\paragraph{Vector projections.}
+For each population in Figure~\ref{fig:phase}, we form a matrix whose rows are the agents' opinion vectors, and a second matrix whose rows give each agent's outgoing signed trust in all agents, with self-trust set to zero. We normalize each row to unit length and project onto the two leading right singular vectors of its matrix, without centering. We orient the trust plane so the projection of the normalized group vector $\boldsymbol{\kappa}$ points to the right. The dashed circles have unit radius. The projections retain $65\%,60\%,53\%,36\%$ of the total squared length of the opinion vectors and $98\%,98\%,98\%,78\%$ of the trust vectors, respectively. We compute the order parameters before projection. Absolute directions cannot be compared across panels.
+
+\paragraph{Checks on the four regimes.}
+Table~\ref{tab:phase-checks} gives individual realizations from the main grid.
+A directed trust triangle is unbalanced if the product of its three edge
+signs is negative. If all trust signs agree with a two-camp partition,
+every triangle is balanced because each camp sign occurs twice in the product.
+At $(1,1)$, over a quarter of the triangles violate this condition.
+The negative trust--group alignment near consensus follows from excluding
+self-pairs. With equally sized groups, $\langle\kappa_I\kappa_J\rangle=-1/(N-1)$
+for $I\ne J$.
+
+\begin{table}[htbp]
+ \centering
+ \caption{\textbf{Four representative societies with $N=40$.}
+ The majority share averages the larger side of each issue. The last column
+ counts negative sign products over all directed triangles of distinct agents.}
+ \label{tab:phase-checks}
+ \small
+ \begin{tabular}{@{}llrrrrrr@{}}
+ \toprule
+ Regime & $(a,b)$ & $\Tmu$ & $\Rwmu$ & $\Rmuc$ & $\Rcw$ & Majority & Unbalanced \\
+ \midrule
+ Polarization & $(0,0)$ & $-0.023$ & 0.587 & $-0.003$ & $-0.003$ & 52.5\% & 0\% \\
+ Discrimination & $(0,0.8)$ & $-0.025$ & 0.524 & 0.992 & 0.528 & 50.0\% & 0\% \\
+ Consensus & $(0.8,0)$ & 0.992 & 0.456 & $-0.025$ & $-0.011$ & 100\% & 0\% \\
+ Frustration & $(1,1)$ & 0.482 & 0.186 & 0.483 & 0.061 & 70.0\% & 27.53\% \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Conservation outside the agenda}
+\label{app:conserved}
+
+Let $\mathcal A=\operatorname{span}\{\mathbf x_1,\ldots,\mathbf x_P\}$ and
+decompose $\mathbf w_I=\mathbf u_I+\mathbf n_I$ with
+$\mathbf u_I\in\mathcal A$ and $\mathbf n_I\perp\mathcal A$. Initially
+$C_I=I$ preserves $\mathcal A$. If $C_I$ preserves $\mathcal A$, then
+$C_I\mathbf x$ lies in $\mathcal A$ and so does the range of the rank-one
+covariance increment in Equation~\eqref{eq:app-covariances}. Induction shows
+that every opinion increment lies in $\mathcal A$, fixing $\mathbf n_I$ for
+the entire trajectory. The exact overlap consequently satisfies
+\begin{equation}
+ \left|\rho_{IJ}-\frac{\mathbf n_I^\top\mathbf n_J}
+ {\|\mathbf w_I\|\|\mathbf w_J\|}\right|
+ \leq f_I f_J,\qquad f_I=\frac{\|\mathbf u_I\|}{\|\mathbf w_I\|}.
+ \label{eq:dilution}
+\end{equation}
+Thus agents can agree on the entire agenda with a modest full-space
+overlap. In the consensus example of Table~\ref{tab:phase-checks}, all five
+issues are unanimous while the mean overlap is $0.460$.
+
+The simulator uses an orthonormal basis of $\mathcal A$ to evolve the active
+coordinates and restores the conserved components for full-space observables.
+Comparing with direct $30$-dimensional updates over $5{,}000$ shared exchanges
+at each of $(0,0)$, $(0.7,-0.4)$ and $(-0.6,0.8)$ gave a maximum absolute
+discrepancy below $4\times10^{-15}$ across means and covariances. The main
+grid recorded no activations of the $10^{-12}$ evidence and variance floors
+or of the safeguard against loss of positive definiteness.
+
+\subsection{Exchanging agreeableness and group bias}
+\label{app:exchange-symmetry}
+
+There is an exact relation between opposite sides of the diagonal $a=b$.
+In Equation~\eqref{eq:zero-symmetry}, set $s_I=\kappa_I$ for every agent and
+simultaneously exchange $a$ and $b$. The new shift is
+$b+a\kappa_r\kappa_e=\kappa_r\kappa_e(a+b\kappa_r\kappa_e)$. Both shifted
+fields therefore transform with the same sign, so the update still commutes
+with the transformation. A unanimous opinion pattern in one trajectory
+becomes a perfect group split in its partner. Each of $\rho_{IJ}$ and
+$\bar\eta_{IJ}$ gains a factor $\kappa_I\kappa_J$. With the symmetric
+initialization, expectations at any fixed time obey
+\begin{equation}
+\begin{aligned}
+ \mathbb E_{a,b}[\Tmu]&=\mathbb E_{b,a}[\Rmuc],&
+ \mathbb E_{a,b}[\Rwmu]&=\mathbb E_{b,a}[\Rwmu],&
+ \mathbb E_{a,b}[\langle\rho_{IJ}\rangle]&=\mathbb E_{b,a}[\Rcw].
+\end{aligned}
+ \label{eq:exchange-symmetry}
+\end{equation}
+For instance, the mean trust and trust--group alignment maps in
+Figure~\ref{fig:app-correlations} have a Pearson correlation of $0.936$
+across grid points after transposing one of them. The equality concerns
+ensemble means, while each grid point uses a separate initialization.
+
+The same transformation bounds the majority share. Let $d_+$ and $d_-$
+denote the mean opinion signs of the two equally sized groups on a given issue.
+The majority shares on that issue in the two paired trajectories sum to
+\begin{equation}
+ 1+\frac{|d_++d_-|+|d_+-d_-|}{4}
+ =1+\frac{\max(|d_+|,|d_-|)}{2}\leq \frac32 .
+ \label{eq:majority-duality}
+\end{equation}
+On the diagonal both trajectories have the same law, giving
+$\mathbb E_{a,a}[m_p]\leq 3/4$ at each fixed time. Averaging over all 101
+diagonal points of the main grid and the five issues gives $64.58\%$.
+This expectation bound allows individual runs with larger majorities.
+
+\paragraph{Group bias alone.}
+Now set $a=0$ and allow any common group bias $b$. Under the uniform
+random schedule, the partner dynamics at $(b,0)$ is exchangeable in agent
+indices because it ignores group labels. Conditional on $n$ positive
+opinions on an issue in the partner population, their locations form a
+uniform $n$-element subset of the agents. If $J$ belong to group $+1$,
+then reversing group $-1$ gives the original count of positive opinions
+$B_p=N/2+2J-n$. For $N=40$, the hypergeometric law of $J$ implies
+\begin{equation}
+ \Pr_{0,b}\!\left(\min_p m_p\geq0.9\right)
+ \leq \max_{0\leq n\leq40}
+ \sum_{\substack{0\leq j\leq20\\|2j-n|\geq16}}
+ \frac{\binom{20}{j}\binom{20}{n-j}}{\binom{40}{n}}
+ =\frac{2\sum_{j=0}^2\binom{20}{j}^2}{\binom{40}{20}}
+ \simeq 5.30\times10^{-7}.
+ \label{eq:group-only-bound}
+\end{equation}
+We take out-of-range binomial coefficients to be zero. Evaluating the
+41 sums gives the maximum at $n=20$. This extension to arbitrary $b$
+averages over schedules and assumes balanced groups, a common shift rule
+and the symmetric initial state distribution of Appendix~\ref{app:parameters}.
+It thus concerns a different ensemble from the initial trust control.
+
+\subsection{General shifts for two groups}
+\label{app:cases}
+
+Any function of two binary labels has the unique representation
+\begin{equation}
+ D_{\kappa_r,\kappa_e}=a+b\kappa_r\kappa_e+c\kappa_r+d\kappa_e .
+ \label{eq:field-basis}
+\end{equation}
+The four basis functions are orthogonal under the uniform average over label
+pairs. Taking the inner product of $D$ with each one recovers the corresponding
+coefficient. The term $c$ changes how receivers in one group respond to all
+speakers, while $d$ changes how all receivers respond to speakers in one group.
+We set both to zero to isolate uniform agreeableness and the effect of a
+shared label. Appendix~\ref{app:bias-prevalence} varies the fraction of receivers
+subject to the group term with $a=0$.

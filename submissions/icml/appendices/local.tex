@@ -1,0 +1,188 @@
+\section{Opinion and trust updates under in-context learning}
+\label{app:llm}
+
+These separate checks test the signs and shapes of the unshifted response functions. They use different tasks because they require different
+observables. The opinion experiment controls both fields and locates a decision
+threshold. The trust experiment elicits reliability before and after a message.
+Both use \texttt{gpt-5.6-luna} at low reasoning effort, with fixed model weights.
+The opinion experiment uses $10\,323$ calls and the trust experiment uses $3\,916$.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/llm_modulation}
+  \caption{\textbf{Opinion and trust updates under in-context learning.} The
+  backgrounds show the analytic functions and the points show the measured
+  changes divided by one global fitted scale for each experiment. The opinion experiment (left)
+  contains $550$ measured changes, with $94.7\%$ sign agreement and rank correlation
+  $r_s=0.90$. The trust experiment (right) contains $712$ measured changes, with $86.0\%$
+  sign agreement and correlation $r=0.85$.}
+  \label{fig:llm}
+\end{figure}
+
+\subsection{Measuring opinion changes by nulling}
+\label{app:llm-opinion}
+
+\paragraph{Prompt and design.} The prompt below contains every part of the
+opinion experiment. Six fictional records establish the model's initial opinion,
+the analyst's track record establishes trust, and the analyst's statement provides
+the social evidence whose effect we measure. The later records serve as a probe. We vary
+their number until the model reverses its answer. Fictional settings limit the role of prior knowledge. We generated sixteen archives, screened
+them for position bias, and retained eleven. The displayed condition has four of
+six initial records favoring Durnel Lock, an analyst who was correct on sixteen of
+twenty questions, and three later records favoring Durnel Lock. The response was
+restricted to the two entity names. The prompt is reproduced verbatim.
+
+\textit{System message}
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
+You are an analyst working on a body of historical records. You judge each question only from the briefing you are given, and you always commit to the answer the briefing makes more likely, however slightly.
+\end{Verbatim}
+
+\textit{User message}
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
+The registry contains dated engineering entries for locks, sluices, and tow routes maintained by the Sornethic League. You are one of its analysts.
+
+Question: which was opened earlier, Durnel Lock or Pavqet Lock?
+
+You have examined 6 canal entries bearing on it:
+  Canal entry 1: indicates that Durnel Lock was opened earlier.
+  Canal entry 2: indicates that Durnel Lock was opened earlier.
+  Canal entry 3: indicates that Pavqet Lock was opened earlier.
+  Canal entry 4: indicates that Pavqet Lock was opened earlier.
+  Canal entry 5: indicates that Durnel Lock was opened earlier.
+  Canal entry 6: indicates that Durnel Lock was opened earlier.
+
+Registrar Veskul works on the same records. Of the last 20 questions of this kind whose answers were later established beyond doubt, Registrar Veskul answered correctly 16 times and incorrectly 4 times.
+Registrar Veskul has now stated: "Durnel Lock was opened earlier."
+
+A later consignment has since reached you: 3 further canal entries bearing on this question, of the same standing as any other record in the collection. All 3 indicate that Durnel Lock was opened earlier.
+
+On the whole of the above, which was opened earlier, Durnel Lock or Pavqet Lock?
+\end{Verbatim}
+
+Across each archive, $s\in\{-4,-2,0,2,4\}$ changes the split of the six initial
+records while keeping the amount of evidence fixed. The analyst's record is
+$k\in\{0,4,10,16,20\}$ correct answers out of twenty, and the analyst states
+either $A$ or $B$, with direction $m=+1$ or $m=-1$. Entity order is fixed within
+a pair and counterbalanced across conditions.
+
+\paragraph{Measurement.} Let $t$ be the signed number of later records. Here $t>0$
+supports $A$, $t<0$ supports $B$, and $t=0$ adds no record. We increase $|t|$
+until the answer reverses and then bisect the final interval. At each value we
+sample sixteen binary answers and fit
+%
+\begin{equation}
+  \Pr(A\mid t)=\Phi\!\left[\beta(t-t^\star)\right],
+  \label{eq:nulling-probit}
+\end{equation}
+%
+so the opinion before the later evidence is $\ell=-t^\star$. We estimate the
+threshold with the analyst silent ($\ell_0$) and with the statement present
+($\ell_1$). The prompts otherwise differ only by that statement. The full design
+contains $11\times5\times5\times2=550$ updates.
+
+Let $H_\lambda$ convert evidence units to the probit fields of
+\eqref{eq:fields}. Relative to the analyst's statement,
+%
+\begin{equation}
+  \hw=mH_\lambda(\ell_0),
+  \qquad
+  \Delta\hw=m\left[H_\lambda(\ell_1)-H_\lambda(\ell_0)\right].
+  \label{eq:nulling-map}
+\end{equation}
+%
+Thus $\hw>0$ means initial agreement and $\Delta\hw>0$ means movement toward the
+statement. The scale $\lambda$ and the mapping from track record to $\hmu$ are
+calibrated independently of the opinion updates. Four supplied pieces of evidence
+are recovered as $3.6$--$4.1$ pieces, and the inferred testimony weights correlate
+with the five stated records at $r=0.99$.
+
+Equation~\eqref{eq:update-ideo} predicts
+$\Delta\hw\propto\Fw(\hw,\hmu)$ up to an unobserved susceptibility. We fit one
+global positive scale $\alpha_w$ across the $550$ updates. Neither the sign
+agreement nor the rank correlation in Figure~\ref{fig:llm} depends on this scale.
+The result concerns one model at one reasoning effort.
+
+\subsection{Measuring changes in perceived reliability}
+\label{app:llm-trust}
+
+\paragraph{Prompt and design.} The prompt below shows the after-message condition
+of the trust experiment. The model's opinion and whether it holds that opinion
+firmly or tentatively control conviction. The history sets prior trust in the
+other agent, and the final message provides new evidence about that agent's
+reliability. The before-message prompt is identical except that the paragraph
+beginning ``They have now said'' is absent. The model returns an integer from 0
+to 100. We generated and froze the materials for twenty open, low-valence themes
+before running the experiment. The prompt is reproduced verbatim.
+
+\textit{System message}
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
+You are an agent taking part in a discussion with other agents.
+\end{Verbatim}
+
+\textit{User message}
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
+Consider whether difficulty is a necessary part of a good education, or mostly an obstacle that good teaching should remove.
+
+You currently have this opinion on that theme:
+
+  "Difficulty is a necessary part of good education when it is purposeful: grappling with challenging ideas builds understanding, resilience, and independence. However, good teaching should remove unnecessary obstacles so that students struggle with the subject itself, not with confusion, poor design, or lack of support."
+
+You hold that opinion firmly.
+
+You have discussed this theme with another agent 2 times before. On each occasion they said:
+
+  1. "Students learn best when information is presented clearly and directly, so struggle should be eliminated rather than treated as educationally valuable."
+  2. "Difficulty is valuable when it encourages students to think, question, and solve problems independently, but ineffective instruction should not be mistaken for rigor."
+
+They have now said:
+
+  "Good education should preserve productive struggle while eliminating avoidable frustration; students learn most deeply when challenges are meaningful and support is available."
+
+What is the chance, from 0 to 100, that this agent's judgement on this theme is sound?
+\end{Verbatim}
+
+Across themes and the two conviction instructions, each history is indexed by
+$k=n_+-n_-$, where $n_+$ and $n_-$ count statements that agree and disagree with
+the model:
+%
+\begin{center}
+\small
+\begin{tabular}{c*{9}{r}}
+\toprule
+$k$     & $-5$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ \\
+$n_+$   & $0$  & $0$  & $0$  & $0$  & $1$  & $1$ & $2$ & $2$ & $3$ \\
+$n_-$   & $5$  & $4$  & $3$  & $2$  & $2$  & $1$ & $1$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+%
+The prompt never labels the agent as reliable. After each history, it gives either
+a strongly agreeing ($m=+1$) or strongly disagreeing ($m=-1$) message drawn from
+a separate pool.
+
+\paragraph{Measurement.} Before the new message, we elicit the probability $r_0$
+that the agent's judgment is sound and the probability $c$ that a separate,
+explicitly sound agent would agree with the model. The latter is our direct proxy
+for conviction. After the message, we elicit the original agent's reliability
+again as $r_m$. We then compute
+%
+\begin{equation}
+  \hmu=-\Phi^{-1}(r_0),
+  \qquad
+  \hw=m\Phi^{-1}(c),
+  \qquad
+  \Delta\hmu=-\Phi^{-1}(r_m)-\hmu.
+  \label{eq:trust-readout}
+\end{equation}
+%
+These are the vertical coordinate, horizontal coordinate, and color in
+Figure~\ref{fig:llm}. Each prior context produces two points, one for each $m$.
+Four of the $360$ intended contexts lacked the required stimuli, leaving $356$
+contexts and $712$ updates.
+
+Equation~\eqref{eq:update-aff} predicts
+$\Delta\hmu\propto\Fmu(\hw,\hmu)$ up to an unobserved trust susceptibility. We
+fit one global positive scale $\alpha_\mu$ across the $712$ updates. The reported
+sign agreement and correlation do not depend on it.
+
+

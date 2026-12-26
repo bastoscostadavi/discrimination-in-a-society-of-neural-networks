@@ -1,0 +1,73 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,placeins,float}
+\usepackage{microtype,subcaption,fvextra,xurl}
+\usepackage{hyperref}
+\usepackage{icml2027}
+
+\newcommand{\hw}{h_{w}}
+\newcommand{\hmu}{h_{\mu}}
+\newcommand{\Fw}{F_{w}}
+\newcommand{\Fmu}{F_{\mu}}
+\newcommand{\FC}{F_{C}}
+\newcommand{\FV}{F_{V}}
+\newcommand{\Rwmu}{R_{w,\mu}}
+\newcommand{\Rmuc}{R_{\mu,c}}
+\newcommand{\Rcw}{R_{c,w}}
+\newcommand{\Rstat}{R_{\mu,\mathrm{stat}}}
+\newcommand{\Rcred}{R_{\mu,\mathrm{cred}}}
+\newcommand{\Tmu}{T_{\mu}}
+\newcommand{\fb}{f_{b}}
+
+\icmltitlerunning{From LLM Agreeableness to Multi-Agent Consensus}
+\begin{document}
+\twocolumn[
+\icmltitle{From LLM Agreeableness to Multi-Agent Consensus}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+\icmlkeywords{Large language models, multi-agent systems, opinion dynamics, Bayesian learning, AI safety}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Even when AI agents are individually aligned, new capabilities and safety risks can emerge in multi-agent systems from their interactions.
+We develop a theoretical model linking the \emph{agreeableness} of individual large language model (LLM) agents to the emergence of \emph{consensus} as a collective phase of a multi-agent system.
+We build on a Bayesian model of opinion dynamics in which each agent learns both what to believe and whom to trust.
+We introduce agreeableness as a parameter that measures how much an agent overestimates its agreement with a speaker.
+The more agreeable the agent, the stronger the disagreement needed to erode its trust in the speaker.
+Our phase diagram shows that when agreeableness is sufficiently strong, polarization gives way to consensus.
+The theory predicts how an agent's change of opinion depends on its prior agreement with the speaker and on whether they belong to the same group.
+We use this relation to estimate agreeableness and group bias from individual LLM responses.
+We find that agreeableness is positive and that the estimated parameters lie in the consensus phase.
+In separate simulations of opinion dynamics, LLM societies indeed converge toward consensus without forming polarized camps.
+The loss of dissent may make multi-agent systems less robust to collective errors by removing the check that opposing views can provide in human deliberation.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/phases}
+\input{sections/populations}
+\input{sections/calibration}
+\input{sections/discussion}
+\input{sections/statements}
+
+\bibliographystyle{icml2027}
+\bibliography{references}
+\clearpage
+\appendix
+\onecolumn
+\input{appendices/theory}
+\FloatBarrier
+\input{appendices/populations}
+\FloatBarrier
+\input{appendices/calibration}
+\FloatBarrier
+\input{appendices/local}
+\FloatBarrier
+\input{appendices/prevalence}
+\end{document}

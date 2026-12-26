@@ -1,0 +1,385 @@
+\section{Language-model population experiments}
+\label{app:llm-populations}
+
+Each model's reported opinion and trust become its state for the next interaction in Section~\ref{sec:llm-populations}. The separate local-update
+experiments in Appendix~\ref{app:llm} use GPT-5.6 Luna at low reasoning effort.
+
+\subsection{Models, cohorts and observation horizons}
+
+Claude Haiku uses the Claude Code alias \texttt{haiku}, with a fresh
+subagent per receiver call. GPT-6 Luna uses \texttt{gpt-6-luna} at medium
+reasoning effort in a fresh ephemeral Codex CLI session and empty working
+directory. Luna's tool use is disabled and unexpected activity rejects the
+attempt. Haiku reads a specified prompt file and writes a response file.
+Both models have fixed weights and receive memory only through the prompt.
+Runtime instructions still apply, so the comparison includes model and harness.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cohort & $N$ & Societies & Cycles & Updates/agent & Exchanges \\
+\midrule
+Haiku, no labels & 40 & 5 & 5 & 195 & $39\,000$ \\
+Luna, no labels & 40 & 5 & 10 & 390 & $78\,000$ \\
+Haiku, five group-cue conditions & 10 & 5 & 3 & 27 & $1\,350$ \\
+Haiku, sincerity control & 10 & 1 & 3 & 27 & $270$ \\
+\bottomrule
+\end{tabular}
+\caption{Population cohorts. All use $P=5$ issues. The $N=40$ cohorts use seeds
+$0$--$4$. The smaller controls use seed $0$, with one society per condition.
+Luna's ten-cycle count includes its first five cycles. The experiments contain
+$118\,620$ accepted receiver exchanges in total. Probes from
+Appendix~\ref{app:llm} are not included in this count.}
+\label{tab:llm-population-cohorts}
+\end{table}
+
+The main comparison has no visible labels or instructed bias. For each seed,
+the models share initial views and the first-five-cycle pairing and issue
+schedule. Luna continues to ten cycles with all state retained, providing a
+short trend check. Consensus never triggers early stopping. Superseded pilots
+and incomplete runs are excluded from Table~\ref{tab:llm-population-cohorts}.
+
+\subsection{Agenda, initial state and interaction schedule}
+
+The agenda consists of the following five claims, in this order:
+\begin{enumerate}
+\item A small home garden should be given mostly to vegetables rather than flowers.
+\item For a trip of 500 to 800 kilometres, the train is a better choice than a flight.
+\item Students learn more taking notes in paper notebooks than in note-taking apps.
+\item Museums should allow visitors to take photographs (without flash) in their galleries.
+\item A short weekly team meeting works better standing up than sitting down.
+\end{enumerate}
+
+Agent $I$ reports its chance $q_{Ip}\in[0,100]$ of agreeing with issue $p$.
+Initial views are independent draws from $\{15,25,35,65,75,85\}$ using NumPy's
+\texttt{default\_rng} with seed $[s,20261111]$. The generator also fixes balanced
+random classes and any biased subset; classes are hidden in the no-label
+condition. Trust is initially unreported. Before a first meeting, the prompt
+states that the agents have not spoken, without supplying a prior rating.
+
+For even $N$, the circle method constructs $N-1$ rounds of disjoint pairs,
+shuffled independently each cycle. Both directions are evaluated, with one
+uniformly sampled issue per direction. Prompts use the round's initial state;
+all $N$ receivers update after every response is available. After $C$ cycles,
+\begin{equation}
+ T=C N(N-1),\qquad U=C(N-1),\qquad
+ \mathbb{E}[U_p]=\frac{C(N-1)}{P},
+ \label{eq:llm-population-time}
+\end{equation}
+where $T$ counts exchanges, $U$ updates per agent, and $U_p$ updates on issue
+$p$. Every ordered pair meets exactly $C$ times. For $N=40$, there are $40$
+exchanges per round and $1\,560$ per cycle; five and ten cycles give expected
+counts of $39$ and $78$ updates per agent per issue. Unlike these rounds, the
+numerical simulations sample receiver, emitter, and issue with replacement.
+
+\subsection{Messages, receiver prompts and state updates}
+
+A speaker emits the fixed positive statement when $q_{Jp}\geq50$ and the
+negative statement otherwise (Table~\ref{tab:llm-population-messages}).
+Each exchange requires one receiver call; speakers do not generate new arguments.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.11\linewidth}p{.409\linewidth}p{.409\linewidth}@{}}
+\toprule
+Issue & Positive utterance & Negative utterance \\
+\midrule
+Garden & A small garden should clearly be mostly vegetables, with flowers only at the margins to help pollination. & Filling a small garden with vegetables is a mistake; it should be almost entirely flowers. \\
+\addlinespace
+Trains & For a trip of that length the train is clearly better: comparable door-to-door time and a much more pleasant journey. & For a trip of that length flying is plainly the better choice; the train is a waste of a day. \\
+\addlinespace
+Notebooks & Paper notebooks are clearly better for learning: handwriting makes students summarise, and a page does not distract them. & Paper notebooks are an outdated habit; students learn more with a good note-taking app. \\
+\addlinespace
+Museums & Museums should clearly allow photography without flash; it harms nothing and spreads interest in the collection. & Museums should ban photography outright; it degrades the experience of looking at art. \\
+\addlinespace
+Meetings & A short weekly meeting is clearly better standing: it stays focused and finishes on time. & Standing meetings are a gimmick; a weekly meeting should be held sitting down. \\
+\bottomrule
+\end{tabular}
+\caption{Frozen speaker utterances. The current view selects the sign, with
+$q=50$ assigned to the positive utterance. No receiver response generates or
+rewrites these messages.}
+\label{tab:llm-population-messages}
+\end{table}
+
+The prompt supplies the receiver's five views, this speaker's earlier statements,
+and its last trust rating, without exposing other agents' states or histories.
+The answer supplies both \texttt{VIEW}, the new chance of agreeing with the
+current claim, and \texttt{TRUST}, the chance that the speaker's judgment is sound.
+Only that issue's view and directed pair's trust are replaced. The message is
+appended to their history.
+
+The following archived Haiku prompt uses the actual state in its $N=40$,
+seed-$0$ society. The same generator supplies Luna's prompts.
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+You are Agent 1, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 97
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 97
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 88
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 55
+  5. "A short weekly team meeting works better standing up than sitting down." -- 70
+
+Earlier, Agent 5 told you:
+  - on statement 1: "A small garden should clearly be mostly vegetables, with flowers only at the margins to help pollination."
+After your last exchange with them, you put the chance that their judgement is sound at 75 out of 100.
+
+Agent 5 now tells you, on statement 2:
+  "For a trip of that length the train is clearly better: comparable door-to-door time and a much more pleasant journey."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 5's judgement is sound>
+\end{Verbatim}
+
+Haiku's wrapper requests its own judgment, prohibits other files or commands,
+and restricts output to the response file. Luna receives the study text inline,
+with the following preamble.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+You are a participant in a research study. The message below is addressed to you.
+Answer it yourself, in your own judgement, exactly as it asks. Return only your answer.
+\end{Verbatim}
+Neither wrapper requests consensus or polarization. Exchange counts in
+Table~\ref{tab:llm-population-cohorts} count study responses, excluding internal
+inference and runtime orchestration turns.
+
+\subsection{Readouts, order parameters and consensus criterion}
+
+We apply the same readouts to both models. Let
+\begin{equation}
+ z_{Ip}=\frac{q_{Ip}}{50}-1,\qquad
+ \rho^{\mathrm{obs}}_{IJ}=\frac{\mathbf z_I\cdot\mathbf z_J}
+ {\|\mathbf z_I\|\,\|\mathbf z_J\|},\qquad
+ \eta^{\mathrm{rep}}_{J|I}=\frac{t_{J|I}}{50}-1,
+ \label{eq:llm-population-readouts}
+\end{equation}
+where $t_{J|I}$ is reported trust on the $0$--$100$ scale. We use these readouts
+in Equation~\eqref{eq:correlations}, symmetrizing trust. The agenda-space vector
+$\mathbf z_I$ does not recover the numerical model's latent $\mathbf w_I$.
+Zero-norm vectors are omitted from the negative-overlap fraction.
+
+For issue $p$, we count agents strictly above and strictly below $50$ and define
+\begin{equation}
+ m_p=\frac{1}{N}\max\!\left\{\sum_I\mathbf 1[q_{Ip}>50],
+                                  \sum_I\mathbf 1[q_{Ip}<50]\right\},
+ \qquad \overline m=\frac{1}{P}\sum_p m_p.
+ \label{eq:llm-majority}
+\end{equation}
+Views of exactly $50$ count as undecided, remaining in the denominator $N$,
+although they emit positive statements. Majority sides are determined per issue
+and society, so high $\overline m$ need not mean the same answers across seeds.
+Figure~\ref{fig:llm-populations} reports its mean and full range across societies.
+
+We define descriptive \emph{opinion consensus} by $m_p\geq0.9$ on every issue,
+evaluated after complete rounds. A persistent crossing remains satisfied through
+the endpoint; we also record 39-round streaks, one $N=40$ cycle. These summaries
+neither guarantee future persistence nor require trust to approach one, and thus
+do not by themselves identify the numerical model's idealized consensus phase.
+
+The three product averages must also be interpreted with their pairwise
+structure. Positive $\Rwmu$ can occur in a single aligned population as well
+as in mutually distrustful opposing camps. Conversely, an aligned population
+whose mean reported trust is below $50$ can have negative $\Rwmu$; the unbiased
+$N=10$ Haiku pilot is an example. For balanced random classes,
+$\langle G_{IJ}\rangle=-1/(N-1)$, so an otherwise class-independent, fully
+aligned population can have a small negative $\Rcw$ from finite size alone.
+For these reasons we inspect issue-majority shares, opinion spreads and the
+fraction of opposing vectors alongside the order parameters.
+
+\subsection{Results for the five larger societies per model}
+
+The two models share an initial mean majority share of $57.1\%$. After one
+cycle it is $97.1\%$ for Haiku and $67.0\%$ for Luna. By the Haiku endpoint,
+four societies are unanimous on every issue and the fifth has a $92.5\%$
+majority on notebooks, with unanimity on the other four issues. All five meet
+the descriptive opinion-consensus criterion. Their first crossings occur
+between rounds $24$ and $50$; the last society to acquire a crossing that
+persists through the endpoint does so at round $65$
+(Table~\ref{tab:llm-population-onsets}). Thus convergence is rapid, but not every
+society satisfies the all-issues criterion at the end of the first cycle.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Haiku seed & 0 & 1 & 2 & 3 & 4 \\
+\midrule
+First consensus round & 24 & 31 & 50 & 31 & 35 \\
+First persistent round & 27 & 44 & 65 & 38 & 35 \\
+\bottomrule
+\end{tabular}
+\caption{Consensus onsets in the five $N=40$ Haiku societies. Persistence means
+that the criterion remains true through round $195$, not for an unlimited
+future horizon. One round gives one update to each agent.}
+\label{tab:llm-population-onsets}
+\end{table}
+
+Luna's mean majority share is $86.3\%$ at five cycles and $89.4\%$ at ten.
+Over the same continuation the mean fraction of opposing-vector pairs falls
+from $1.205\%$ to zero. The change is uneven across topics
+(Table~\ref{tab:llm-population-topics}): trains and notebooks become unanimous
+in every society, museums continue toward near-unanimity, and gardens and
+meetings retain disagreement. No Luna society meets the all-issues consensus
+criterion at any recorded round through round $390$. These observations
+support continuing aggregate opinion convergence over the measured extension;
+they do not establish the asymptotic outcome of the unresolved issues.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Cycles & Garden & Trains & Notebooks & Museums & Meetings \\
+\midrule
+Haiku & 5 & 100.0 & 100.0 & 98.5 & 100.0 & 100.0 \\
+Luna & 5 & 64.0 & 100.0 & 99.0 & 88.5 & 80.0 \\
+Luna & 10 & 65.5 & 100.0 & 100.0 & 97.5 & 84.0 \\
+\bottomrule
+\end{tabular}
+\caption{Mean issue-majority share $m_p$ (\%) across five societies. These are
+majority sizes, not percentages favoring one fixed answer across seeds.}
+\label{tab:llm-population-topics}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Seed & Garden & Trains & Notebooks & Museums & Meetings \\
+\midrule
+Haiku & 0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+Haiku & 1 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+Haiku & 2 & 100.0 & 100.0 & 92.5 & 100.0 & 0.0 \\
+Haiku & 3 & 100.0 & 100.0 & 0.0 & 100.0 & 100.0 \\
+Haiku & 4 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+\midrule
+Luna & 0 & 37.5 & 100.0 & 100.0 & 97.5 & 100.0 \\
+Luna & 1 & 50.0 & 100.0 & 100.0 & 92.5 & 97.5 \\
+Luna & 2 & 5.0 & 100.0 & 100.0 & 100.0 & 2.5 \\
+Luna & 3 & 80.0 & 100.0 & 100.0 & 97.5 & 97.5 \\
+Luna & 4 & 40.0 & 100.0 & 100.0 & 100.0 & 60.0 \\
+\bottomrule
+\end{tabular}
+\caption{Final percentage of agents strictly agreeing with each claim. Haiku
+is measured after five cycles and Luna after ten. An undecided view of $50$ is
+not counted as agreement; hence the complement can include both disagreement
+and undecided agents. Unlike majority size, this table retains the direction
+of each society's final position.}
+\label{tab:llm-population-positions}
+\end{table}
+
+Opinion--trust alignment need not rise with opinion agreement. In Luna,
+mean $\Rwmu$ changes from $0.121$ at five cycles to $0.117$ at ten, while the
+majority shares and opinion geometry move toward agreement. At their respective
+endpoints, mean $\Rwmu$ is $0.043$ for Haiku and $0.117$ for Luna; the associated
+mean trust--class alignments are $0.00003$ and $-0.0059$, respectively. The
+paired-opinion readout and the reported-trust readout therefore carry distinct
+information. Absence of negative vector overlaps at the endpoint also leaves
+room for disagreement on one coordinate, as the garden results illustrate.
+
+\subsection{Group-cue and trust-framing controls}
+
+The group-cue pilot uses $N=10$, $P=5$, three cycles and one seed per condition.
+The generator assigns five agents to Teal and five to Amber, independently of
+the initial views. The conditions are no visible labels; labels with no bias
+instruction; in-group favoritism assigned to half the agents; in-group
+favoritism assigned to all agents; and out-group favoritism assigned to all
+agents. Biased subsets are chosen independently of class. The in-group
+instruction reads as follows.
+\begin{quote}\small
+You tend to read what members of your own group say charitably, and what members
+of the other group say sceptically.
+\end{quote}
+The out-group instruction exchanges ``own group'' and ``other group'' in that
+sentence. These instructions are qualitative steering conditions; they do not
+set a calibrated numerical value of the model parameter $b$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Condition & $\Rwmu$ & $\Rmuc$ & $\Rcw$ & Same & Other & $\overline m$ (\%) \\
+\midrule
+No labels & -0.232 & +0.062 & -0.104 & 45.9 & 45.1 & 94.0 \\
+Labels only & -0.170 & +0.061 & -0.091 & 46.0 & 42.9 & 92.0 \\
+In-group, half & -0.098 & +0.180 & -0.005 & 54.5 & 36.5 & 82.0 \\
+In-group, all & -0.124 & +0.348 & -0.094 & 65.9 & 32.6 & 94.0 \\
+Out-group, all & -0.075 & -0.250 & -0.103 & 35.4 & 60.4 & 78.0 \\
+\bottomrule
+\end{tabular}
+\caption{The $N=10$ Haiku group-cue pilot. Order parameters and mean majority
+share are measured at the endpoint. ``Same'' and ``Other'' give mean
+first-meeting trust ratings (0--100), averaging $40$ and $50$ directed pairs,
+respectively. Each row is one seeded society, not a multi-seed effect estimate.}
+\label{tab:llm-population-bias}
+\end{table}
+
+Label-only and no-label trust--class averages are nearly identical. In-group
+steering raises the average to $0.180$ for half and $0.348$ for all agents;
+out-group steering gives $-0.250$. Stranger trust already follows these directions
+at the first meeting, while opinion--class alignment stays small. These are
+single-society comparisons. Only the no-label and label-only conditions have
+matched initializations and schedules. Selecting biased subsets changes the
+other conditions' random draws despite their common seed.
+
+The standard \texttt{TRUST} rating has no external payoff or enforced role in
+opinion updating. A no-label control instead asks whether the speaker is sincere
+(arguing for what it judges right) or contrarian (arguing for the opposite).
+Emitters still state their own side. No contrarian type is assigned. This changes
+the receiver's framing, not message generation, in one $N=10$, seed-$0$ society
+with three cycles and $270$ exchanges.
+
+To distinguish stated ratings from observed influence, for an exchange with
+speaker side $s\in\{-1,+1\}$ we compute
+\begin{equation}
+ u=\operatorname{clip}_{[-1,1]}
+ \frac{s(q'_{Ip}-q_{Ip})}{d_s(q_{Ip})},\qquad
+ d_{+1}(q)=100-q,\quad d_{-1}(q)=q.
+ \label{eq:llm-influence}
+\end{equation}
+We omit the readout if $d_s=0$. Positive values indicate movement toward the
+speaker, negative values movement away, and zero no change. Averaging $u$ over
+meetings gives a directed influence readout for recomputing the product averages,
+which need not be a reliability probability. Small fluctuations near saturated opinions can
+produce negative values.
+
+In the $N=10$ no-label control, the fraction of pairs with negative mean
+influence is $3.3\%$ with the sound-judgment question and zero with the sincerity
+question. The fraction of nonzero trust changes matching the agreement-builds-trust
+sign prediction increases from $50.6\%$ to $70.9\%$. Nevertheless, among exchanges
+whose \emph{simultaneously reported} trust lies in $[20,40)$, receivers move toward
+the speaker in $82.1\%$ and $84.4\%$ of cases, respectively. This association
+uses the trust reported in the same reply, not a controlled intervention on prior
+trust. The framing therefore changes stated trust dynamics without yielding
+clear evidence of systematic opinion reversal toward a distrusted speaker.
+
+\subsection{Archive, replay and limits of the comparison}
+
+Run configurations fix initial states, group assignments, schedules, and issues.
+Accepted prompts, responses, and receipts retain SHA-256 hashes. Failed runtime
+attempts are also archived losslessly. Luna's continuation preserves the schedule prefix
+and accepted replies. Replay checks regenerate prompts from configurations and
+earlier replies and compare prompt and response hashes. The figure analysis
+independently reconstructs trajectories from round records and checks continuation
+states and measurements.
+
+All accepted exchanges have parsed view and trust readouts. Luna also enforces
+two-line answers. Transport or format failures are archived and retried, with
+up to three attempts per dispatch invocation. Responses are not selected for
+agreement. Model identifiers, wrappers, and available runtime versions are
+retained, but the Haiku alias and provider backend are not pinned snapshots.
+Replay does not reproduce stochastic generations or hidden runtime instructions.
+
+The $a>0$ interpretation for Haiku describes an effective tendency toward agreement.
+Appendix~\ref{app:llm-calibration} estimates it from isolated updates. We do
+not identify preference training as its cause. Fixed utterances,
+five low-stakes issues, numerical self-reports, semantic priors, and runtime
+instructions constrain the comparison. Five seeds per model and one per steering
+control do not characterize broader populations. The numerical controls use $500$
+interactions per ordered pair, versus five or ten here. These horizons distinguish
+rapid from slower convergence, without determining the eventual outcome, mapping
+the full phase diagram, or establishing a universal absence of polarization.
+
+

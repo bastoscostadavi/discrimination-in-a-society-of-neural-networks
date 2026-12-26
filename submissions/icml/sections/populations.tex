@@ -1,0 +1,30 @@
+\section{Consensus in LLM populations}
+\label{sec:llm-populations}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/populations}
+\caption{\textbf{Agreement within populations can coexist with disagreement across populations.}
+(a) Each curve averages the majority share over five issues and five populations of 40 agents. Shading spans the population means. One cycle gives each agent 39 updates. Haiku ends at five cycles and Luna continues to ten. (b) Each line follows the fraction favoring standing meetings in one Haiku population. Four populations end unanimously in favor and one unanimously against. The mean majority share in (a) counts both outcomes as unanimity.}
+\label{fig:llm-populations}
+\end{figure*}
+
+Do populations of LLM agents form opposing camps or move toward a common position? We ran five populations of 40 Claude Haiku agents and five of 40 GPT-6 Luna agents. An agent's state consists of its views on five everyday issues, its assessment of each speaker and a record of that speaker's earlier statements. Each receiver call uses a fresh model context. The model returns the two updated ratings itself. The Bayesian equations play no role in generating these responses.
+
+\subsection{An exchange}
+
+Consider the claim that short weekly meetings work better standing up. The receiver might initially give a 35 out of 100 chance of agreeing. It hears a statement from another agent in favor of standing and reports its revised chance of agreement and the chance that the speaker's judgment is sound. Only the view on this issue and the directed trust in this speaker are replaced. The speaker's statement is added to the pair's history.
+
+The remaining issues concern gardens, travel, note-taking and photography in museums. Each has two fixed utterances, one per side. A speaker with a rating of at least 50 sends the positive utterance, otherwise it sends the negative one. The frequency of each utterance changes as opinions evolve, but the arguments themselves remain fixed. This design removes the generation of new arguments while retaining the feedback between individual and collective opinions.
+
+Initial ratings are independent draws from $\{15,25,35,65,75,85\}$. Speakers are initially strangers. No groups are visible and no instruction asks for convergence. In each round every agent both sends and receives one message, with both directions evaluated from the state at the start of the round. In one cycle every ordered pair interacts once. The two models share initial opinions and schedules for the first five cycles, giving $39{,}000$ receiver updates per model. We continued Luna for another five cycles. Appendix~\ref{app:llm-populations} gives the prompts, schedules and controls.
+
+\subsection{Agreement over time}
+
+The average majority share starts at $57.1\%$ for both models (Figure~\ref{fig:llm-populations}a). In Haiku it rises to $97.1\%$ after one cycle and $99.7\%$ after five. By the end, four populations are unanimous on every issue. In the fifth, 37 of 40 agents agree on note-taking and all 40 agree on each remaining issue. Every Haiku population meets the all-issues consensus criterion from round 65 onward, out of 195 rounds.
+
+Luna reaches $67.0\%$ after one cycle, $86.3\%$ after five and $89.4\%$ after ten. At ten cycles, all five populations are unanimous on trains and notebooks, yet only $65.5\%$ of agents on average take the majority side on gardens. No Luna population satisfies the all-issues criterion at any recorded round. The available observations leave open whether disagreement on the remaining issues would persist.
+
+The direction of agreement can differ even within one model. On standing meetings the five Haiku populations start with 25, 24, 12, 21 and 18 supporters out of 40. They end with 40, 40, 0, 40 and 40 (Figure~\ref{fig:llm-populations}b). In the last population an initial minority becomes unanimous. The same model and the same arguments thus admit opposite outcomes. The runs vary in both initialization and schedule, so they do not isolate the source of this variation.
+
+The growing majorities call for an explanation beyond the symmetric model of Section~\ref{sec:no-disc}. They do not by themselves identify which symmetry is broken. In particular, shared model preferences can favor the same answer before any interaction. We therefore turn to what individual receivers do with a message.

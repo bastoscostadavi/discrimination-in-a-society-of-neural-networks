@@ -1,0 +1,553 @@
+\section{Group bias in a subset of the population}
+\label{app:bias-prevalence}
+
+In the main diagram, all receivers have the same values of $a$ and $b$.
+Here we set $a=0$ and vary how many agents use a group cue. Independently
+of group membership, each receiver has probability $\fb$ of using
+$\hw+b\kappa_r\kappa_e$. All others use $\hw$. This distinction matters
+because group preferences can organize trust even in societies whose
+opinions correlate weakly with group membership.
+
+We refer to groups as classes in this analysis. The Roman numerals in
+Figure~\ref{fig:bias-prevalence-phase} are local to this appendix. Negative
+$b$ can produce frustrated out-group favoritism (I). Near $b=0$ or at
+low prevalence, polarization is largely independent of class (II). At
+positive $b$ and sufficient prevalence, trust aligns with class.
+Opinion--class alignment $\Rcw=\langle\kappa_I\kappa_J\rho_{IJ}\rangle$
+can then be strong (IIIa) or weak (IIIb), with the average over distinct
+unordered pairs. Below we analyze the crossover between these last two
+regimes and derive conditions under which a configuration of type IIIb
+persists.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.43\linewidth]{figures/bias_prevalence_phase}
+ \hfill
+ \includegraphics[width=.525\linewidth]{figures/bias_prevalence_boundary}
+ \caption{\textbf{Dependence on the strength and prevalence of group bias.}
+ The same simulations appear in both panels. Each cell averages two
+ $N=100$ runs on a $300\times300$ grid at $\Delta t=500$.
+ Red, green and blue encode $(\Rmuc+1)/2$, $\Rcw$ and $\Rwmu$, respectively,
+ clipped to $[0,1]$. On the right the dashed curve gives the conditional
+ boundary from Equation~\eqref{eq:prevalence-boundary} with no fitted
+ coefficients. Its weak-bias continuation crosses the polarized region,
+ where its assumptions fail.}
+ \label{fig:bias-prevalence-phase}
+ \label{fig:bias-prevalence-boundary}
+\end{figure}
+
+\subsection{Sensitivity to the update rule}
+\label{app:modulation-robustness}
+
+We perturb the two mean updates while leaving the covariance functions
+$\FC,\FV$ unchanged. For $j\in\{w,\mu\}$ and $\mathbf h=(h,k)$, with
+$h$ including any group shift, define
+\begin{equation}
+ \widetilde F_j(\mathbf h)=e^{\epsilon\xi_{j,0}(\mathbf h)}
+ F_j\!\left(h+\epsilon\xi_{j,1}(\mathbf h),k+\epsilon\xi_{j,2}(\mathbf h)\right),
+ \quad
+ \xi_{j,q}(\mathbf h)=\sqrt{\frac{2}{16}}\sum_{m=1}^{16}
+ \cos(\mathbf k_{j,q,m}\cdot\mathbf h+\varphi_{j,q,m}).
+ \label{eq:modulation-perturbation}
+\end{equation}
+The six fields use independent draws $\mathbf k_{j,q,m}\sim\mathcal N(\mathbf 0,I_2)$
+and $\varphi_{j,q,m}\sim\mathrm{Uniform}[0,2\pi)$. Each field has unit
+ensemble variance. We compare simulations with matched initial conditions,
+agendas and interaction schedules. One draw of the fields applies to all
+agents and all points in each shared-perturbation map.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.68\linewidth]{figures/modulation_robustness_shared}
+ \caption{\textbf{A shared perturbation of the mean updates.}
+ The first row shows the unperturbed $(b,\fb)$ map and draw A at three
+ amplitudes. Each map has $20\times20$ points with one $N=40$ realization
+ per point and $\Delta t=500$. Colors follow Figure~\ref{fig:bias-prevalence-phase}.
+ The remaining rows show the opinion and distrust functions, clipped
+ to $[-1.5,1.5]$. Solid lines trace the perturbed zeros and dashed lines
+ the original zeros. The text reports a second draw and a heterogeneous
+ control.}
+ \label{fig:robustness-shared}
+\end{figure}
+
+For a quantitative comparison we classified each point by the nearest
+prototype in $(\Rmuc,\Rcw,\Rwmu)$ using Euclidean distance.
+We took the four prototypes from the unperturbed map by averaging
+$3\times3$ neighborhoods of the grid points nearest
+$(-0.55,0.68)$, $(-0.06,0.42)$, $(0.50,0.94)$ and $(0.76,0.55)$.
+A fifth prototype at the origin represents loss of structure.
+For draw A, the original and perturbed classifications agree at
+$90.50\%$, $83.25\%$ and $85.75\%$ of 400 points for
+$\epsilon=0.25,0.5,0.8$, respectively. At $\epsilon=0.5$, a second shared
+draw gives $26.75\%$ agreement and independent draws per agent give
+$48.75\%$. Those two conditions include one and 40 divergent simulations,
+respectively, counted as mismatches. Thus some perturbations preserve the
+four regimes while others substantially reorganize them. These tests concern
+the prevalence diagram and do not estimate the probability of preservation
+over random perturbations.
+
+\subsection{A consistency boundary for class-based trust}
+\label{app:bias-landau}
+
+We derive a conditional potential from the microscopic evidence
+$Z(h,k)=\Phi(h)+\Phi(k)-2\Phi(h)\Phi(k)$.
+Consider one issue, or a coherent opinion-camp pattern across the agenda,
+and a biased receiver with $b>0$. For this reduction, speaker signs are
+held fixed and trust is initially taken to be saturated and organized by
+class. Write
+\begin{equation}
+  G=\kappa_r\kappa_e,\qquad
+  u=\frac{\kappa_r\mathbf w_r\cdot\mathbf x}{\gamma_{C,r}},\qquad
+  y=\kappa_e\sigma_e,\qquad k=G\hmu .
+  \label{eq:prevalence-oriented-fields}
+\end{equation}
+Here $u$ is an opinion coordinate, while the uniform bias component $a$
+is zero throughout this appendix. Since $G(\hw+bG)=b+yu$ and
+$Z(-h,-k)=Z(h,k)$, each interaction has evidence $Z(b+yu,k)$.
+Let $q$ be the probability that a non-self speaker has $y=+1$.
+As $k\to-\infty$, the conditional expected log-evidence becomes
+\begin{equation}
+  \mathcal L(u)=q\log\Phi(b+u)+(1-q)\log\Phi(b-u),
+  \qquad U(u)=-\mathcal L(u).
+  \label{eq:prevalence-potential}
+\end{equation}
+The potential conditions on speaker signs and saturated trust. It describes
+one receiver.
+
+Put $r(x)=g(x)/\Phi(x)$, where $g$ is the standard Gaussian density.
+The identity $r'(x)=-r(x)[x+r(x)]<0$ gives
+\begin{align}
+  \mathcal L'(u)&=q r(b+u)-(1-q)r(b-u),\nonumber\\
+  \mathcal L''(u)&=q r'(b+u)+(1-q)r'(b-u)<0.
+  \label{eq:prevalence-concavity}
+\end{align}
+For $0<q<1$, $\mathcal L(u)\to-\infty$ at both ends of the real line.
+There is therefore a unique finite, restoring optimum $u_*$, satisfying
+\begin{equation}
+  q r(b+u_*)=(1-q)r(b-u_*).
+  \label{eq:prevalence-root}
+\end{equation}
+At $q=1/2$, $u_*=0$. At $q=0$ or $1$, no finite optimum exists.
+
+To obtain the Landau expansion, let $\ell(x)=\log\Phi(x)$ and $s=2q-1$.
+Expanding the exact potential at $u=0$ yields
+\begin{equation}
+\begin{split}
+ U(u)={}&U(0)-s r(b)u+\frac{K(b)}{2}u^2
+       -\frac{s\ell'''(b)}{6}u^3-\frac{\ell''''(b)}{24}u^4+O(u^5),\\
+ &K(b)=r(b)[b+r(b)]>0.
+\end{split}
+\label{eq:prevalence-landau}
+\end{equation}
+The quadratic coefficient stays positive, ruling out a pitchfork bifurcation
+of the conditional opinion optimum at $s=0$. Near $s=0$,
+$u_*=s/[b+r(b)]+O(s^3)$. The quartic coefficient need not be positive,
+so we determine the branch from the exact potential.
+
+\paragraph{Trust consistency and the IIIa--IIIb boundary.}
+The oriented trust modulation is
+\begin{equation}
+ F_\mu(b+yu,k)=\frac{[1-2\Phi(b+yu)]g(k)}{Z(b+yu,k)}.
+ \label{eq:prevalence-trust-sign}
+\end{equation}
+Class-organized trust reinforces itself on both speaker types precisely
+when $b\pm u_*>0$, or $|u_*|<b$. For $q\geq1/2$, the limiting case
+$u_*=b$ in Equation~\eqref{eq:prevalence-root} gives
+\begin{equation}
+ q_c(b)=\frac{r(0)}{r(0)+r(2b)}.
+ \label{eq:prevalence-critical-q}
+\end{equation}
+The finite, strictly class-reinforcing branch is admissible for
+$1-q_c(b)<q<q_c(b)$. At equality, the adverse speaker type produces zero
+trust drift. Beyond it, the drift opposes the assumed class pattern.
+
+To express this condition in population parameters, assume that biased
+speakers follow their class and that class-blind opinion camps are balanced
+and independent of class. The resulting approximation $q\simeq(1+\fb)/2$ gives the curve
+\begin{equation}
+ f_c(b)=\frac{r(0)-r(2b)}{r(0)+r(2b)},\qquad b>0.
+ \label{eq:prevalence-boundary}
+\end{equation}
+This closure makes the finite-opinion, class-trust branch IIIb-like below
+the curve and predicts its loss of consistency above it. For example,
+$f_c(0.5)=0.47010$, $f_c(0.75)=0.70365$, and $f_c(1)=0.87048$.
+The approximation $q=(1+\fb)/2$ neglects finite-size imbalance, exclusion
+of the receiver and changes of speaker signs.
+When $q=1$ all speakers follow their class, so there is no finite opinion
+optimum and no adverse speaker type.
+
+To extract the numerical crossover for comparison, we smooth each
+order-parameter map with a Gaussian of standard deviation two grid cells.
+For each $b\geq 0.4$, we take the steepest upward crossing of
+$\Rcw/\Rmuc=0.30$ with $\Rmuc\geq0.20$. Of 90 columns, 89 have an
+admissible crossing. The mean absolute discrepancy in $\fb$ from
+Equation~\eqref{eq:prevalence-boundary} is $0.0415$. Ratio thresholds
+of $0.20$ and $0.40$ yield discrepancies of $0.0954$ and $0.0246$,
+respectively. A maximum-slope criterion gives $0.1234$. The comparison
+depends on the definition of a finite-time crossover. The calculation
+assumes class-organized trust and therefore cannot predict its onset.
+
+For a noncoherent agenda with linearly independent issue vectors, the
+conditional opinion roots can instead be calculated issue by issue from
+their corrected speaker fractions $q_p$. If
+$z_{ep}=b+\kappa_e\sigma_{ep}u_{*,p}$, the sharper saturated-trust condition
+for each channel is
+\begin{equation}
+ \frac1P\sum_{p=1}^{P}\frac1{\Phi(z_{ep})}-2<0.
+ \label{eq:prevalence-multi-issue}
+\end{equation}
+Indeed this expression is the limit of the issue-averaged
+$F_\mu(z_{ep},k)/g(k)$ as $k\to-\infty$. Requiring
+$|u_{*,p}|<b$ on every issue is sufficient, but not necessary, for this
+channel-averaged inequality.
+
+\subsection{Stability of region IIIb}
+\label{app:iiib-stability}
+
+We now allow opinions, trust, opinion covariance, and trust variance to
+evolve under the original discrete stochastic updates. The result gives
+sufficient conditions for an already developed mixed configuration to
+persist for all future interactions. It does not assume frozen
+class-blind opinions or replace the stochastic schedule by a mean flow.
+
+\paragraph{Coordinates and protected configurations.}
+Let $X$ have the $P\leq K$ issue vectors as rows and have full row rank.
+Write $\mathcal B$ and $\mathcal U$ for the biased and class-blind sets.
+Choose an issue-sign pattern $v_p\in\{-1,1\}$ and camp signs $\zeta_r$,
+with $\zeta_r=\kappa_r$ for $r\in\mathcal B$ and
+$\zeta_r=s_r\in\{-1,1\}$ for $r\in\mathcal U$. Define
+\begin{equation}
+ \mathbf u_r=\zeta_r\operatorname{diag}(v)X\mathbf w_r,\qquad
+ S_r=\operatorname{diag}(v)XC_rX^\top\operatorname{diag}(v).
+ \label{eq:iiib-agenda-coordinates}
+\end{equation}
+Assume each $S_r$ is positive definite and all initial $V_{e|r}>0$.
+Positive components of $\mathbf u_r$
+imply $\sigma_{rp}=\zeta_r v_p$. The target trust signs are
+\begin{equation}
+ \mathcal T_{re}=
+ \begin{cases}
+  \kappa_r\kappa_e,&r\in\mathcal B,\\
+  \zeta_r\zeta_e,&r\in\mathcal U.
+ \end{cases}
+ \qquad
+ m_{re}=\mathcal T_{re}\mu_{e|r},\quad
+ k_{re}=\frac{m_{re}}{\sqrt{1+V_{e|r}}}.
+ \label{eq:iiib-target-trust}
+\end{equation}
+Target-consistent trust has $m_{re}<0$. Put $y_e=\kappa_e\zeta_e$ and
+write $\mathbf e_p$ for the $p$th coordinate vector. Reflection of the
+two evidence fields gives $Z(z_{rep},k_{re})$, where
+\begin{equation}
+ z_{rep}=
+ \begin{cases}
+ b+y_e u_{rp}/\sqrt{1+S_{r,pp}},&r\in\mathcal B,\\
+ u_{rp}/\sqrt{1+S_{r,pp}},&r\in\mathcal U.
+ \end{cases}
+ \label{eq:iiib-perceived-field}
+\end{equation}
+This coordinate change is exact for nonorthogonal agendas as well.
+
+For a positive trust margin $L$, take $z>0$, $k\leq-L<0$ and define
+$A=F_w(z,k)$, $H=-F_C(z,k)=A(A+z)$, and
+$\eta_L=1-2\Phi(-L)>0$. The modulation functions satisfy
+\begin{equation}
+ \eta_L r(z)\leq A\leq r(z),\quad
+ 0<H<1,\quad F_\mu(z,k)<0,\quad -1<F_V(z,k)<0.
+ \label{eq:iiib-modulation-bounds}
+\end{equation}
+For the upper curvature bound, use
+$r(z)[z+r(z)]=1-\operatorname{Var}(U\mid U\leq z)<1$ for a standard
+Gaussian $U$. Reflection and exchange of the two fields give the analogous
+bound $-1<F_V<0$. Also $Z(z,k)>1/2$, so the evidence floor is inactive.
+For $z\geq\delta>0$, the trust-saturation error obeys
+\begin{equation}
+ 0\leq r(z)-F_w(z,k)
+ =\frac{\Phi(k)g(z)}{\Phi(z)Z(z,k)}
+ \leq\frac{\Phi(-L)r(\delta)}{\eta_L\Phi(\delta)}.
+ \label{eq:iiib-trust-error}
+\end{equation}
+
+For a selected issue $p$, the exact updates are
+\begin{align}
+ \Delta\mathbf u_r&=
+ \epsilon_{re}\frac{S_r\mathbf e_p}{\sqrt{1+S_{r,pp}}}A,
+ \qquad
+ \epsilon_{re}=\begin{cases}y_e,&r\in\mathcal B,\\1,&r\in\mathcal U,
+ \end{cases}\nonumber\\
+ S_r^+&=S_r-\frac{H}{1+S_{r,pp}}
+             (S_r\mathbf e_p)(S_r\mathbf e_p)^\top.
+ \label{eq:iiib-exact-updates}
+\end{align}
+In particular, $S_r$ remains positive definite and decreases in the
+positive-semidefinite order. Two identities control the cross-couplings
+and the stochastic opinion movement.
+
+\paragraph{Precision and the covariance-loss budget.}
+Writing $Q_r=S_r^{-1}$, the Sherman--Morrison identity gives
+\begin{equation}
+ Q_r^+=Q_r+\frac{H}{1+S_{r,pp}(1-H)}\mathbf e_p\mathbf e_p^\top.
+ \label{eq:iiib-precision}
+\end{equation}
+Only the selected diagonal precision changes. Decompose
+$Q_r=\Lambda_r+E_r$, with $\Lambda_r$ diagonal and $E_r$ off-diagonal.
+At the start of the persistence calculation require
+\begin{equation}
+ \theta_r=\|E_r\Lambda_r^{-1}\|_\infty<\tfrac12,
+ \qquad \omega_r=\frac{\theta_r}{1-2\theta_r}.
+ \label{eq:iiib-precision-dominance}
+\end{equation}
+Since the diagonal precision increases, this initial $\theta_r$ bounds
+all later values before escape. Expanding
+$S_r=\Lambda_r^{-1}(I+E_r\Lambda_r^{-1})^{-1}$ in a Neumann series
+bounds the remainder by $\theta_r/(1-\theta_r)$ and its diagonal from
+below by $1-\theta_r/(1-\theta_r)$. Thus
+\begin{equation}
+ \sum_{j\ne i}|S_{r,ij}|\leq\omega_r S_{r,ii}.
+ \label{eq:iiib-cross-covariance}
+\end{equation}
+Moreover, $A^2\leq A(A+z)=H$ gives the pathwise inequality
+\begin{equation}
+ \|\Delta\mathbf u_r\|^2
+ =\frac{A^2\|S_r\mathbf e_p\|^2}{1+S_{r,pp}}
+ \leq\operatorname{tr}S_r-\operatorname{tr}S_r^+.
+ \label{eq:iiib-noise-budget}
+\end{equation}
+This uses the original discrete update size, without a diffusion approximation.
+
+\paragraph{Explicit neighborhood conditions.}
+All constants below are calculated from the initial microscopic state.
+For a biased receiver, define
+$q=\#\{e\ne r\mid\kappa_e\zeta_e=1\}/(N-1)$.
+This is the same for all biased receivers, since each excluded biased
+speaker has $\kappa_r\zeta_r=1$. Assume $1/2<q<1$ and that the root
+$u_*$ of Equation~\eqref{eq:prevalence-root} satisfies $0<u_*<b$.
+Choose an outer radius $R>0$ such that
+\begin{equation}
+ l=u_*-R>0,\qquad u_+=u_*+R<b,\qquad \delta=b-u_+>0.
+ \label{eq:iiib-outer-interval}
+\end{equation}
+For the drift $\psi(u)=q r(b+u)-(1-q)r(b-u)$, choose a lower restoring slope
+$\lambda>0$ with $-\psi'(u)\geq\lambda$ on $[l,u_+]$.
+An explicit admissible choice is
+\begin{equation}
+\begin{split}
+ \lambda={}&q r(b+u_+)[r(b+u_+)+b+l]\\
+ &+(1-q)r(b-l)[r(b-l)+b-u_+].
+\end{split}
+\label{eq:iiib-slope}
+\end{equation}
+Require $k_{re}\leq-K_r<0$ on every non-self channel and let
+$c_r=\max_p S_{r,pp}$ for both receiver types. Put
+\begin{equation}
+ \varepsilon_r=\frac{c_r[u_++r(\delta)]}{2}
+ +\frac{\Phi(-K_r)r(\delta)}{[1-2\Phi(-K_r)]\Phi(\delta)}.
+ \label{eq:iiib-drift-error}
+\end{equation}
+Choose the inner radius $h_r$ so that
+\begin{equation}
+ \frac{\varepsilon_r+\omega_r r(\delta)}{\lambda}<h_r<R.
+ \label{eq:iiib-biased-condition}
+\end{equation}
+Initially all $u_{rp}$ must lie in $(l,u_+)$.
+The inner set is $\mathcal I_r=[u_*-h_r,u_*+h_r]^P$, the outer set
+is $\mathcal O_r=(l,u_+)^P$, and the gap is $d_r=R-h_r$.
+
+For a class-blind receiver choose $0<L_r<H_r$, require
+$u_{rp}>L_r$ and $k_{re}\leq-K_r<0$, and impose
+\begin{equation}
+ \frac{[1-2\Phi(-K_r)]r(H_r)}{\sqrt{1+c_r}}
+ >\omega_r r\!\left(\frac{L_r}{\sqrt{1+c_r}}\right).
+ \label{eq:iiib-classblind-condition}
+\end{equation}
+Here $\mathcal I_r=[H_r,\infty)^P$, $\mathcal O_r=(L_r,\infty)^P$,
+and $d_r=H_r-L_r$. The constants can differ between receivers. These conditions allow
+full, nondiagonal agenda-field covariances.
+
+\paragraph{Inward conditional drift.}
+Before any receiver leaves its outer set, all $z_{rep}>0$. Trust therefore
+strengthens in its target direction, $V$ does not increase, $k_{re}$ does
+not increase, and $S_r$ decreases. The initial bounds on
+$K_r,c_r,\theta_r$, and $\omega_r$ consequently remain valid.
+For a biased receiver, the conditional mean opinion increment given that receiver, averaging
+uniformly over emitters and issues, is $S_r\mathbf g_r/P$, where
+\begin{equation}
+ g_{rj}=\frac{1}{\sqrt{1+S_{r,jj}}}
+ \frac{1}{N-1}\sum_{e\ne r}y_e
+ F_w\!\left(b+\frac{y_e u_{rj}}{\sqrt{1+S_{r,jj}}},k_{re}\right).
+ \label{eq:iiib-mean-field}
+\end{equation}
+Equations~\eqref{eq:iiib-modulation-bounds}--\eqref{eq:iiib-trust-error},
+$|r'|<1$, and $1-(1+c)^{-1/2}\leq c/2$ imply
+$|g_{rj}-\psi(u_{rj})|\leq\varepsilon_r$ and
+$|g_{rj}|\leq r(\delta)$. For a coordinate outside its inner interval,
+\begin{equation}
+\begin{split}
+ \operatorname{sign}(u_{rj}-u_*)(S_r\mathbf g_r)_j
+ &\leq S_{r,jj}\bigl[-\lambda|u_{rj}-u_*|
+                 +\varepsilon_r+\omega_r r(\delta)\bigr]<0.
+\end{split}
+\label{eq:iiib-inward-biased}
+\end{equation}
+For a class-blind receiver every component of $\mathbf g_r$ is positive.
+If $u_{rj}<H_r$, its own component is at least
+$g_{\min}=[1-2\Phi(-K_r)]r(H_r)/\sqrt{1+c_r}$. The other components
+are at most $g_{\max}=r(L_r/\sqrt{1+c_r})$. Consequently
+$(S_r\mathbf g_r)_j\geq S_{r,jj}(g_{\min}-\omega_r g_{\max})>0$.
+The drift points toward the inner sets for both receiver types.
+
+\paragraph{Persistence bound.}
+Let $\tau$ be the first microscopic time that any $\mathbf u_r$ leaves
+$\mathcal O_r$, and define squared distances to the inner sets by
+\begin{equation}
+ V_r^{\mathrm{dist}}(\mathbf u)=
+ \begin{cases}
+ \displaystyle\sum_p(|u_p-u_*|-h_r)_+^2,&r\in\mathcal B,\\
+ \displaystyle\sum_p(H_r-u_p)_+^2,&r\in\mathcal U,
+ \end{cases}
+ \quad (x)_+=\max(x,0).
+ \label{eq:iiib-distance}
+\end{equation}
+Write $D_r^2=V_r^{\mathrm{dist}}(\mathbf u_r(0))$ and
+\begin{equation}
+ E_0=\sum_r\frac{D_r^2+\operatorname{tr}S_r(0)}{d_r^2}.
+ \label{eq:iiib-initial-budget}
+\end{equation}
+Under the stated conditions, the probability over future independent,
+uniform receiver--emitter--issue draws satisfies
+\begin{equation}
+ \boxed{\displaystyle
+ \Pr(\tau=\infty\mid\text{initial state})
+ \geq\max\!\left\{0,\,1-\sum_r
+       \frac{D_r^2+\operatorname{tr}S_r(0)}{d_r^2}\right\}.}
+ \label{eq:iiib-persistence-R4}
+\end{equation}
+
+Squared distance to a closed convex set has a $2$-Lipschitz gradient.
+For any increment, including one that jumps out of the outer set,
+\begin{equation}
+ V_r^{\mathrm{dist}}(\mathbf u+\Delta\mathbf u)
+ \leq V_r^{\mathrm{dist}}(\mathbf u)
+   +\nabla V_r^{\mathrm{dist}}(\mathbf u)\cdot\Delta\mathbf u
+   +\|\Delta\mathbf u\|^2.
+ \label{eq:iiib-distance-step}
+\end{equation}
+The inward drift makes the conditional expectation of the middle term
+nonpositive. Combining this inequality with
+Equation~\eqref{eq:iiib-noise-budget} gives, conditional on the past and
+the selected receiver,
+\begin{equation}
+ \mathbb E\!\left[V_r^{\mathrm{dist}}(\mathbf u_r^+)
+                 +\operatorname{tr}S_r^+\mid\text{past},r\right]
+ \leq V_r^{\mathrm{dist}}(\mathbf u_r)+\operatorname{tr}S_r.
+ \label{eq:iiib-supermartingale-step}
+\end{equation}
+Other receivers do not change. The stopped process
+\begin{equation}
+ M_n=\sum_r\frac{V_r^{\mathrm{dist}}(\mathbf u_r(n\wedge\tau))
+                   +\operatorname{tr}S_r(n\wedge\tau)}{d_r^2}
+ \label{eq:iiib-supermartingale}
+\end{equation}
+is therefore a nonnegative supermartingale with $M_0=E_0$.
+At escape, at least one distance is at least $d_r$, so $M_\tau\geq1$.
+Optional stopping at $n\wedge\tau$ yields
+$\Pr(\tau\leq n)\leq\mathbb E M_{n\wedge\tau}\leq E_0$.
+Letting $n\to\infty$ proves Equation~\eqref{eq:iiib-persistence-R4}.
+The bound concerns the entire future and does not assume independence
+between the agents' trajectories.
+
+\paragraph{What persists and converges.}
+Almost surely on $\tau=\infty$, emitted signs remain fixed and the class-blind opinion
+camps retain their membership. Each channel is sampled infinitely often
+almost surely. Its oriented distrust $m_{re}<0$ decreases, while its variance
+does not increase. The positive lower bounds on $z$ hold on every issue. If $m_{re}$ were
+bounded, $k_{re}$ would stay in a compact interval, so $-F_\mu$ would have
+a positive uniform lower bound. The inequality $-F_V<1$ gives, after $j$ visits,
+\begin{equation}
+ V_{j+1}\geq\frac{V_j}{1+V_j},\qquad
+ V_j\geq\frac{1}{V_0^{-1}+j},\qquad \sum_j V_j=\infty.
+ \label{eq:iiib-variance-lower-bound}
+\end{equation}
+The accumulated distrust decrements would then diverge, a contradiction.
+Hence $m_{re},k_{re}\to-\infty$ and
+$\eta_{e|r}\to\mathcal T_{re}$. A positive implementation floor on trust
+variance preserves these arguments and the persistence bound.
+
+For biased receivers, $z$ stays in the compact interval
+$[\delta,b+u_+]$, so the positive curvature $H$ is bounded away from zero.
+Equation~\eqref{eq:iiib-precision} and positive issue frequencies imply,
+in global microscopic time $n$,
+\begin{equation}
+ S_{r,pp}=\Theta(n^{-1}),\qquad S_{r,pq}=O(n^{-2})\quad(p\ne q).
+ \label{eq:iiib-covariance-asymptotics}
+\end{equation}
+Thus each coordinate has effective gains with divergent sum and
+square-summable squares. Its drift tends to $\psi(u)$ as $S_r\to0$ and
+$k_{re}\to-\infty$. Cross-coordinate increments are absolutely summable,
+and the centered increments stopped at escape have summable conditional second
+moments by Equation~\eqref{eq:iiib-noise-budget}, so their martingale converges. Outside any fixed neighborhood of
+$u_*$, strict decrease of $\psi$ gives a uniform restoring sign. At late times
+the vanishing drift error, martingale tails, and cross-coordinate tails
+cannot offset this drift. The divergent total gain forces entry and rules
+out repeated excursions of fixed size. Therefore
+\begin{equation}
+ u_{rp}(n)\longrightarrow u_*\qquad(r\in\mathcal B,\;p=1,\ldots,P).
+ \label{eq:iiib-opinion-convergence}
+\end{equation}
+Covariance annealing does not freeze these opinions before they relax.
+
+The limiting trust--class alignment follows from counting directed pairs. Let
+$N_B=|\mathcal B|$, $N_U=|\mathcal U|$, and
+$Y_U=\sum_{r\in\mathcal U}\kappa_r s_r$. Biased receiver rows contribute
+$N_B(N-1)$ to the directed trust--class sum. Class-blind rows contribute
+$Y_U(N_B+Y_U)-N_U$, including the exclusion of self-edges. Hence
+\begin{equation}
+ \Rmuc\longrightarrow
+ \frac{N_B(N-1)+Y_U(N_B+Y_U)-N_U}{N(N-1)}.
+ \label{eq:iiib-trust-class-limit}
+\end{equation}
+For exactly class-balanced class-blind camps, $Y_U=0$, giving
+$f_{\mathrm{real}}-(1-f_{\mathrm{real}})/(N-1)$, where
+$f_{\mathrm{real}}=N_B/N$ is the realized biased fraction.
+
+\paragraph{Evaluation on saved IIIb configurations.}
+The sufficient conditions were evaluated on twelve saved $N=40$, $K=30$,
+$P=5$ societies at $(b,\fb)=(1,0.5)$, at both $10^5$ and $10^6$
+interactions per ordered pair. All $24$ checkpoints satisfy the conditions
+with their original agendas, full covariances, trust means, and variances.
+The biased outer radius is $0.8\min(u_*,b-u_*)$, the inner radius is
+$2[\varepsilon_r+\omega_r r(\delta)]/\lambda$, and class-blind outer and
+inner floors are $0.5$ and $2.5$. All initial fields already lie in their
+inner sets, so $D_r=0$ and only covariance traces contribute to the bound.
+
+\begin{table}[htbp]
+ \centering
+ \caption{\textbf{Analytical lower bounds on persistence over all future
+ interactions.} These are floating-point evaluations of
+ Equation~\eqref{eq:iiib-persistence-R4} conditional on each checkpoint.
+ They quantify the bound across the twelve initial states.}
+ \label{tab:iiib-persistence-bounds}
+ \small
+ \begin{tabular}{rrrr}
+ \toprule
+ Time per ordered pair & Societies & Minimum lower bound & Mean lower bound\\
+ \midrule
+ $10^5$ & $12$ & $96.642\%$ & $97.814\%$\\
+ $10^6$ & $12$ & $98.992\%$ & $99.412\%$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For these configurations the conditional limit in
+Equation~\eqref{eq:iiib-trust-class-limit} is at least $0.487179$.
+Independent checks against the original C++ simulator include $300$
+one-step field/covariance comparisons, with maximum discrepancy
+$1.47\times10^{-15}$, and $80$ enumerated conditional-drift checks, all
+nonpositive. These numerical tests check the implementation of the identities.
+
+The result establishes conditional local persistence of IIIb's mixed
+organization and convergence of the biased agenda fields. It does not
+prove attraction from random initialization, certify every point in the
+IIIb-colored region, or give a uniform bound on full-space $\Rcw$ for all
+stochastic trajectories. In particular, preserved camp membership does not
+require the full-space opinion geometry to remain numerically unchanged.

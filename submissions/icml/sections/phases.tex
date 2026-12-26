@@ -1,0 +1,61 @@
+\section{Collective phases}
+\label{sec:macro}
+
+\subsection{A prediction at zero bias}
+\label{sec:no-disc}
+
+We begin with an observable common to the theory and the LLM experiments. For each issue $p$, let $m_p$ be the fraction of the population on the more popular side. We summarize the population by the mean majority share $\bar m=P^{-1}\sum_p m_p$. We say a population reaches \emph{opinion consensus} at a given time if $m_p\geq0.9$ on \emph{every} issue. A high mean can conceal a single divisive issue.
+
+At $a=b=0$ a symmetry of the microscopic rule fixes the distribution of $m_p$ despite the feedback between opinion and trust. Choose a sign $s_I$ independently for each agent and make the transformation
+\begin{equation}
+ \mathbf w_I\longmapsto s_I\mathbf w_I,\qquad
+ \mu_{J|I}\longmapsto s_Is_J\mu_{J|I}.
+ \label{eq:sign}
+\end{equation}
+The two fields of an exchange acquire the same sign $s_rs_e$. Since $Z(-h,-k)=Z(h,k)$, updating the transformed states gives exactly the transformed updates. If the initial law is invariant under these sign choices, it stays invariant at every fixed time for any externally specified schedule.
+
+On a given issue, this transformation connects every assignment of signs to every other one. Hence the number of supporters has distribution $\operatorname{Binomial}(N,1/2)$, provided ties have probability zero. For $N=40$ the expected majority share is $56.27\%$ at every fixed time, and
+\begin{equation}
+ \Pr\!\left(\min_p m_p\geq0.9\right)
+ \leq 2^{-39}\sum_{j=0}^4\binom{40}{j}
+ \simeq 1.86\times10^{-7}.
+ \label{eq:bound-main}
+\end{equation}
+The bound uses only one issue and allows arbitrary dependence between issues (Appendix~\ref{app:zero-symmetry}).
+
+This result leaves room for strong social order. A population can split into two camps of comparable size whose members agree on every issue within each camp and disagree across camps. Camp membership varies across realizations. We observe this organization in unbiased simulations (Appendix~\ref{app:balance-d0}). Either a nonzero shift or a preference for trusting strangers in the initial conditions can break the symmetry.
+
+\subsection{The phase diagram}
+\label{sec:results}
+
+To separate agreement from the organization of trust, define the opinion overlap and signed trust
+\begin{equation}
+ \rho_{IJ}=\frac{\mathbf w_I^\top\mathbf w_J}
+ {\|\mathbf w_I\|\|\mathbf w_J\|},\quad
+ \eta_{J|I}=1-2\Phi(h_{\mu,J|I}).
+ \label{eq:pairwise}
+\end{equation}
+Write $\bar\eta_{IJ}=(\eta_{J|I}+\eta_{I|J})/2$ and $G_{IJ}=\kappa_I\kappa_J$.
+Averaging over unordered pairs of distinct agents gives
+\begin{equation}
+ \Tmu=\langle\bar\eta\rangle,\quad
+ \Rwmu=\langle\rho\bar\eta\rangle,\quad
+ \Rmuc=\langle\bar\eta G\rangle .
+ \label{eq:correlations}
+\end{equation}
+These measure mean trust, the alignment of trust with opinions and its alignment with group membership. We also measure opinion--group alignment $\Rcw=\langle\rho G\rangle$. These products are uncentered, so the pairwise distributions help interpret them.
+
+We simulate $N=40$ agents on $P=5$ random issues in $K=30$ dimensions. Each starts with independent standard Gaussian weights and independent distrust values uniform on $[-1,1]$. At each step we draw a speaker, a distinct receiver and an issue uniformly. Figure~\ref{fig:phase} shows a $101\times101$ grid with one realization per point and $780{,}000$ exchanges per realization. The four columns on the right show representative populations at $(a,b)=(0,0),(0,0.8),(0.8,0),(1,1)$, respectively. For example, the first two columns both show two camps, but only in the second does color predict camp membership.
+
+\paragraph{Polarization.} Near the origin, two mutually distrustful camps form. Trust tracks agreement, so $\Rwmu>0$, but the arbitrary labels give little information about camp membership.
+
+\paragraph{Discrimination.} When positive group bias dominates, the two camps tend to follow the labels. Both $\Rmuc$ and $\Rcw$ are positive. Agents with the same label tend to trust one another and take the same sides.
+
+\paragraph{Consensus.} When agreeableness is sufficiently strong relative to group bias, agents come to trust one another across group boundaries. $\Tmu$ approaches one and the population aligns on the agenda. Latent weights can still differ along directions that none of the issues probe (Appendix~\ref{app:conserved}).
+
+\paragraph{Frustration.} When $a$ and $b$ are large and comparable, the within-group shift $a+b$ is large while the cross-group shift $a-b$ is small. Within-group trust coexists with mixed cross-group ties. No partition into two camps can satisfy all these relations. At $(1,1)$ in the displayed grid, $27.5\%$ of directed trust triangles have a negative sign product.
+
+\subsection{A symmetry of the phase diagram}
+Taking $s_I=\kappa_I$ in Eq.~\eqref{eq:sign} exchanges the roles of $a$ and $b$. Indeed, multiplying $a+bG_{re}$ by $G_{re}$ gives $b+aG_{re}$. A trajectory with unanimous opinions maps to one with a perfect group split. With the symmetric initialization, the mean trust at $(a,b)$ thus has the same distribution as trust--group alignment at $(b,a)$. On the diagonal $a=b$, the expected majority share on any issue is at most $75\%$ for equally sized groups. With the uniform random schedule, group bias alone ($a=0$, any common $b$) gives at most a $5.30\times10^{-7}$ probability of opinion consensus at a fixed time for $N=40$ (Appendix~\ref{app:exchange-symmetry}).
+
+\paragraph{The crossover to consensus.} We use the term phase for a collective regime observed at finite size and time. To resolve the crossover to consensus, we repeat the experiment at 15 values of $a$ along $b=0$, matching initial conditions and schedules across values for each of 40 seeds. At the final horizon (Figure~\ref{fig:validation}b), the fraction reaching opinion consensus rises from $3/40$ at $a=0.2$ to $25/40$ at $0.3$ and $39/40$ at $0.4$. Thus the sign of $a$ alone cannot locate a population on the diagram. Appendix~\ref{app:parameters} details the simulations. Appendix~\ref{app:bias-prevalence} examines the complementary case in which group bias varies in prevalence across agents.
