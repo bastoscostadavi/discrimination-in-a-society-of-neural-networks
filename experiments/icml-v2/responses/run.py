@@ -251,7 +251,20 @@ def analyze(inputs):
         np.testing.assert_array_equal(data["shared"][:, :CYCLE], data["frozen"][:, :CYCLE])
     fits = [dict(model=k, **asdict(rule), probe_rmse=rmse(probe_errors(rule, probes)))
             for k, rule in rules.items()]
-    return {"fits": fits, "scores": list(score(predictions, d)), **outcomes(paths)}
+    # Match each learning rule to its own prior, without another fit.
+    # This isolates the value of a history conditional on the other coefficients.
+    ablations = []
+    for key in ("shared", "zero", "opinion_only", "trust_only", "separate"):
+        rule = replace(rules[key], alpha_mu=0.)
+        frozen, _ = simulate(initial, schedule, rule, observed=d)
+        np.testing.assert_array_equal(predictions[key][:, :CYCLE], frozen[:, :CYCLE])
+        if key == "shared":
+            np.testing.assert_array_equal(predictions["frozen"], frozen)
+        for row in score({"adaptive": predictions[key], "frozen": frozen}, d):
+            if row["sample"] in ("repeat", "repeat_opposed", "second_other_issue"):
+                ablations.append(dict(model=key, **row))
+    return {"fits": fits, "scores": list(score(predictions, d)),
+            "ablations": ablations, **outcomes(paths)}
 
 
 def check_csv(path, rows):

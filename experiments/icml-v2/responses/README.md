@@ -35,9 +35,10 @@ python3 -B run.py --check
 python3 -B run.py
 ```
 
-The first two commands check the analysis without overwriting data. The third regenerates the five result tables.
+The first two commands check the analysis without overwriting data. The third regenerates the six result tables.
 
 - [fits.csv](results/fits.csv) gives fitted coefficients and training errors. [scores.csv](results/scores.csv) contains pooled and per-population one-step errors, sample sizes and movement counts. Empty scores indicate an empty sample.
+- [ablations.csv](results/ablations.csv) pairs each adaptive fit with its own frozen counterpart, keeping its original opinion rule and starting distrust. On all repeat encounters the paired RMSEs (adaptive, frozen) are 4.141 and 3.738 for the shared shift, 4.578 and 4.576 for zero, 3.641 and 3.627 for the opinion shift alone, 4.664 and 4.543 for the trust shift alone, and 4.207 and 3.565 for separate shifts. For the 107 opposed repeats, the zero and opinion-only fits do slightly better with an evolving field. This exploratory comparison reuses the same observations and supplies no independent validation.
 - [rollouts.csv](results/rollouts.csv) summarizes autonomous forecasts. [trajectories.csv](results/trajectories.csv) gives the pooled mean and range across the five populations by round. [endpoints.csv](results/endpoints.csv) gives individual crossing times and winners (+1 for, −1 against, 0 tied). A sustained crossing persists to round 195. Empty crossing times indicate no such crossing.
 - [data](data/) contains the anonymous no-label subset from the December 26 ICML archive. The original inputs under `submissions/icml/analysis` are `calibration/{probes.csv,initial.json,societies.csv.gz}` and `agreeableness/fits.json`. [extract.py](extract.py) selects the 36 no-label probes, the five starting matrices and the 39,000 numeric records from populations large0 through large4. It omits class, prompt and trust reports. The original coefficients are retained in [reference.json](data/reference.json) and used for replay after independently refitting and checking agreement.
 
