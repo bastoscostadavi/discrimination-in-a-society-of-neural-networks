@@ -1,118 +1,43 @@
-\section{Measuring LLM agreeableness}
+\section{Predicting consensus from LLM responses}
 \label{sec:calibration}
 
-We test whether the phase diagram can be connected to LLM populations without fitting their final state. We estimate the shifts from isolated Haiku exchanges. We then ask where these estimates lie in the full opinion model and whether they improve the prediction of individual updates in separate populations.
+We now return to the Haiku populations of Section~\ref{sec:llm-populations}. Our test is retrospective. We estimate $a$ from isolated responses and use no population outcomes in the fit.
 
-\subsection{From isolated exchanges to effective fields}
+\subsection{Estimating agreeableness}
 
-We collected 252 isolated Haiku responses using the same five issues and utterances. We varied the receiver's initial view, its history with the speaker and the presence of group cues. The four prompts gave no labels, labels alone, an instruction to favor one's own group or an instruction to favor the other group. Labeled trials included both same-group and cross-group speakers. Each call elicited one update. Some prompts supplied a short history, so an isolated call need not represent a first encounter.
+We presented Haiku with a speaker's position and asked it to revise a given opinion. We used the same issues and arguments as in the population experiments, without group labels. Of the 36 exchanges, 12 were first encounters and 24 included a short history with the speaker.
 
-\paragraph{Interpreting trust.}
-The opinion model draws a sharp distinction between a speaker who is uninformative and one whose statements are evidence for the opposite conclusion. A low rating for the soundness of someone's judgment need not convey the latter. In 112 probes we supplied a prior trust rating of 25 or 45 out of 100. The receiver moved toward the speaker in 97 cases, away in nine and stayed put in six. Mapping these ratings directly to $\hmu=-\Phi^{-1}(t/100)>0$ predicts movement away for \emph{every} $a$ and $b$ when the opinion gain is positive (Eq.~\eqref{eq:w-modulation}). We therefore treat trust as latent and estimate the fields from opinion changes.
+In 13 of 16 exchanges with an assigned trust rating below 50, the listener moved \emph{toward} the speaker. Interpreting these ratings as active distrust would preclude such movement for every $a$. We therefore infer trust from behavior.
 
-\paragraph{A reduced description.}
-Let $u$ be the receiver's rating of the side stated by the speaker, in points out of 100. For a negative message this is 100 minus its rating of the original claim. Write $z=\Phi^{-1}(u/100)$ and $h=z+a_x+b_xG_{re}$, where $x$ indexes the prompt. With a pair-specific distrust field $k$ initialized at $h_0$, we predict
+Let $u$ be the listener's prior support for the speaker's side on a scale from 0 to 100. We clip $u/100$ to $[0.005,0.995]$ before taking its probit $z$. We model the response by
 \begin{align}
- \widehat u'&=100\,\Phi\!\left(z+\alpha_w\Fw(h,k)\right),\label{eq:observation}\\
- k'&=k+\alpha_\mu\Fmu(h,k).\label{eq:latent-trust}
+ \widehat u' &= 100\,\Phi\!\left(z+\alpha_w\Fw(z+a,k)\right),\label{eq:observation}\\
+ k' &= k+\alpha_\mu\Fmu(z+a,k).\label{eq:latent-trust}
 \end{align}
-The shared gains $\alpha_w,\alpha_\mu$ replace the varying susceptibilities of the full vector model. We fit them, $h_0$ and the prompt-specific fields by least squares on the 252 opinion ratings, fixing $b_x=0$ without labels. This is a scalar approximation to the local response. We transfer only the two shifts to the full phase diagram.
+Here $k$ is the listener's latent distrust of this speaker. It starts at $h_0$ and evolves with each statement in the pair's history. The gains $\alpha_w$ and $\alpha_\mu$ replace the changing susceptibilities of the vector model.
 
-\begin{table}[t]
-\centering
-\caption{\textbf{Haiku estimates from isolated exchanges.} Each row gives a point in Figure~\ref{fig:placement}. The last column gives the range of $\hat a$ when we leave out each focal issue in turn.}
-\label{tab:llm-calibration}
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Prompt & $\hat a$ & $\hat b$ & Range of $\hat a$ \\
-\midrule
-No labels & 0.90 & 0 (fixed) & 0.70--0.97 \\
-Labels only & 1.22 & $-0.06$ & 1.03--1.45 \\
-Favor in-group & 1.14 & $-0.19$ & 0.99--1.23 \\
-Favor out-group & 1.16 & $+0.21$ & 0.96--1.25 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Fitting the revised opinions by least squares gives $\hat a=0.792$. The fitted opinion gain is $1.08$ and $h_0=-1.25$. The trust gain reaches its upper bound of $8$, so the strength of trust learning remains uncertain.
 
-The estimated agreeableness is positive under all four prompts (Table~\ref{tab:llm-calibration}). It remains positive in all 20 combinations of prompt and omitted focal issue. The fitted stranger field reaches the most trusting allowed value, $h_0=-3$, and the fitted trust gain is nearly zero. Consequently the fit mainly describes how opinion change depends on prior agreement. The data provide little support for identifying the dynamics of latent trust from these probes alone.
+The fitted shift lowers the threshold at which the predicted distrust update in Eq.~\eqref{eq:latent-trust} changes sign from $u=50$ to $u=100\,\Phi(-\hat a)\simeq21.4$. At $u=25$, a prior used in the probes, the model thus predicts that the listener gains trust in a speaker it initially opposes.
 
-The signs of the two instructed group shifts deserve attention. Favoring one's own group gives $\hat b<0$, even though agents assign that group higher trust ratings. With high trust nearly fixed, a larger $h$ makes the message less surprising and reduces $\Fw$. At the estimated $k=-3$, the derivative $\partial_h\Fw=-\Fw(\Fw+h)$ is negative throughout the range of the probe fields. A negative $b$ can therefore produce more movement toward an in-group speaker. This explains the fitted signs and limits their interpretation as measures of group preference. Appendix~\ref{app:llm-calibration} compares trust readouts.
+\subsection{Does the population reach consensus?}
+
+We transfer only $\hat a$ to the population models, retaining the symmetric initial conditions. For 40 agents and five issues, the reduced model predicts a consensus probability above $99.9\%$ (Figure~\ref{fig:phase}). In the full model, all 40 runs at $\hat a$ are unanimous after 500 exchanges per ordered pair on average. None of the 40 matched runs at $a=0$ reach consensus.
+
+All five Haiku populations reach consensus, as predicted. The timescale is different. After five cycles, the mean majority share in Haiku is $99.7\%$. At the same number of exchanges the full model reaches only $79.85\%$, and none of its 40 populations meet the consensus criterion. After twice as many exchanges, mean agreement reaches $98.99\%$.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/placement}
-\caption{\textbf{Haiku estimates in the consensus region.}
-The four points come from isolated opinion updates. The background is a second sweep of the full model with the same color scale as Figure~\ref{fig:phase}. Dashed lines mark the overlap of the two grids.}
-\label{fig:placement}
+\includegraphics[width=\linewidth]{figures/individual_updates}
+\caption{\textbf{Opinion changes in separate Haiku populations.}
+Dots show the mean change in support for the speaker's side. Bars span the five population means. We average observations and predictions over the same exchanges in each ten-point interval and plot them at the mean prior support.}
+\label{fig:individual-updates}
 \end{figure}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/validation}
-\caption{\textbf{Local predictions and collective dynamics.}
-(a) Observed and predicted changes in support for the speaker's side in the five 40-agent Haiku populations. We average all three series over the same exchanges in each ten-point interval of prior support and plot them at the mean prior support. Positive values indicate movement toward the speaker. (b) Mean majority share across 40 realizations of the full model per value of $a$ under symmetric initialization. The curves show three observation times. The vertical line marks the no-label estimate from isolated Haiku responses.}
-\label{fig:validation}
-\end{figure*}
+\subsection{Does the fit predict individual updates?}
 
-\subsection{Placing the estimates on the phase diagram}
+We next predict each listener's response in the five archived Haiku populations given its actual prior opinion, the speaker's side and their history. We compare with the same model at $a=0$, refitting all other parameters on the isolated exchanges.
 
-We simulate the full vector model at each estimated point, restoring its original random initialization and evolving uncertainties. Three estimates lie outside the positive unit square, so we simulate a second grid spanning all four (Figure~\ref{fig:placement}). At each exact coordinate we run 20 realizations. All 80 end in unanimity on all five issues, with mean trust near $0.99$. The estimates from isolated interactions thus place Haiku in the consensus phase.
+Allowing for agreeableness improves predictions in every population. Across the $39{,}000$ updates, the root mean squared error falls from $5.10$ to $4.55$ points. The unshifted model tends to overestimate how much listeners change their minds (Figure~\ref{fig:individual-updates}). Even in the $1{,}984$ exchanges where the listener initially opposed the speaker, the error falls from $10.81$ to $9.71$. A rule that moves the listener a fixed fraction of the way toward the speaker gives an overall error of $5.48$ after fitting that fraction on the same probes. Keeping the previous opinion gives $6.38$.
 
-The agreement concerns the collective regime. The full model underestimates how quickly Haiku reaches it (Figure~\ref{fig:validation}b). At the no-label estimate, the mean majority share in 40 additional runs is $80.9\%$ after five exchanges per ordered pair on average, compared with $99.7\%$ for Haiku. It reaches $99.1\%$ after ten and $100\%$ after 500. A numerical exchange and an LLM exchange differ in the schedule, the representation of issues and the size of an update.
-
-\subsection{Predicting individual changes of opinion}
-
-\begin{table}[t]
-\centering
-\caption{\textbf{Prediction error on separate Haiku populations.} Root mean squared error in rating points on a 0--100 scale, pooled over 1,350 updates at $N=10$ and 39,000 at $N=40$. All fitted predictors use the same isolated responses.}
-\label{tab:heldout}
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Predictor & $N=10$ & $N=40$\\
-\midrule
-Keep previous opinion & 12.40 & 6.38\\
-Move a fixed fraction & 7.05 & 4.81\\
-Fraction by prompt and group & 6.77 & 5.48\\
-No shifts & 7.15 & 4.54\\
-Prompt-specific $a$ only & 6.56 & 4.33\\
-Prompt-specific $a,b$ & \textbf{6.16} & \textbf{4.32}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-For each exchange we give the predictor the receiver's actual prior view, the speaker's side and the pair's history up to that point. We predict the next opinion using Eq.~\eqref{eq:observation}. Five ten-agent populations cover the four prompts and an additional condition in which half the agents favor their own group. The five larger populations all lack visible labels. No population response enters the fit. This is a retrospective test on archived populations, which informed the choice of readout.
-
-Table~\ref{tab:heldout} compares the fitted response with a zero-shift model that refits all shared parameters, an agreeableness-only model and simple alternatives. The latter predict $u'=u+\lambda(100-u)$ with a common rate or separate rates for each prompt and group relation. The full fit improves over the zero-shift model in four of five small populations and in all five large ones. The exception is the small no-label population, where the error increases from $6.67$ to $6.80$. At $N=40$, $b$ is fixed to zero, and fitting $a$ alone recovers nearly the entire gain. The small remaining difference reflects refitting shared parameters.
-
-\paragraph{Where the gain comes from.}
-Figure~\ref{fig:validation}a separates the updates by the receiver's prior support for the speaker's side. In the 40-agent populations, $37{,}016$ of $39{,}000$ messages reach a receiver who already leans toward the stated side or is undecided. Here the zero-shift rule tends to predict too much movement, and adding the shifts brings RMSE down from $4.08$ to $3.73$. On the remaining $1{,}984$ messages, the receiver initially disagrees. The fitted response overestimates the persuasiveness of strongly opposed messages and RMSE rises from $9.73$ to $10.33$. The larger errors occur in the exchanges most directly relevant to the persistence of dissent. This split is descriptive, chosen after inspecting the data.
-
-\subsection{What consensus identifies}
-\label{sec:controls}
-
-\begin{table}[t]
-\centering
-\caption{\textbf{Initial trust and agreeableness can both produce consensus.} Number of full-model populations out of 40 with at least 90\% on the same side of every issue. Columns give mean exchanges per ordered pair. Each row uses the same seeds at $b=0$. We abbreviate the no-label estimate as $\hat a=0.895$.}
-\label{tab:trust-control}
-\small
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Initial distrust & Shift & 5 & 10 & 500\\
-\midrule
-Symmetric & $0$ & 0 & 0 & 0\\
-Symmetric & $\hat a$ & 1 & 35 & 40\\
-$h_0=-0.25$ & $0$ & 6 & 16 & 26\\
-$h_0=-0.25$ & $\hat a$ & 33 & 40 & 40\\
-$h_0=-3$ & $0$ & 40 & 40 & 40\\
-$h_0=-3$ & $\hat a$ & 35 & 39 & 40\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-To isolate the role of initial trust, we repeat the full-model simulations with $b=0$ and the same initial distrust field for every pair (Table~\ref{tab:trust-control}). With $h_0=-3$, even at $a=0$ all 40 populations reach unanimity within five exchanges per ordered pair on average. For a milder initial preference to trust, $h_0=-0.25$, the fraction meeting the consensus criterion at that horizon rises from $6/40$ at $a=0$ to $33/40$ at the no-label estimate. With $h_0=-3$, however, adding the shift reduces the count from $40/40$ to $35/40$ at five exchanges. Once trust is already high, a positive shift can slow opinion change by making each message less surprising. Thus agreeableness and initial trust can each favor consensus, with different effects on the rate of convergence.
-
-The reduced predictors provide a further check. When run from initial opinions without feeding back observed responses, even the fixed-fraction rule produces unanimity in the five large populations. The evidence for a positive effective $a$ comes from the shape of the local response and its predictive value. An endpoint alone cannot distinguish these mechanisms.
-
-We did not apply the Haiku calibration to Luna. In a separate controlled test of 630 Luna calls, directly assigning prior trust and using it as the model field gave no stable positive shift or improvement on held-out topics (Appendix~\ref{app:luna}). Luna's increasing agreement is compatible with several mechanisms.
+We also omitted each issue in turn from the fitting targets and scored only population updates on that issue. The estimates remain positive ($0.76$--$1.52$). Pooled error falls from $5.29$ to $4.65$, although only two of five issues improve. We chose the trust interpretation after inspecting the data. In a broader set of prompts, taking trust ratings literally reverses the sign of the estimate and worsens the fit (Appendix~\ref{app:llm-calibration}). A separate test with assigned trust in Luna gives no stable positive estimate (Appendix~\ref{app:luna}).

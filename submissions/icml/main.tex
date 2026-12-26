@@ -35,24 +35,23 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Even when AI agents are individually aligned, new capabilities and safety risks can emerge in multi-agent systems from their interactions.
-We develop a theoretical model linking the \emph{agreeableness} of individual large language model (LLM) agents to the emergence of \emph{consensus} as a collective phase of a multi-agent system.
-We build on a Bayesian model of opinion dynamics in which each agent learns both what to believe and whom to trust.
-We introduce agreeableness as a parameter that measures how much an agent overestimates its agreement with a speaker.
-The more agreeable the agent, the stronger the disagreement needed to erode its trust in the speaker.
-Our phase diagram shows that when agreeableness is sufficiently strong, polarization gives way to consensus.
-The theory predicts how an agent's change of opinion depends on its prior agreement with the speaker and on whether they belong to the same group.
-We use this relation to estimate agreeableness and group bias from individual LLM responses.
-We find that agreeableness is positive and that the estimated parameters lie in the consensus phase.
-In separate simulations of opinion dynamics, LLM societies indeed converge toward consensus without forming polarized camps.
-The loss of dissent may make multi-agent systems less robust to collective errors by removing the check that opposing views can provide in human deliberation.
+Can we predict whether a population of large language model (LLM) agents will reach consensus from how individual agents respond to a speaker?
+Five populations of 40 Claude Haiku agents reached near unanimity, sometimes on opposite sides of the same issue.
+We study this behavior in a Bayesian model of opinion and trust that yields polarization under symmetric initial conditions.
+We introduce \emph{agreeableness}, a shift in perceived agreement that lets a speaker earn trust despite disagreement.
+The shift slightly reduces the probability of agreement after the first exchange, yet can drive the population to consensus.
+In a solvable reduction, the agreeableness required for consensus falls as the inverse square root of the number of issues.
+Simulations trace this effect to trust carrying over across issues.
+An estimate from 36 isolated Haiku exchanges predicts consensus in the five populations, although the model underestimates the speed of convergence.
+Extending the model to group bias reveals a symmetry between consensus and discrimination.
 \end{abstract}
-
 \input{sections/introduction}
-\input{sections/model}
-\input{sections/phases}
 \input{sections/populations}
+\input{sections/model}
+\input{sections/agreeableness}
+\input{sections/phases}
 \input{sections/calibration}
+\input{sections/groups}
 \input{sections/discussion}
 \input{sections/statements}
 
@@ -61,6 +60,9 @@ The loss of dissent may make multi-agent systems less robust to collective error
 \clearpage
 \appendix
 \onecolumn
+\input{appendices/first_contact}
+\input{appendices/reduction}
+\FloatBarrier
 \input{appendices/theory}
 \FloatBarrier
 \input{appendices/populations}

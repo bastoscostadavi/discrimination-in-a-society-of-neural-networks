@@ -1,0 +1,28 @@
+\section{Agreeableness and the first exchange}
+\label{sec:bias-field}
+
+We introduce a uniform shift $a$ in the listener's perception of agreement. In the response functions and the uncertainty updates we now use
+\begin{equation}
+ h=\hw+a,\qquad k=\hmu.
+ \label{eq:disc-field}
+\end{equation}
+We call $a$ \emph{agreeableness}. It has the same value for all listeners in a given society and applies regardless of who is speaking. Because $a$ stays fixed when $s_rs_e=-1$, a nonzero shift breaks the symmetry in Eq.~\eqref{eq:sign}. Reversing all opinions together still leaves the two sides equivalent.
+
+The distinction between agreement and agreeableness is particularly simple when the listener opposes the speaker. At $\hw=-0.3$, the original rule increases distrust. A listener with $a=0.5$ still opposes the speaker but now updates its assessment of the speaker favorably. In general, the distrust mean falls precisely when $\hw>-a$.
+
+\paragraph{Earning trust despite disagreement.}
+\label{sec:first-contact}
+In the first exchange, $\hw$ is Gaussian with mean zero and variance $1/2$. Conditional on initial disagreement, the probability that the listener reduces its distrust of the speaker is therefore
+\begin{equation}
+ \Pr(\Delta\mu_{e|r}<0\mid \hw<0)
+ =\operatorname{erf}(a)
+ \label{eq:erf}
+\end{equation}
+for $a\geq0$. The error function is $\operatorname{erf}(a)=2\Phi(\sqrt{2}a)-1$.
+
+\paragraph{Immediate agreement.} The effect on opinions goes in the opposite direction. Averaged over the same priors, for every finite $a>0$,
+\begin{equation}
+ \Pr(\sigma_r^+=\sigma_e)<\tfrac12=\Pr(\sigma_r=\sigma_e).
+ \label{eq:anticopy}
+\end{equation}
+Here $\sigma_r^+$ denotes the receiver's side after the exchange. To see why, pair listeners equally far from indifference on opposite sides of the issue. After averaging over initial trust, the aligned listener is at least as likely to switch away from the speaker as the opposing listener is to switch toward it. The inequality is strict near indifference (Appendix~\ref{app:first-contact}). At the Haiku estimate $a=0.792$ (Section~\ref{sec:calibration}), the two agents agree after the exchange with probability $49.41\%$, even though $73.73\%$ of initially opposing listeners reduce their distrust. To understand the emergence of consensus we must consider how those changes in trust affect later exchanges.

@@ -1,0 +1,122 @@
+\section{An analytical law for the size of the surviving minority}
+\label{app:reduction}
+
+\subsection{Reduction of the Bayesian response}
+
+For orthogonal issue vectors $\mathbf x_p$, the unshifted fields
+$z_{ip}=\mathbf w_i^\top\mathbf x_p/\sqrt2$ are independent $\mathcal N(0,1/2)$ variables at initialization. Given any fixed vector $v$ with $v_p\in\{-1,1\}$, the least-squares projection of $z_i$ onto its span has coordinates $v_p y_i$, where $y_i=P^{-1}\sum_p v_p z_{ip}$. This projection fixes the variance in Eq.~\eqref{eq:projection} without reference to a population outcome. The axis is fixed independently of the Gaussian draws. Choosing an axis after observing which camps form would generally change this distribution.
+
+Consider a speaker on side $s$ with vote $s v_p$. The receiver's perceived agreement on issue $p$ is $a+s v_p^2 y_i=a+s y_i$. We freeze the opinion covariance at the identity and project back after each update. Equation~\eqref{eq:update-ideo} then changes $y_i$ by $s\Fw(a+s y_i,k)/(2P)$. Each issue contributes the same projected increment for that speaker.
+
+For a fixed $h>0$, the distrust mean decreases under every exposure to the speaker. For $h<0$ it increases. We idealize the response by taking the scaled distrust $k$ to $-\infty$ or $+\infty$, respectively, at the current opinion, before updating the opinion. The limiting values of $\Fw$ are $g(h)/\Phi(h)$ and $-g(h)/\Phi(-h)$, respectively. Averaging over all other speakers, taking continuous small steps in the opinion and measuring time in units that absorb $1/(2P)$ gives Eq.~\eqref{eq:flow}. This construction defines a separate model. It imposes the adjustment of trust and the common axis, with no claim of convergence to this model for the original update rates.
+
+\paragraph{Switching conventions.}
+For $a>0$, upon reaching $|y_i|=a$ the agent enters the region where its sign is fixed. At that boundary use the outward drift, corresponding to the limiting response from the exterior. At $y_i=0$ retain the incoming direction through a transverse crossing and immediately update the other agents' speaker fractions. At $a=0$ every nonzero field has a fixed sign. The initial distribution places zero probability on each of these boundaries. The statements concern final votes, irrespective of convergence of the magnitudes.
+
+\subsection{Majority preservation and initial ties}
+
+For $u\geq0$ we have $r'(u)=-r(u)[u+r(u)]<0$. For $y_i>a$ the two possible messages give positive drift, and for $y_i<-a$ they both give negative drift. With a strict positive majority, a positive listener sees $p_i\geq1/2$. If $p_i=1/2$ the vector field is locally Lipschitz at zero on that side and vanishes there, so the listener cannot arrive at zero in finite time. If $p_i>1/2$ it points inward toward positive opinions at zero. An initially positive majority is therefore preserved. For an initially negative agent with $|y_i|<a$, Eq.~\eqref{eq:drift} bounds its time to switch by $|y_i(0)|/[(2p_i(0)-1)r(a)]$. Once positive it never switches back. The same reasoning applies with signs reversed.
+
+For even $N=2n$, the probability of an initial tie is $\pi_N=2^{-N}\binom{N}{n}$. When both camps have size $n$, excluding the listener gives the opposite camp a slight majority among speakers. If every agent has $|y_i|\geq a$, the tie persists. Otherwise, up to the first switch, all agents inside the interval follow the same equation for the magnitude $u=|y_i|$,
+\[
+ \dot u=\frac{(n-1)r(a+u)-n r(a-u)}{2n-1}
+ \leq-\frac{r(a)}{2n-1}<0 .
+\]
+Uniqueness in the interior preserves the order of the magnitudes. The agent with smallest $|y_i|$ switches first, almost surely alone. Its new side now has a strict majority. The survivor argument applies to the $n-1$ other agents on its old side.
+
+\subsection{Exact finite-size distribution}
+\label{app:law}
+
+Set $d=N-\lceil qN\rceil$, $R=\operatorname{erfc}(a\sqrt P)$ and let $B_{k,R}(d)$ be the cumulative distribution function of a binomial variable with $k$ trials and success probability $R$. Write $\pi_N=0$ for odd $N$. The probability of reaching level $q>1/2$ in the reduced model is
+\begin{equation}
+ \mathcal C_{N,P}(a;q)=2^{1-N}\sum_{k<N/2}\binom Nk B_{k,R}(d)+\pi_N\,T_{N,R}(d).
+ \label{eq:mix}
+\end{equation}
+The sum starts at zero. In a tie, the number $J$ of agents with fixed signs is binomial with parameters $N,R$. Conditional on $J=j<N$, the first switcher is uniformly distributed among agents by exchangeability, and the $j$ agents with fixed signs form a uniform subset of the remaining $N-1$. The count of such agents among the $n-1$ remaining members of the losing side is hypergeometric. Thus for $N=2n$,
+\begin{equation}
+ T_{N,R}(d)=
+ \sum_{j=0}^{N-1}\binom Nj R^j(1-R)^{N-j}
+ \sum_{\ell=0}^{d}\frac{\binom{n-1}{\ell}\binom n{j-\ell}}{\binom{N-1}{j}} .
+ \label{eq:tie-law}
+\end{equation}
+Impossible binomial coefficients are zero. The omitted case $j=N$ cannot meet $q>1/2$. At $a=0$, Eq.~\eqref{eq:mix} returns the single-issue binomial tail. For a general agenda in the full model, that tail is an upper bound on consensus over the entire agenda.
+
+\paragraph{Width and location.}
+For fixed $P$ and $a>0$, the initial minority fraction is $1/2-|G_N|/(2\sqrt N)$, where $G_N$ is the normalized sum of the initial signs. The central limit theorem gives $G_N\Rightarrow G\sim\mathcal N(0,1)$. Conditional on the initial signs, the surviving minority has independent Bernoulli retention with probability $R$ except on a tie, an event of probability $O(N^{-1/2})$. Applying the conditional binomial central limit theorem gives the following fluctuation law for the final majority fraction $M_N=1-D/N$,
+\begin{equation}
+ \sqrt N\left[M_N-\left(1-\frac R2\right)\right]
+ \ \Rightarrow\ \frac R2 |G|+\sqrt{\frac{R(1-R)}2}\,Z_0 ,
+ \qquad Z_0\sim\mathcal N(0,1)\ \text{independent of }G .
+ \label{eq:fluctuations}
+\end{equation}
+Indeed, the conditional characteristic function of the centered binomial fluctuation tends to the same Gaussian characteristic function for every sequence $L/N\to1/2$. The sign of that centered fluctuation is immaterial by symmetry. The first term retains the random initial majority advantage. This explains why the midpoint at finite $N$ can fall below the limiting threshold.
+
+For $a=a_q(P)+u/\sqrt{NP}$ the limiting law of $\sqrt{N}(M_N-q)$ adds the constant $u\sqrt{2}\,g(\Phi^{-1}(q))$ to the right side of Eq.~\eqref{eq:fluctuations}, with $R=2(1-q)$. Hence at any fixed $1/2<q<1$ the width of the crossover in $a$ scales as $1/\sqrt{NP}$. In contrast, unanimity requires $D=0$. When $NR\to\lambda$, its probability tends to $\exp(-\lambda/2)$ since $L/N\to1/2$. For fixed finite $a$ and $P$, unanimity becomes improbable as $N$ grows. These two criteria have different large-population limits.
+
+\paragraph{Checks.}
+We integrated the scalar differential equations independently, restarting at each boundary event. For 98 test cases with $N\in\{5,6,40\}$, $P\in\{1,5\}$ and $a\in\{0,0.18,0.35,0.79\}$, including deliberately tied starts, the final signs and all 340 switches matched the predicted counts. Equation~\eqref{eq:mix} was also checked by sampling random initial signs and magnitudes directly at $N=9,10,40$. Neither check supplies points to the analytical curves.
+
+\section{Numerical tests of the reduction}
+\label{app:sweep}
+
+We integrate the discrete Gaussian moment updates including the changing covariances, using the exact span of the $P$ issue vectors. Opinion components orthogonal to the span are added back when we plot the full opinion vectors. As in Appendix~\ref{app:parameters}, issue directions are independently uniform on the unit sphere in 30 dimensions. Each plotted realization starts from independent Gaussian opinion weights and uniform directed distrust, never from a prescribed camp structure. In Figure~\ref{fig:phase} each set of vectors is normalized row by row and projected onto its own first two right singular vectors without centering. A trust row contains $1-2\Phi(\hmu)$ for each speaker with the diagonal set to zero. The four projections retain $62.3\%$ and $54.8\%$ of the squared length for opinions, and $97.6\%$ for both sets of trust vectors. Absolute angles between panels have no meaning. The illustrated seed is the first of the 40 matched seeds.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Crossover as a function of agenda and population size.} We report the agreeableness at which half of the societies reach $90\%$ agreement on all issues. Parentheses give the bootstrap standard error for the interpolated midpoint. The last column rescales the observed midpoint by the square root of the agenda size.}
+\label{tab:sweep}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $P$ & Runs per point & Reduced $a_{50}$ & Full $a_{50}$ & Full $a_{50}\sqrt P$ \\
+\midrule
+40&1&24&0.790&0.844 (0.042)&0.844\\
+40&2&40&0.559&0.545 (0.025)&0.770\\
+40&3&24&0.456&0.400 (0.021)&0.693\\
+40&4&40&0.395&0.330 (0.013)&0.660\\
+40&5&40&0.353&0.283 (0.010)&0.634\\
+40&8&40&0.279&0.234 (0.010)&0.662\\
+40&10&24&0.250&0.200 (0.012)&0.632\\
+\midrule
+20&5&40&0.316&0.295 (0.015)&0.661\\
+80&5&40&0.375&0.282 (0.006)&0.632\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We define the numerical midpoint by the first crossing of $0.5$ under linear interpolation of the observed frequencies. All endpoints in this comparison use 500 exchanges per ordered pair on average. For the bootstrap we sample whole seeds with replacement, retaining all values of $a$ for a given seed, in 2,000 replicates per design. The bars in Figure~\ref{fig:slice}b are the 2.5th and 97.5th percentiles. The standard errors describe sampling variation on the specified grids. They omit interpolation error, finite observation time and the uncertainty in the reduction itself.
+
+We first inspected the five-issue data and varied $N$ at $P=5$ and $P$ at $1,3,10$. We then checked the predicted scaling on additional grids at $P=2,4,8$ using common values of $a\sqrt P$. No coefficient was fitted to the full-model crossover. The 10--90\% width in $a$ at $P=5$ is $0.200,0.174,0.128$ for $N=20,40,80$ in the full model, compared with $0.278,0.205,0.148$ in the reduction. These data support a narrowing crossover. They leave open its asymptotic shape in the full model.
+
+\paragraph{Interventions on the update rule.}
+To reproduce Table~\ref{tab:channels}, set $h=\hw+a_w$ for $\Fw,\FC$ and $h=\hw+a_\mu$ for $\Fmu,\FV$ in Eqs.~\eqref{eq:app-modulation}--\eqref{eq:app-covariances}. We evaluate $(a_w,a_\mu)$ at $(a,0),(0,a),(a,a)$ for $a\in\{0.1,0.2,0.25,0.3,0.35,0.4,0.5,0.6,\hat a\}$ and at $(0,0)$. We use identical initial states and draws of speaker, listener and issue across interventions. The content of the message is the speaker's current vote within each trajectory. The two interventions with unequal shifts are diagnostics of the learning rule. At the fitted shift, the mean majority shares at the final horizon are $54.75\%$, $100\%$ and $100\%$, respectively. At ten exchanges per ordered pair on average, the numbers of societies at consensus are $0,40,34$. The effect of agreeableness on speed can differ from its effect on the final regime.
+
+\paragraph{A prediction at the fitted value.}
+For $N=40$ the estimated $\hat a=0.79196$ lies near the one-issue midpoint of the reduced model. The analytical consensus probabilities are $0.504$ for one issue and greater than $0.999$ for five. In the full model we observe consensus in $13/40$ and $40/40$ runs, respectively. This numerical comparison holds the inferred shift fixed across agendas. It motivates a test with LLM agents in which the number of issues changes while the response to a given speaker is measured separately for each agenda.
+
+\subsection{When trust stays within an issue}
+\label{app:transfer}
+
+\paragraph{An analytical comparison.}
+There are two competing effects of adding issues. Agents have more opportunities to learn about the same speaker, but they also have more questions on which they must agree. We can isolate the second effect exactly. Take $P$ orthogonal issues, retain one opinion coordinate per issue, and let trust adjust separately on each issue. In the same rapid-trust, fixed-susceptibility limit, each coordinate follows the one-issue version of Eq.~\eqref{eq:flow}. The initial coordinates are independent Gaussians, so the outcomes are independent. The probability of reaching consensus on all issues is
+\begin{equation}
+ \mathcal C^{\mathrm{ind}}_{N,P}(a;q)=
+ \left[\mathcal C_{N,1}(a;q)\right]^P.
+ \label{eq:independent}
+\end{equation}
+At finite $N$ this probability decreases with $P$ whenever the one-issue probability lies strictly between zero and one. In the common-axis reduction the probability increases with $P$ through $a\sqrt P$ at fixed $a>0$. For $N=40$, $P=5$ and $q=0.9$, the independent-issue midpoint solves $\mathcal C_{40,1}(a;0.9)=2^{-1/5}$, giving $a_{50}=1.0005$. The common-axis midpoint is $0.3535$. At the fitted $\hat a$ these two probabilities are $0.0324$ and $0.999998$, respectively.
+
+\paragraph{Changing only the scope of trust.}
+The analytical comparison changes both the opinion geometry and the scope of trust. To separate their effects we also intervene directly in the full vector model. For every ordered pair we make five copies of its original $(\mu,V)$ and update only the copy for the current issue. We keep the original shared opinion vector and covariance, nonorthogonal issue directions, random initial states and interaction schedules. Thus each pair starts with exactly the same prior assessment as in the shared-trust simulation. The views agents express can diverge as the two histories unfold.
+
+At $a=0.30,0.40,\hat a$ the mean majority shares with separate trust are $60.53\%,63.76\%,84.64\%$, compared with $87.69\%,97.81\%,100\%$ with shared trust. At the same total number of exchanges, each separate assessment receives only one fifth as many updates on average. We therefore extend the separate histories at $0.40$ and $\hat a$ to 2,500 exchanges per ordered pair, or 500 per issue on average. The corresponding mean majority shares are then $63.80\%$ and $84.64\%$. No population reaches the all-issues threshold at either extended endpoint. This persistence supports an effect of combining evidence across issues over the simulated horizons.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\linewidth]{figures/transfer}
+\caption{\textbf{Trust can carry influence from one issue to another.}
+The solid curve gives the common-axis prediction in Eq.~\eqref{eq:mix}. The dashed curve gives the independent-issue prediction in Eq.~\eqref{eq:independent}. Circles and squares show the full vector model with shared and separate trust, respectively. Each point uses 40 populations of 40 agents, five issues and 500 exchanges per ordered pair on average. Bars give $95\%$ Wilson intervals. The vertical line marks the estimate from individual LLM responses.}
+\label{fig:transfer}
+\end{figure}
+
+Figure~\ref{fig:transfer} shows the full sweep. Separating trust raises the interpolated midpoint from $0.28$ to $1.16$ (bootstrap standard error $0.028$ for the latter), a larger effect than the two analytical models predict. To check the independence approximation we also estimate the probability of meeting the agreement criterion on one issue, pooling all 200 issues across the 40 societies at each shift. At $a=1$, $67.5\%$ of issues reach that level. Taking the fifth power gives $14.0\%$, close to the observed $12.5\%$ for all five. Across the 14 grid points with per-issue records, the largest discrepancy is 2.8 percentage points. This comparison uses the same runs for both estimates and does not establish statistical independence.

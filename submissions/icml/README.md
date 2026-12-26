@@ -1,30 +1,59 @@
 # From LLM Agreeableness to Multi-Agent Consensus
 
-This folder contains the anonymous ICML manuscript. Open main.pdf to read it or start with main.tex to edit it. The main sections and appendices are separate TeX files. The figures, bibliography, ICML style and bibliography style are local. The LaTeX build needs no other project, network access, model credentials or Python environment.
+Open `main.pdf` to read the ICML draft and `main.tex` to edit it. The manuscript, figures, cached numerical results and analysis scripts are self-contained.
 
-## Build the paper
+## Reading guide
 
-Run this command in the icml folder with a standard TeX Live installation including latexmk, pdfLaTeX, BibTeX, fvextra and the usual LaTeX packages.
+- Sections 1 and 2 open with the population experiments. Figure 1 compares agreement on five issues with the direction of the vote on standing meetings.
+- Sections 3 and 4 explain polarization under symmetric priors and introduce agreeableness. Appendix A proves the first-exchange result.
+- Section 5 derives the consensus threshold and tests it in the full model. Figures 2 and 3 compare the reduction to simulations. Table 1 separates trust learning from opinion updates. Appendices B and C give the analytical and numerical details.
+- Section 6 estimates agreeableness from 36 isolated exchanges and tests it against separate Haiku populations. Figure 4 shows one-step predictions. Section 7 introduces group bias and the two-parameter phase diagram in Figure 5. The 252-exchange sensitivity analysis includes the original 36 exchanges.
+- Sections 8 and 9 discuss the timing of consensus, the limits of the current experiments and a test of trust across topics.
 
-    latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+## Updating the LLM experiments
 
-Alternatively run make paper. Use make clean to remove auxiliary files while keeping main.pdf. In Overleaf, import the folder and select main.tex as the main document.
+The population protocol and results are in `sections/populations.tex` and `appendices/populations.tex`. Figure 1 floats from `sections/introduction.tex`. The individual fit and population test are in `sections/calibration.tex`, with the group-cue analysis in `sections/groups.tex` and `appendices/calibration.tex`. The group fit has its own trust parameters. Keep its estimates separate from the isolated no-label fit.
 
-## Reproduce the central figures and checks
+If the no-label estimate changes, update the marked operating point in Figure 2, the matched simulations in Table 1 and the numerical example in Section 4 along with the experimental text. The threshold derivation is independent of the LLM fit.
 
-All four main-text figures ship as PDFs. The optional analysis uses Python 3 with NumPy, SciPy and Matplotlib. Run make figures to rebuild the figures from the included data. Run make check to verify the reported bounds, placements, control counts, Haiku predictions and assigned-trust Luna analysis.
+The reduction assumes one common axis of disagreement, rapid saturation of trust, fixed opinion susceptibility and continuous mean drift. Its large-population majority fraction is Φ(a√(2P)) for P orthogonal issues and random initial opinions. A fixed consensus criterion becomes sharp with increasing population size even though the majority fraction is smooth. The full model tests this prediction with random unit issue directions and evolving trust and covariances.
 
-- analysis/phase contains the two phase grids, four representative populations, full-precision positions and the vector simulator. Its README explains the optional C++ build, independent fitted-point check and grid regeneration.
-- analysis/populations/counts.csv gives support and opposition on each issue by model, seed and round. Undecided agents remain in the denominator. The plot script verifies the majority and unanimity statistics.
-- analysis/calibration contains isolated probe inputs and outcomes, 40,350 numerical Haiku exchanges, the scalar response model, copying baselines, sensitivity tests and complete rollouts. Its README lists the separate refitting commands.
-- analysis/validation.py compares predictions with the 39,000 large-population Haiku updates and plots majority share versus agreeableness at three horizons.
-- analysis/slice contains the matched 40-seed runs and the initial trust control. Run python3 analysis/slice/show.py to summarize the cached data. To rerun the simulations, compile the shared kernel in analysis/phase as documented there. Then run python3 analysis/slice/repeat.py and python3 analysis/slice/trust.py from this folder.
-- analysis/camps gives the numerical summaries for 100 populations at each of two larger sizes. analysis/luna contains the controlled prior-trust data, including matched silent responses, and a script that verifies the fits from the numerical records.
+## Build and verify
+
+Run these commands from `submissions/icml`. The PDF build needs only a TeX installation with latexmk, pdfLaTeX, BibTeX, fvextra and the packages used in `main.tex`. The style, bibliography and all figure PDFs are included. In Overleaf, import the folder and choose `main.tex`.
+
+```sh
+make paper
+make check
+make figures
+make paper
+```
+
+- `make paper` compiles the manuscript. `make clean` removes LaTeX auxiliary files and keeps the PDF.
+- `make check` uses Python 3, NumPy, SciPy and Matplotlib to test the analytical results, cached simulation tables, calibration, held-out predictions and sensitivity analyses. It does not regenerate the simulation grids.
+- `make figures` refits the individual responses, rewrites the corresponding numerical summaries, and regenerates the main figures and the appendix placement and validation plots from the included data. Run `make paper` again to include any changes.
+
+## Reproduce the numerical work
+
+- `analysis/contact/check.py` evaluates the first-exchange probabilities and compares them with direct integration of the update rule.
+- `analysis/onset/law.py` evaluates the finite-population law, including tied starts. `check_flow.py` integrates the reduced equations independently. `summary.py` checks the law by sampling random starts and reports full-model midpoints, widths, bootstrap errors and the matched interventions.
+- `analysis/onset/plot.py` generates `figures/analytical.pdf`, its PNG preview, `figures/crossover.pdf` and `figures/transfer.pdf`. The predicted curves require no simulations. The vector illustrations and comparison points use the cached data.
+- `analysis/onset/simulate.py` builds the vector kernel in a temporary directory. `sizes.csv` varies population size. `issues.csv` and `test.csv` vary the number of issues. `matched.csv` and `single.csv` use the shift calibrated on the no-label probes. `channels.csv` splits the shift applied to trust (column `a`) from that applied to opinions (column `a_opinion`). Equal shifts reproduce the ordinary vector kernel. Each CSV contains checkpoints of the same runs.
+- `analysis/onset/agendas.py` compares shared and issue-specific trust under identical initial conditions and schedules, including longer runs with separate assessments. `analysis/onset/separate.py` expands the grid and saves the majority fraction on each issue. Both drivers accept `--check` to verify cached outputs.
+- `analysis/slice/replicates.csv` supplies the existing five-issue sweep with 40 agents and 40 seeds. The larger no-label estimate in that grid comes from the joint fit in the appendix. The main figures use the new no-label estimate from `analysis/agreeableness/fits.json`.
+- `analysis/agreeableness` documents the individual-response fit, its five topic omissions and the evaluation on 39,000 population updates. `analysis/populations` contains majority counts by issue, run and round. `analysis/calibration`, `analysis/luna`, `analysis/camps` and `analysis/phase` contain the appendix data and checks.
+
+A full rerun of the new vector simulations requires a C++ compiler and can take several minutes. It overwrites the corresponding caches. To rerun only part of the design, pass one or more names to the simulator, for example `python3 -B analysis/onset/simulate.py matched single`. The following sequence regenerates all new designs and then verifies the results.
+
+```sh
+make simulate
+make check
+make figures
+make paper
+```
+
+To regenerate the earlier five-issue sweep and initial-trust controls, first compile the kernel as described in `analysis/phase/README.md`. Then run `python3 -B analysis/slice/repeat.py` and `python3 -B analysis/slice/trust.py`. Long trajectories can vary with compiler and numerical libraries. No script calls an LLM or requires credentials.
 
 ## Scope
 
-This is a standalone manuscript and analysis bundle. It includes rendered figures for the earlier local-response and prevalence studies. The original provider logs, raw conversation archive, inference launchers and the full codebase for the historical appendix experiments are outside this bundle. No analysis command launches language models.
-
-The scalar response model and the full vector simulation answer different questions. Only the fitted shifts transfer between them. The population checks use previously archived trajectories. The sensitivity analyses and baseline comparisons are retrospective. An intervention that varies agreeableness independently of trust remains future work.
-
-The source is set to anonymous review mode. The supplied local ICML 2027 style has an older event location in its unused camera-ready branch. Check against the conference style package before submission and review the disclosure and new analytical results. The compiled manuscript is the review PDF. This editable folder is not a submission of supplementary materials.
+The LLM observations are archived. The simulations test the Bayesian model. The historical local-response and bias-prevalence studies include rendered figures, with the original provider logs, conversation archive and launchers outside this bundle. The manuscript is an anonymous review draft. The local ICML style has an older event location in the unused camera-ready branch. Verify the final conference package and disclosure before submission.

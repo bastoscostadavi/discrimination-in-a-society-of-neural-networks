@@ -1,4 +1,6 @@
-# Collective states and the Haiku fits
+# Two-parameter phase diagram and joint Haiku fits
+
+The main one-parameter prediction and its tests are in `../onset`. This directory reproduces the group-bias extension.
 
 Run the commands from this directory. With Python 3, NumPy and Matplotlib, the cached data are sufficient to regenerate the two figures.
 

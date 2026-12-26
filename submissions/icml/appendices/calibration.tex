@@ -1,11 +1,62 @@
-\section{Estimating and testing the effective fields}
+\section{Sensitivity to group cues and the measurement of trust}
 \label{app:llm-calibration}
+
+Section~\ref{sec:calibration} estimates agreeableness from 36 Haiku probes
+without group labels. Here we include those same 36 probes in a broader set
+of 252, fitting agreeableness and group bias jointly across four prompts.
+The overlap makes this a sensitivity analysis. The shared gains and initial
+trust now depend on all 252 responses, so even the no-label estimate can
+change.
 
 \subsection{Isolated Haiku updates}
 
-Each probe uses the ten-agent prompt of Appendix~\ref{app:llm-populations} with a constructed receiver state. The four prompts and the same-group or other-group relations give seven distinct combinations, since without labels there is only one relation. For each combination, 12 first encounters vary support for the speaker's position over $\{15,25,35,65,75,85\}$ with two repetitions. Another 24 encounters cross four initial ratings $\{15,35,65,85\}$ with three assigned prior trust ratings $\{25,45,65\}$ and two repetitions. These prompts include one or two previous statements by that speaker on other issues. We sample the focal issue, the side and the earlier statements when constructing the prompts. The resulting dataset has 84 first encounters and 168 encounters with supplied histories. We retain one response per probe, including one probe dispatched twice.
+Each probe uses the ten-agent prompt of Appendix~\ref{app:llm-populations} with a constructed receiver state. We vary the group cues across four conditions. Agents see no labels, see labels alone, or receive an instruction to favor their own or the other group. The three labeled prompts each allow speakers from either group, giving seven combinations in total. For each combination, 12 first encounters vary support for the speaker's position over $\{15,25,35,65,75,85\}$ with two repetitions. Another 24 encounters cross four initial ratings $\{15,35,65,85\}$ with three assigned prior trust ratings $\{25,45,65\}$ and two repetitions. These prompts include one or two previous statements by that speaker on other issues. We sample the focal issue, the side and the earlier statements when constructing the prompts. The resulting dataset has 84 first encounters and 168 encounters with supplied histories. We retain one response per probe, including one probe dispatched twice.
+
+Let $x$ index the prompt and $z$ denote the probit of the listener's prior
+support for the speaker's side. In the response functions of
+Equations~\eqref{eq:observation} and~\eqref{eq:latent-trust} we replace
+$z+a$ by
+\begin{equation}
+ h=z+a_x+b_x G_{re},\qquad G_{re}=\kappa_r\kappa_e ,
+ \label{eq:group-probe}
+\end{equation}
+where $b_x=0$ without group labels. The four $a_x$ and three free $b_x$
+share the same gains and initial distrust.
 
 We clip probabilities to $[0.005,0.995]$ before applying the inverse normal CDF. To reconstruct the latent trust for an isolated probe we start at $h_0$ and apply Eq.~\eqref{eq:latent-trust} to each supplied earlier statement using the current opinion on its issue. The target is the new view, expressed as agreement with the speaker's side. We minimize the sum of squared errors in rating points with 30 initializations. We constrain $a_x,b_x\in[-4,4]$, $\alpha_w,\alpha_\mu\in[0,8]$ and $h_0\in[-3,3]$. For the fit with both shifts, $\alpha_w=1.054$, $\alpha_\mu<10^{-6}$ and $h_0=-3$ to numerical precision. With both shifts set to zero, the fitted opinion gain is $0.451$ and the other two parameters again reach the same limits. At a fixed high level of trust, changes in $a$ and the opinion gain can partially compensate one another.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Joint fit to the 252 isolated Haiku exchanges.} Each row
+gives a point in Figure~\ref{fig:group-placement}. The last column reports
+the range of $\hat a$ when omitting each focal issue in turn.}
+\label{tab:llm-calibration}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Prompt & $\hat a$ & $\hat b$ & Range of $\hat a$ \\
+\midrule
+No labels & 0.90 & 0 (fixed) & 0.70--0.97 \\
+Labels only & 1.22 & $-0.06$ & 1.03--1.45 \\
+Favor in-group & 1.14 & $-0.19$ & 0.99--1.23 \\
+Favor out-group & 1.16 & $+0.21$ & 0.96--1.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Interpretation of the group term.}
+All four estimates of agreeableness are positive
+(Table~\ref{tab:llm-calibration}). The no-label estimate changes from
+$0.79$ to $0.90$ while the fitted trust gain moves from its upper to its
+lower bound. The two analyses agree on the sign of the shift but differ
+sharply on how quickly agents learn whom to trust.
+A prompt favoring one's own group gives
+$\hat b<0$ even though the agents give that group higher trust ratings.
+At the fitted $k\simeq-3$ a larger $h$ reduces surprise, and
+$\partial_h\Fw=-\Fw(\Fw+h)$ is negative throughout the range of the probe
+fields. A negative $b$ can therefore produce a \emph{larger} move toward an
+in-group speaker. The fitted group term measures a shift in perceived
+agreement, which can have a different sign from the preference in reported trust.
 
 \paragraph{Sensitivity to the trust readout.}
 We also fit the opinion target with the same four $a_x$ and three $b_x$, replacing latent distrust on repeat encounters by $-\Phi^{-1}(t/100)$ using the supplied prior rating $t$. First encounters retain a fitted stranger prior. The four estimates of $a$ in the order of Table~\ref{tab:llm-calibration} become $-1.17,-0.91,-0.84,-1.03$. Training RMSE increases from $8.41$ to $15.09$. This comparison keeps the rating target and the field parameterization fixed. The sign of the inferred shift depends on what a trust rating is taken to mean. The behavioral choice is motivated by the direction of the observed movements (Table~\ref{tab:prior}), and was made after examining alternative mappings. 
@@ -27,13 +78,51 @@ First encounter & 77 & 6 & 1 & 84\\
 \end{tabular}
 \end{table}
 
+\subsection{Collective outcomes at the fitted parameters}
+
+We transfer only $(\hat a,\hat b)$ to the full vector model of
+Section~\ref{sec:groups}, retaining the random initial conditions of
+Appendix~\ref{app:parameters}. Since three estimates lie outside the
+positive unit square, we simulate a second grid covering all four
+(Figure~\ref{fig:group-placement}). At each exact coordinate we run 20
+realizations. All 80 reach unanimity on all five issues by the final
+observation, with mean trust near $0.99$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.55\linewidth]{figures/placement}
+\caption{\textbf{Joint Haiku estimates in the consensus region.}
+The four estimates use the common gains in the 252-probe fit.
+The background shows an independent grid with the same colors as
+Figure~\ref{fig:group-phase}. Dashed lines mark the overlap of the grids.}
+\label{fig:group-placement}
+\end{figure}
+
+The timescale depends on the model. At the no-label estimate from this
+joint fit, $\hat a=0.895$, the mean majority share in 40 additional
+realizations is $80.9\%$ after five exchanges per ordered pair on average,
+compared with $99.7\%$ for Haiku. It reaches $99.1\%$ after ten and $100\%$
+after 500 (Figure~\ref{fig:group-validation}b). The vector model and the LLM
+experiment differ in update sizes, scheduling and representation of issues.
+
+\paragraph{Initial trust.}
+As a control we replace the random initial distrust by the same value for
+every pair, holding $b=0$ and matching the 40 seeds. With modest initial
+trust ($h_0=-0.25$), the number of populations meeting the consensus criterion
+after five exchanges per ordered pair rises from 6 to 33 upon changing $a$
+from zero to $0.895$. With very high initial trust ($h_0=-3$), the count
+falls from 40 to 35. A positive shift can slow opinion changes when a
+trusted speaker's message already seems likely. These controls change the
+initial ensemble, so the symmetry of Appendix~\ref{app:zero-symmetry} no
+longer applies.
+
 \subsection{Transfer to separate populations}
 
-For one-step evaluation, the input on each exchange is the observed pre-message opinion, the actual speaker side and the pair's history. Each model updates its latent trust along this sequence. The receiver's instruction determines the fields, so the half-instructed population combines the labels-only and in-group fits. The seven-rate proportional predictor fits $\lambda\in[0,1]$ separately in each of the seven combinations above. The single-rate predictor gives $\lambda=0.261$. We pool squared errors across all updates in the cohort before taking a square root. Interactions within a population share participants and histories. The counts of exchanges are not independent sample sizes.
+For one-step evaluation, the input on each exchange is the observed pre-message opinion, the actual speaker side and the pair's history. Each model updates its latent trust along this sequence. The receiver's instruction determines the fields, so the half-instructed population combines the labels-only and in-group fits. The seven-rate proportional predictor fits $\lambda\in[0,1]$ separately in each of the seven combinations above, predicting $u'=u+\lambda(100-u)$ for prior support $u$. The single-rate predictor gives $\lambda=0.261$. We pool squared errors across all updates in the cohort before taking a square root. Interactions within a population share participants and histories. The counts of exchanges are not independent sample sizes.
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{One-step error by population.} Columns compare two proportional predictors with three fits of the response function. The five smaller populations have one seed per condition. Each of the five larger populations uses the no-label prompt.}
+\caption{\textbf{One-step RMSE by population for fits to all 252 probes.} The column labeled $a$ only allows four prompt-specific estimates with $b=0$. The five smaller populations have one seed per condition. Each of the five larger populations uses the no-label prompt.}
 \label{tab:individual-scores}
 \small
 \begin{tabular}{@{}lrrrrr@{}}
@@ -45,21 +134,49 @@ Labels only & 6.99 & 6.76 & 7.12 & 6.58 & 6.53\\
 Half favor in-group & 7.50 & 6.63 & 7.58 & 6.99 & 6.32\\
 All favor in-group & 6.84 & 5.91 & 6.94 & 5.98 & 5.07\\
 All favor out-group & 7.17 & 6.78 & 7.42 & 6.41 & 5.95\\
+Pooled, $N=10$ & 7.05 & 6.77 & 7.15 & 6.56 & 6.16\\
 \midrule
 $N=40$, seed 0 & 4.66 & 5.24 & 4.37 & 4.20 & 4.19\\
 Seed 1 & 4.76 & 5.40 & 4.48 & 4.31 & 4.29\\
 Seed 2 & 5.04 & 5.73 & 4.79 & 4.61 & 4.59\\
 Seed 3 & 4.77 & 5.49 & 4.51 & 4.19 & 4.16\\
 Seed 4 & 4.81 & 5.52 & 4.54 & 4.36 & 4.34\\
+Pooled, $N=40$ & 4.81 & 5.48 & 4.54 & 4.33 & 4.32\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+The joint fit improves over the zero-shift rule in four of the five
+small populations and all five large populations
+(Table~\ref{tab:individual-scores}). The large populations have no visible
+labels, so $b=0$ in both shifted predictors. Their small difference comes
+from refitting the shared parameters.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/validation}
+\caption{\textbf{Individual responses and time dependence for the joint fit.}
+(a) Changes in support for the speaker's side in the five 40-agent Haiku
+populations. All three series average over the same exchanges in each
+ten-point bin and use the mean prior support in that bin. (b) Mean majority
+share among 40 realizations at each $a$ with $b=0$ and symmetric initialization.
+The vertical line marks the joint fit's no-label estimate, $\hat a=0.895$.}
+\label{fig:group-validation}
+\end{figure}
+
+Of the 39,000 updates in the larger populations, 37,016 messages reach an
+agent who agrees with the speaker
+or is undecided. For those messages the shifts reduce RMSE from $4.08$ to $3.73$.
+For the 1,984 messages where the agent initially disagrees, RMSE rises
+from $9.73$ to $10.33$. The joint fit overestimates the effect of strongly
+opposing messages (Figure~\ref{fig:group-validation}a). We chose this
+descriptive split after inspecting the data.
 
 \paragraph{Leaving out the focal issue.}
 For each issue we omit probes in which it is the topic of the new message, refit the models and score only population updates about that issue. Entries for the omitted topic can still appear among the other views in the prompt. The pooled RMSE of the model with both shifts is $6.42$ versus $7.41$ without shifts at $N=10$ and $4.49$ versus $4.66$ at $N=40$. The latter improvement varies across topics. Errors rise on gardens and meetings. Although all fitted $a_x$ remain positive, $\alpha_\mu$ reaches its lower bound in three folds and its upper bound in two. The five fits assess sensitivity to the agenda and do not provide confidence intervals.
 
 \paragraph{Generating complete trajectories.}
-Here only the initial opinions, groups, instructions and interaction schedule come from the population. The scalar model generates each later message from its current ratings and updates all receivers simultaneously after each round. Figure~\ref{fig:llm-calibration} compares influence and its group alignment using Eq.~\eqref{eq:llm-influence}. At $N=40$ the mean majority share after one cycle is $97.1\%$ in the data, $85.1\%$ in the fitted response model, $85.8\%$ without shifts and $87.6\%$ under the common proportional rule. All three predictors reach unanimity by cycle five. This simulation propagates the reduced model of Eqs.~\eqref{eq:observation}--\eqref{eq:latent-trust}. In contrast, Figure~\ref{fig:phase} varies the two shifts in the vector model with its own initial distributions, covariance dynamics and asynchronous schedule.
+Here only the initial opinions, groups, instructions and interaction schedule come from the population. The scalar model generates each later message from its current ratings and updates all receivers simultaneously after each round. Figure~\ref{fig:llm-calibration} compares influence and its group alignment using Eq.~\eqref{eq:llm-influence}. At $N=40$ the mean majority share after one cycle is $97.1\%$ in the data, $85.1\%$ in the fitted response model, $85.8\%$ without shifts and $87.6\%$ under the common proportional rule. All three predictors reach unanimity by cycle five. This simulation propagates the reduced model of Eqs.~\eqref{eq:observation}--\eqref{eq:latent-trust} with the fields in Eq.~\eqref{eq:group-probe}. Figure~\ref{fig:group-phase} varies the two shifts in the vector model with its own initial distributions, covariance dynamics and asynchronous schedule.
 
 \begin{figure}[htbp]
 \centering

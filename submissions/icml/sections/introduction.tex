@@ -1,30 +1,27 @@
 \section{Introduction}
 \label{sec:introduction}
 
-A central problem in multi-agent AI is to infer how a population will behave from the way its members interact. Consider the tendency of large language models (LLMs) to agree with their interlocutors \citep{sharma2023sycophancy}. When the interlocutors are themselves LLM agents, each agent helps shape the opinions it will encounter in future exchanges. We ask under what conditions individual \emph{agreeableness} leads to collective \emph{consensus}.
+Should teams stand during short weekly meetings? Five populations of large language model (LLM) agents discussed this question using the same pair of arguments. After discussion, every agent in four populations favored standing meetings. Every agent in the fifth opposed them. No agent had been asked to reach consensus (Figure~\ref{fig:llm-populations}).
 
 \begin{figure*}[t]
- \centering
- \includegraphics[width=\linewidth]{figures/phase}
- \caption{\textbf{Collective phases of the Bayesian opinion model.}
- Left, increasing agreeableness $a$ can take a population from polarization to consensus, while increasing group bias $b$ can align opposing camps with group membership. Red encodes mean trust, green opinion--trust alignment and blue trust--group alignment. Dashed lines mark the overlap with Figure~\ref{fig:placement}.
- Right, each line represents one agent's opinion vector (top) or trust in other agents (bottom). Colors identify groups and dashed arrows show the projected group direction. Each panel has its own projection.}
- \label{fig:phase}
+\centering
+\includegraphics[width=\linewidth]{figures/populations}
+\caption{\textbf{Agreement within populations can coexist with disagreement across populations.}
+(a) Each curve averages the majority share over five issues and five populations of 40 agents. Shading spans the population means. One cycle gives each agent 39 updates. Haiku ends at five cycles and Luna continues to ten. (b) Each line follows the fraction favoring standing meetings in one Haiku population. Four populations end unanimously in favor and one unanimously against. Both outcomes count as unanimity in (a).}
+\label{fig:llm-populations}
 \end{figure*}
 
-The difficulty is that agreement can reinforce divisions. If agents come to trust those who share their views, they may eventually agree with everyone they trust while the population splits into mutually distrustful camps. To understand when agreement spreads across a population, we need to understand how agents learn whom to trust.
+In a team of agents reviewing a decision, how consensus arises matters \citep{hammond2025multiagent}. Discussion can correct an error, but it can also silence the only agent to identify one. Can we predict whether dissent will survive by observing how individual agents respond to a speaker?
 
-We build on a Bayesian model of opinion dynamics in which agents jointly revise their beliefs about an issue and their assessment of the speaker \citep{alves2016distrust,alves2021frustration}. Trust makes an agent more receptive to a speaker's views, and agreement in turn builds trust. We show that a symmetry of the learning rule places a strong constraint on what this feedback alone can achieve. With symmetric initial conditions and an unbiased learning rule, the vote count on any one issue at any fixed time has the same distribution as if each agent had independently tossed a fair coin. This holds even as agents organize into opposing camps.
+An inclination to agree with an interlocutor \citep{sharma2023sycophancy} need not lead to collective consensus. If agents learn to trust only those who share their views, each agent may agree with everyone it trusts while the population splits into opposing camps. We study this possibility in a Bayesian model of opinion and trust \citep{alves2016distrust,alves2021frustration}. With symmetric initial conditions, the vote count on any issue at any fixed time has the same distribution as a sum of independent fair coin tosses.
 
-We introduce two biases that break this symmetry. We call the first \emph{agreeableness} $a$ and the second \emph{group bias} $b$. Positive $a$ increases perceived agreement with every speaker. Positive $b$ increases it within groups and decreases it across groups. An agreeable agent need not change its mind more readily in any given exchange. Instead, even a mild disagreement can increase its trust in the speaker, giving the speaker more influence in future exchanges. When agreeableness is sufficiently strong relative to group bias, trust extends across group boundaries and the population reaches consensus. Figure~\ref{fig:phase} shows where this phase lies in relation to polarization, discrimination and frustration.
+We introduce \emph{agreeableness} as a shift in perceived agreement. An agreeable listener can come to trust a speaker while still disagreeing with the message. We derive which members of a minority change sides in a simplified model and test the resulting predictions in the full dynamics. One consequence is that discussing more issues can make consensus on \emph{all} of them easier.
 
-The phase diagram gives us a way to infer collective behavior from individual LLM responses. We estimate $a$ and $b$ from how agents revise their opinions in isolated exchanges. These estimates fall in the consensus phase, even though no information about the collective outcome enters the fit. In separate experiments, populations of interacting LLM agents indeed converge toward consensus. Accounting for the two biases also improves predictions of individual opinion changes in these populations. The theory thus helps us understand why agents come to agree while leaving open which view will prevail.
-
-This distinction matters for multi-agent safety \citep{hammond2025multiagent}. A team of agents can help detect errors when its members bring independent judgments to a decision. If agreement itself builds trust, discussion can progressively weaken that independence. The same tendency that makes an individual agent receptive to feedback can make a team less likely to preserve a valid objection.
+We estimate agreeableness from isolated LLM exchanges. The estimate places Haiku in the consensus regime without using the population outcomes in the fit. Finally, we ask how this prediction changes when a listener's perception of agreement depends on the speaker's group.
 
 \paragraph{Related work.}
 Opinion dynamics links microscopic rules to collective order \citep{castellano2009statistical}. Bounded confidence limits which messages agents accept \citep{deffuant2000mixing,hegselmann2002opinion}, while theories of structural balance describe how signed ties organize into camps \citep{cartwright1956structural,marvel2011continuous}. Models of interacting neural networks connect these phenomena by allowing opinions and trust to evolve together through online learning \citep{caticha2011agent,alves2016distrust,alves2021frustration}.
 
-Language model populations exhibit collective conventions, bias and opinion change \citep{ashery2025emergent,chuang2024simulating,taubenfeld2024systematic}. Particularly close to our work, \citet{el2026physics} predict trajectories of interacting LLMs with a statistical mechanics model and find that attractive ties predominate. Here we study how such ties can emerge through agreement and how individual responses locate a population on a phase diagram.
+Language model populations exhibit collective conventions, bias and opinion change \citep{ashery2025emergent,chuang2024simulating,taubenfeld2024systematic}. \citet{el2026physics} predict trajectories of interacting LLMs with a statistical mechanics model and find that attractive ties predominate. We ask how these ties arise and when they allow speakers to persuade listeners across a divide.
 
-Research on multi-agent debate examines how interaction can improve reasoning \citep{du2023debate} and how sycophancy can undermine it \citep{pitre2025consensagent,yao2025peacemaker}. Our theory connects these concerns to a more general question of opinion dynamics, namely when the tendency to agree with an interlocutor can eliminate dissent across a population.
+Research on multi-agent debate examines how interaction can improve reasoning \citep{du2023debate} and how sycophancy can undermine it \citep{pitre2025consensagent,yao2025peacemaker}.

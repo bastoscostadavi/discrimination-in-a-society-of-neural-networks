@@ -51,18 +51,21 @@ We update uncertainties at the same time. The likelihood couples the opinion wei
 
 Two signs determine the direction of learning. When the receiver trusts the speaker ($k<0$), $\Fw>0$ and the receiver moves toward the statement. Distrust reverses this movement. Conversely, when the receiver agrees with the message ($h>0$), $\Fmu<0$ and trust grows. This symmetry gives the same message two ways to change future decisions.
 
-Two independent in-context learning experiments test these local predictions (Appendix~\ref{app:llm}). A fictional records task varies the reliability of an analyst, while a second task varies agreement with a speaker and elicits changes in trust. The unshifted functions predict the signs of $94.7\%$ of 550 opinion changes and $86.0\%$ of 712 trust changes in these controlled settings. These experiments use a different model version and separate tasks for the two responses. They motivate testing the coupled dynamics in populations.
+In two separate in-context learning experiments, the unshifted functions predict the signs of $94.7\%$ of 550 opinion changes and $86.0\%$ of 712 trust changes (Appendix~\ref{app:llm}). These tests isolate each response in a different task. What happens when both evolve together?
 
-\subsection{Agreeableness and group bias}
-\label{sec:bias-field}
+\subsection{Polarization under symmetric priors}
+\label{sec:no-disc}
 
-We assign every agent one of two arbitrary labels $\kappa_I\in\{-1,+1\}$, independent of the issues and initial opinions. We modify the learning rule by evaluating the response functions and uncertainty updates at
+We draw independent $\mathbf w_I\sim\mathcal N(0,I_K)$ and directed $\mu_{J|I}\sim\mathrm{Unif}[-1,1]$, with $C_I=I_K$ and $V_{J|I}=1$. We use this ensemble throughout the main theoretical analysis. No side of any issue is favored, and strangers are equally likely to trust or distrust one another.
+
+The learning rule has a symmetry under independent sign choices $s_I\in\{-1,+1\}$ for each agent,
 \begin{equation}
- h=\hw+a+b\kappa_r\kappa_e,\qquad k=\hmu.
- \label{eq:disc-field}
+ \mathbf w_I\longmapsto s_I\mathbf w_I,\qquad
+ \mu_{J|I}\longmapsto s_Is_J\mu_{J|I}.
+ \label{eq:sign}
 \end{equation}
-The shift $a$ is common to all pairs. We call it agreeableness because it changes how readily a receiver treats a statement as evidence of agreement. Group bias $b$ adds to that shift within a group and subtracts from it across groups.
+Both fields in a given exchange acquire the same sign $s_rs_e$. Since $Z(-h,-k)=Z(h,k)$, the learning rule commutes with this transformation. Our initial distribution has the same symmetry, which therefore holds at every fixed time for any externally specified interaction schedule.
 
-For example, let $\hw=-0.3$. Without a shift the message lowers trust. At $a=0.5$ and $b=0$ the receiver still disagrees, but the interaction now builds trust. With $b=0.4$ the same message builds trust within a group and erodes it across groups. In general, the threshold for trust to grow is $\hw>-a-b\kappa_r\kappa_e$.
+On any one issue the symmetry connects all configurations of votes. The number of supporters is thus distributed as $\mathrm{Binomial}(N,1/2)$ even after extensive interaction. For $N=40$, the probability of consensus on all issues at a fixed time is at most $1.86\times10^{-7}$ (Appendix~\ref{app:zero-symmetry}). The bound leaves room for strong polarization. In simulations, agents organize into two mutually distrustful camps that take opposite sides across the agenda (Appendix~\ref{app:balance-d0}). The symmetry leaves camp membership random.
 
-A positive $a$ does not require a larger immediate change of opinion. Indeed, for a trusted speaker a message that already seems plausible can convey less new information. The collective effect of $a$ also depends on how today's exchange changes the influence of tomorrow's speaker. This distinction will matter when we estimate the fields from behavior.
+Can we break this symmetry while keeping the same priors and treating the two sides of each issue equally?

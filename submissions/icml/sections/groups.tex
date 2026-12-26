@@ -1,0 +1,34 @@
+\section{Group bias and the phase diagram}
+\label{sec:groups}
+
+In the model so far, the threshold for gaining trust is the same for all speakers. What if a listener is more receptive to members of its own group? Give each agent a label $\kappa_I\in\{-1,+1\}$ independent of the agenda and initial opinions. With $G_{IJ}=\kappa_I\kappa_J$, replace Eq.~\eqref{eq:disc-field} by
+\begin{equation}
+ h=\hw+a+bG_{re},\qquad k=\hmu .
+ \label{eq:group-fields}
+\end{equation}
+Positive \emph{group bias} $b$ raises perceived agreement within groups and lowers it across groups. Trust grows when $\hw>-a-bG_{re}$. For example, at $a=0.5$, a
+message with $\hw=-0.3$ builds trust regardless of its source when $b=0$.
+At $b=0.4$ the same message builds trust within a group and erodes trust
+across groups.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\linewidth]{figures/phase}
+ \caption{\textbf{Agreeableness and group bias.} Left, each pixel represents
+ a population of 40 agents after 500 exchanges per ordered pair on average.
+ Red encodes mean trust, green opinion--trust alignment and blue trust--group
+ alignment. Dashed lines mark the overlap with Figure~\ref{fig:group-placement}.
+ Right, the lines represent individual opinion vectors and outgoing trust
+ profiles at $(a,b)=(0,0),(0,0.8),(0.8,0),(1,1)$, respectively.
+ Colors denote groups and dashed arrows show the projected group direction.}
+ \label{fig:group-phase}
+\end{figure*}
+
+\paragraph{Four collective regimes.}
+Figure~\ref{fig:group-phase} shows the full model for two equally sized groups, with the same priors and agenda size as in Section~\ref{sec:results}. Near the origin, \emph{polarization} produces two mutually distrustful camps largely independent of the labels. When group bias is sufficiently strong relative to agreeableness, the camps follow the labels, a form of \emph{discrimination}. When agreeableness dominates, trust extends across group boundaries and the population reaches \emph{consensus}. For large, comparable $a$ and $b$, the shift is strong within groups and weak across them. Mutual trust within each group coexists with a mixture of trust and distrust between groups. No division into two camps accounts for all the ties, a state we call \emph{frustration}. Appendix~\ref{app:groups} defines the order parameters and reports numerical checks.
+
+\paragraph{Why consensus and discrimination are paired.}
+Taking $s_I=\kappa_I$ in Eq.~\eqref{eq:sign} exchanges $a$ and $b$, since $G_{re}(a+bG_{re})=b+aG_{re}$. This reverses all opinions in one group and all trust across groups. A trajectory ending in unanimity at $(a,b)$ maps to one ending in a perfect group split at $(b,a)$. On the diagonal $a=b$, the expected majority share on any issue is at most $75\%$ for equally sized groups under our symmetric priors (Appendix~\ref{app:exchange-symmetry}).
+
+\paragraph{Group cues in LLM exchanges.}
+We fit both shifts to 252 isolated Haiku exchanges, including the original 36 and three further conditions with labels alone or instructions to favor one group or the other. The joint fit gives $\hat a$ between $0.90$ and $1.22$ and $|\hat b|\leq0.21$. All four estimates lie in the consensus region of the extended grid (Figure~\ref{fig:group-placement}). The fitted trust gain moves from its upper to its lower bound in this analysis, so the responses leave considerable uncertainty about how trust evolves (Appendix~\ref{app:llm-calibration}).

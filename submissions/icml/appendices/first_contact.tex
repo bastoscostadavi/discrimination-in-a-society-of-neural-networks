@@ -1,0 +1,71 @@
+\section{Trust and agreement in the first exchange}
+\label{app:first-contact}
+
+Positive agreeableness makes trust more likely to grow. Surprisingly, it also
+\emph{reduces} the probability that two initially random agents agree after
+their first exchange. Both statements follow from the original update rule
+at initialization, before taking any population or long-time limit.
+
+Take a unit issue vector $\mathbf x$, independent $\mathbf w_i\sim\mathcal N(0,I)$,
+$C_i=I$, independent $\mu_{e|r}\sim\mathrm{Unif}[-1,1]$ and $V_{e|r}=1$.
+For a receiver $r$ and a distinct speaker $e$, put
+\[
+ H=\sigma_e\mathbf w_r^\top\mathbf x/\sqrt{2}\sim\mathcal N(0,1/2),
+ \qquad k=\mu_{e|r}/\sqrt{2},\qquad h=H+a.
+\]
+The initial alignment $H$ is independent of $k$. Write
+$D(z)=2\Phi(z)-1$, $\eta=-D(k)$ and $m=D(1/\sqrt{2})=\operatorname{erf}(1/2)$.
+The signed trust $\eta$ has a symmetric distribution on $[-m,m]$.
+
+\paragraph{Trust.}
+The distrust mean changes by $\Delta\mu_{e|r}=\Fmu(h,k)/\sqrt{2}$,
+which is negative precisely when $H+a>0$. Thus for $a\geq 0$,
+\begin{equation}
+ \Pr(\Delta\mu_{e|r}<0\mid H<0)
+ =\Pr(-a<H<0\mid H<0)=\operatorname{erf}(a).
+ \label{eq:first-trust}
+\end{equation}
+The magnitude of the effect can also be computed. Integrating
+$\Fmu=\partial_k\log Z$ over the uniform prior gives
+\begin{equation}
+ S(a)=-\mathbb E[\Delta\mu_{e|r}]
+ =\frac12\mathbb E_H\log\frac{Z(H+a,-1/\sqrt{2})}{Z(H+a,1/\sqrt{2})}
+ =\mathbb E_H\operatorname{arctanh}\!\big[mD(H+a)\big].
+ \label{eq:first-source}
+\end{equation}
+This function is odd and strictly increasing, with
+$S'(0)=\mathbb E_H[2m g(H)/(1-m^2D(H)^2)]\simeq 0.35555$.
+
+\paragraph{Agreement.}
+The receiver's updated vote agrees with the speaker if
+$\sigma_e(\mathbf w_r^+)^\top\mathbf x/\sqrt{2}=H+\Fw(h,k)/2>0$.
+Since $2Z(h,k)=1+\eta D(h)>0$, this is equivalent to
+\[
+ H+\eta\big[g(H+a)+H D(H+a)\big]>0.
+\]
+Pair the equally likely margins $H=\pm u$ for $u>0$ and set
+$A_\pm=g(a\pm u)\pm uD(a\pm u)$. If $Q(t)=\Pr(\eta>t)$, then
+$Q(t)=1/2-\Phi^{-1}((1+t)/2)/\sqrt{2}$ for $0\leq t<m$ and
+$Q(t)=0$ for $t\geq m$. By symmetry of $\eta$, the chance of gaining
+agreement from $H=-u$ is $Q(u/|A_-|)$, and the chance of losing it
+from $H=u$ is $Q(u/|A_+|)$. A zero denominator gives zero probability.
+
+For $a>0$, $A_++A_->0$ since $D$ is increasing. The difference
+$A_+-A_-$ vanishes at $a=0$ and has derivative
+\[
+ \partial_a(A_+-A_-)=(u-a)g(u+a)+(u+a)g(u-a)>0,
+\]
+where $g(u-a)\geq g(u+a)$. Hence $A_+>|A_-|$. Losses are at least as
+likely as gains at every $u$, and strictly more likely for sufficiently
+small $u>0$ since $A_\pm\to g(a)>0$. Integrating yields
+\begin{equation}
+ \Pr(\sigma_r^+=\sigma_e)
+ =\frac12+\int_0^\infty \frac{e^{-u^2}}{\sqrt{\pi}}
+ \left[Q\!\left(\frac{u}{|A_-|}\right)-Q\!\left(\frac{u}{A_+}\right)\right]du
+ <\frac12 \qquad (a>0).
+ \label{eq:first-vote}
+\end{equation}
+At $a=0.792$, the distrust mean decreases in $73.73\%$ of initially
+disagreeing pairs. Yet the probability of agreement falls from $50\%$ to
+$49.41\%$ across all pairs. These are predictions for the first update of
+the Bayesian model. Subsequent exchanges involve correlated opinions and trust.

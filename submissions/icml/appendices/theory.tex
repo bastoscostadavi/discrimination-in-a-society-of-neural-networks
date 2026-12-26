@@ -90,7 +90,7 @@ would change the prior for subsequent exchanges.
 \label{app:zero-symmetry}
 
 Fix the agenda and any externally chosen sequence of speakers, receivers and
-issues. Suppose $a=b=0$, the initial distribution is as in
+issues. Suppose the learning rule has no bias, the initial distribution is as in
 Appendix~\ref{app:parameters}, and ties have probability zero. At every fixed
 time, the number $B_p$ of positive opinions on any one issue $p$ has distribution
 $\operatorname{Binomial}(N,1/2)$ over initial conditions, even after agents
@@ -163,7 +163,37 @@ with zero diagonal agreed up to an overall sign in all 200 runs.
  \label{fig:polarization}
 \end{figure}
 
-\section{Numerical experiments with the opinion model}
+\FloatBarrier
+\section{Order parameters and checks for the two-group model}
+\label{app:groups}
+
+\subsection{Measuring the four collective regimes}
+
+For the model in Section~\ref{sec:groups}, let $G_{IJ}=\kappa_I\kappa_J$.
+We measure the overlap of opinion vectors, directed trust and its symmetric
+part by
+\begin{equation}
+ \rho_{IJ}=\frac{\mathbf w_I^\top\mathbf w_J}{\|\mathbf w_I\|\|\mathbf w_J\|},
+ \qquad \eta_{J|I}=1-2\Phi(h_{\mu,J|I}),\qquad
+ \bar\eta_{IJ}=\frac{\eta_{J|I}+\eta_{I|J}}2 .
+ \label{eq:group-pairwise}
+\end{equation}
+With angle brackets denoting an average over unordered pairs of distinct
+agents, our order parameters are
+\begin{equation}
+ \Tmu=\langle\bar\eta_{IJ}\rangle,\qquad
+ \Rwmu=\langle\rho_{IJ}\bar\eta_{IJ}\rangle,\qquad
+ \Rmuc=\langle\bar\eta_{IJ}G_{IJ}\rangle,\qquad
+ \Rcw=\langle\rho_{IJ}G_{IJ}\rangle.
+ \label{eq:correlations}
+\end{equation}
+These measure mean trust, alignment of trust with opinion, alignment of trust
+with group membership and alignment of opinion with group membership.
+They are uncentered, so we also inspect the individual vectors.
+
+In polarization, $\Rwmu>0$ while $\Rmuc$ and $\Rcw$ are small. In discrimination, both $\Rmuc$ and $\Rcw$ are positive. In consensus, $\Tmu$ approaches one. To distinguish frustration from two cohesive camps, we also measure the fraction of directed triangles with a negative product of trust signs.
+
+\subsection{Numerical experiments with the vector model}
 \label{app:parameters}
 
 \paragraph{Initialization and sampling.}
@@ -185,8 +215,10 @@ count within a cycle.
 
 \begin{table}[htbp]
  \centering
- \caption{\textbf{Numerical designs.} The first four rows vary the fields
- in Equation~\eqref{eq:disc-field} with every receiver subject to the same rule.
+ \caption{\textbf{Two-parameter study and controls.} The first four rows vary
+ the shifts in Equation~\eqref{eq:group-fields} with every receiver subject
+ to the same rule. The Haiku estimates come from the joint fit in
+ Table~\ref{tab:llm-calibration}.
  The last three rows concern the separate prevalence analysis in
  Appendix~\ref{app:bias-prevalence}. The persistence calculation reuses the
  same twelve trajectories at both checkpoints.}
@@ -196,7 +228,7 @@ count within a cycle.
  \toprule
  Experiment & $N$ & Settings & Runs per setting & $\Delta t$ \\
  \midrule
- Main $(a,b)$ map & 40 & $101\times101$ & 1 & 500 \\
+ $(a,b)$ map & 40 & $101\times101$ & 1 & 500 \\
  Map around fitted fields & 40 & $31\times31$ & 1 & 500 \\
  Fitted Haiku fields & 40 & 4 & 20 & 500 \\
  Varying $a$ at $b=0$ & 40 & 15 & 40 & $1$ to $500$ \\
@@ -211,7 +243,8 @@ count within a cycle.
  \end{tabular}
 \end{table}
 
-The main map covers $[0,1]^2$ at intervals of $0.01$. The second map
+The map in Figure~\ref{fig:group-phase} covers $[0,1]^2$ at intervals of $0.01$.
+The second map in Figure~\ref{fig:group-placement}
 covers $[0.72,1.32]\times[-0.30,0.30]$ at intervals of $0.02$.
 Each point on these maps uses its own seed and $780{,}000$ exchanges.
 For measurements at the four fitted points we reuse the same set of 20 seeds
@@ -219,7 +252,7 @@ across conditions. The $b=0$ sweep likewise pairs the 40 seeds across values
 of $a$, measuring each trajectory at $\Delta t=1,5,10,25,50,100,250,500$.
 The initial trust control uses the same seeds but sets every off-diagonal
 $\mu_{e|r}=h_0\sqrt{1+V_{e|r}}$ for $h_0=-3$ or $-0.25$, at $b=0$ with
-$a=0$ or the estimate from Haiku without labels. A fixed negative $h_0$
+$a=0$ or the no-label estimate $\hat a=0.895$ from the joint fit. A fixed negative $h_0$
 breaks the symmetry of Appendix~\ref{app:zero-symmetry} even at $a=0$.
 Some prevalence simulations share an interaction schedule within a batch
 but draw separate initial states and agendas. A single realization per
@@ -229,7 +262,7 @@ variability of each boundary.
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.88\linewidth]{figures/correlation_maps_small}
- \caption{\textbf{Individual order parameters on the main grid.} From left
+ \caption{\textbf{Order parameters on the $(a,b)$ grid.} From left
  to right, mean trust, opinion--trust alignment and trust--group alignment.
  Each map uses the same societies. The color scale clips small negative
  values at zero. The minimum across the three maps is approximately $-0.027$.}
@@ -237,10 +270,10 @@ variability of each boundary.
 \end{figure}
 
 \paragraph{Vector projections.}
-For each population in Figure~\ref{fig:phase}, we form a matrix whose rows are the agents' opinion vectors, and a second matrix whose rows give each agent's outgoing signed trust in all agents, with self-trust set to zero. We normalize each row to unit length and project onto the two leading right singular vectors of its matrix, without centering. We orient the trust plane so the projection of the normalized group vector $\boldsymbol{\kappa}$ points to the right. The dashed circles have unit radius. The projections retain $65\%,60\%,53\%,36\%$ of the total squared length of the opinion vectors and $98\%,98\%,98\%,78\%$ of the trust vectors, respectively. We compute the order parameters before projection. Absolute directions cannot be compared across panels.
+For each population in Figure~\ref{fig:group-phase}, we form a matrix whose rows are the agents' opinion vectors, and a second matrix whose rows give each agent's outgoing signed trust in all agents, with self-trust set to zero. We normalize each row to unit length and project onto the two leading right singular vectors of its matrix, without centering. We orient the trust plane so the projection of the normalized group vector $\boldsymbol{\kappa}$ points to the right. The dashed circles have unit radius. The projections retain $65\%,60\%,53\%,36\%$ of the total squared length of the opinion vectors and $98\%,98\%,98\%,78\%$ of the trust vectors, respectively. We compute the order parameters before projection. Absolute directions cannot be compared across panels.
 
 \paragraph{Checks on the four regimes.}
-Table~\ref{tab:phase-checks} gives individual realizations from the main grid.
+Table~\ref{tab:phase-checks} gives individual realizations from the $(a,b)$ grid.
 A directed trust triangle is unbalanced if the product of its three edge
 signs is negative. If all trust signs agree with a two-camp partition,
 every triangle is balanced because each camp sign occurs twice in the product.
@@ -293,7 +326,7 @@ The simulator uses an orthonormal basis of $\mathcal A$ to evolve the active
 coordinates and restores the conserved components for full-space observables.
 Comparing with direct $30$-dimensional updates over $5{,}000$ shared exchanges
 at each of $(0,0)$, $(0.7,-0.4)$ and $(-0.6,0.8)$ gave a maximum absolute
-discrepancy below $4\times10^{-15}$ across means and covariances. The main
+discrepancy below $4\times10^{-15}$ across means and covariances. The $(a,b)$
 grid recorded no activations of the $10^{-12}$ evidence and variance floors
 or of the safeguard against loss of positive definiteness.
 
@@ -332,7 +365,7 @@ The majority shares on that issue in the two paired trajectories sum to
 \end{equation}
 On the diagonal both trajectories have the same law, giving
 $\mathbb E_{a,a}[m_p]\leq 3/4$ at each fixed time. Averaging over all 101
-diagonal points of the main grid and the five issues gives $64.58\%$.
+diagonal points of the $(a,b)$ grid and the five issues gives $64.58\%$.
 This expectation bound allows individual runs with larger majorities.
 
 \paragraph{Group bias alone.}

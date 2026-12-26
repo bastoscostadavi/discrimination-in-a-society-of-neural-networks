@@ -1,16 +1,30 @@
-.PHONY: paper figures check clean
+PYTHON ?= python3
+.PHONY: paper figures check simulate clean
 paper:
 	latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 figures:
-	python3 analysis/phase/plot.py
-	python3 analysis/populations/plot.py
-	python3 analysis/validation.py
+	$(PYTHON) -B analysis/agreeableness/run.py
+	$(PYTHON) -B analysis/onset/plot.py
+	$(PYTHON) -B analysis/populations/plot.py
+	$(PYTHON) -B analysis/phase/plot.py
+	$(PYTHON) -B analysis/validation.py
 
 check:
-	python3 analysis/check.py
-	python3 analysis/calibration/verify.py
-	python3 analysis/luna/check.py
+	$(PYTHON) -B analysis/contact/check.py
+	$(PYTHON) -B analysis/onset/check_flow.py
+	$(PYTHON) -B analysis/onset/summary.py
+	$(PYTHON) -B analysis/onset/agendas.py --check
+	$(PYTHON) -B analysis/onset/separate.py --check
+	$(PYTHON) -B analysis/agreeableness/run.py --check
+	$(PYTHON) -B analysis/check.py
+	$(PYTHON) -B analysis/calibration/verify.py
+	$(PYTHON) -B analysis/luna/check.py
+
+simulate:
+	$(PYTHON) -B analysis/onset/simulate.py
+	$(PYTHON) -B analysis/onset/agendas.py
+	$(PYTHON) -B analysis/onset/separate.py
 
 clean:
 	latexmk -c main.tex

@@ -1,4 +1,6 @@
-# Haiku behavioral calibration
+# Haiku probe data and joint calibration
+
+The main fit uses only the 36 probes without group labels. See `../agreeableness` for that fit. The commands here reproduce the appendix sensitivity analysis.
 
 These files reproduce the single-message fits, alternative trust readout, held-out opinion errors, and reduced-model rollouts from numeric observations. Run from this folder with Python 3, NumPy and SciPy. The saved results used NumPy 2.5.2 and SciPy 1.18.0. No network, API key or parent project is required.
 
