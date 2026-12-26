@@ -1,0 +1,27 @@
+# What drives consensus in LLM populations?
+
+These experiments accompany the [ICML v2 manuscript](../../submissions/icml-v2/main.pdf). Each directory contains its own methods, inputs, scripts and outputs. The population analyses reuse archived model responses. The new vector trajectories are simulations. The paired speaker experiment remains open.
+
+| Question | Analysis and outputs | Main observation |
+|---|---|---|
+| Which shift changes the outcome? | [Separate opinion and trust shifts](channels/) | In the reduction only the trust shift changes limiting votes. In 40 matched vector simulations at the fitted trust shift, changing the opinion shift reversed 32 of 200 winners even though both conditions ended in unanimity. |
+| Does updating trust help predict the next rating? | [Scalar fits, ablations and autonomous forecasts](responses/) | Freezing the fitted trust reduced repeat-encounter RMSE from 4.14 to 3.74 points across 31,200 messages. Keeping the prior rating scored 3.65. |
+| Does the identity of the first speaker matter to the forecast? | [Conditional history permutation](history/) | For 6,269 second encounters on a new issue, actual and permuted histories gave nearly identical errors. Only 63 messages met opposition. |
+| Can the model predict when the population converges? | [Matched one- and five-issue simulations](populations/) | With the same high initial trust, removing both shifts reduced trajectory error from 10.63 to 5.40 percentage points over 195 rounds on five issues. |
+| Would a returning speaker change the same listener's response? | [Paired cross-topic design and pilot](cross-topic/) | There are 193 verified first responses, no complete pairs and no measured effect. The model predictions are saved separately. |
+
+The five 40-agent populations with five issues supply the same 39,000 exchanges for the response, history and schedule analyses. Those results are dependent. The one-issue pilot adds 7,800 exchanges and changes the wrapper. The additional simulations quantify variation under the model, without adding independent LLM populations.
+
+## Verify offline
+
+From the repository root, use Python 3.10 or newer with NumPy, SciPy, Matplotlib and a C++ compiler.
+
+```sh
+python3 -B experiments/icml-v2/verify.py
+```
+
+The checks cover numerical integration, the compiled updates, both archived simulation grids, replay of one seed at each horizon, the response fits and scores, the permutation analysis, the population comparisons and the incomplete pilot. Each module's README gives commands to regenerate its tables or run additional provenance checks against original archives. Full grid regeneration is separate from the seed replays. Model collection requires an explicit run command in [cross-topic](cross-topic/README.md). The offline checks never issue requests.
+
+## Reading the comparisons
+
+The scalar zero-shift benchmark fits its remaining parameters on the same 36 probes. In contrast, the vector comparison fixes the initial trust and changes the two shifts together. Freezing trust keeps its value constant after every message. These three comparisons answer different questions. All LLM forecasts are retrospective. We selected the longer simulations and the 60% prior example after viewing the respective grids.
