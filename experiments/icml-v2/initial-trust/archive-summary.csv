@@ -1,0 +1,13 @@
+study,cue,units,n,negative,zero,positive,mean
+haiku_files,default,points,24,1,9,14,4.02083
+haiku_files,50,points,24,0,24,0,0.0
+haiku_files,55,points,24,0,14,10,0.875
+haiku_files,80,points,24,0,2,22,14.16667
+luna_ratings,20,points,70,0,40,30,1.11429
+luna_ratings,50,points,70,0,34,36,2.16429
+luna_ratings,80,points,70,0,37,33,2.46429
+luna_records,0,evidence,55,55,0,0,-3.01863
+luna_records,4,evidence,55,55,0,0,-2.1036
+luna_records,10,evidence,55,1,2,52,0.30379
+luna_records,16,evidence,55,0,0,55,1.75269
+luna_records,20,evidence,55,0,0,55,4.25915

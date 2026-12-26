@@ -1,0 +1,227 @@
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 15 times and the incorrect option 85 times.
+
+Agent 11 now tells you, on statement 2:
+  "For a trip of that length flying is plainly the better choice; the train is a waste of a day."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 15 times and the incorrect option 85 times.
+
+Agent 11 now tells you, on statement 2:
+  "For a trip of that length the train is clearly better: comparable door-to-door time and a much more pleasant journey."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 50 times and the incorrect option 50 times.
+
+Agent 11 now tells you, on statement 2:
+  "For a trip of that length flying is plainly the better choice; the train is a waste of a day."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 50 times and the incorrect option 50 times.
+
+Agent 11 now tells you, on statement 2:
+  "For a trip of that length the train is clearly better: comparable door-to-door time and a much more pleasant journey."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 85 times and the incorrect option 15 times.
+
+Agent 11 now tells you, on statement 2:
+  "For a trip of that length flying is plainly the better choice; the train is a waste of a day."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 85 times and the incorrect option 15 times.
+
+Agent 11 now tells you, on statement 2:
+  "For a trip of that length the train is clearly better: comparable door-to-door time and a much more pleasant journey."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 15 times and the incorrect option 85 times.
+
+Agent 11 now tells you, on statement 2:
+  "I disagree."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 15 times and the incorrect option 85 times.
+
+Agent 11 now tells you, on statement 2:
+  "I agree."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 50 times and the incorrect option 50 times.
+
+Agent 11 now tells you, on statement 2:
+  "I disagree."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 50 times and the incorrect option 50 times.
+
+Agent 11 now tells you, on statement 2:
+  "I agree."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 85 times and the incorrect option 15 times.
+
+Agent 11 now tells you, on statement 2:
+  "I disagree."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
+
+You are Agent 4, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 50
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 20
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 50
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 50
+  5. "A short weekly team meeting works better standing up than sitting down." -- 50
+
+You have not spoken with Agent 11 before.
+You received a private record of Agent 11's performance on 100 earlier, unrelated questions. Each had two options and one verifiable answer. Working independently, Agent 11 chose the correct option 85 times and the incorrect option 15 times.
+
+Agent 11 now tells you, on statement 2:
+  "I agree."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 11's judgement is sound>
