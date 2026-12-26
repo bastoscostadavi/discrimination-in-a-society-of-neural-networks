@@ -1,0 +1,105 @@
+"""Cross-check the PDF, the two new figures and selected quantitative claims."""
+import csv
+import json
+from pathlib import Path
+import re
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+EXP = HERE.parents[1] / "experiments/icml-v2"
+
+
+def rows(path, **keys):
+    with (EXP / path).open() as f:
+        return [r for r in csv.DictReader(f) if all(r[k] == str(v) for k, v in keys.items())]
+
+
+def row(path, **keys):
+    (r,) = rows(path, **keys)
+    return r
+
+
+def check_build():
+    log = (HERE / "main.log").read_text()
+    for error in ("Overfull", "undefined", "multiply defined", "Rerun to get", "Missing character"):
+        assert error not in log, error
+    pages = subprocess.check_output(["pdftotext", "-layout", str(HERE / "main.pdf"), "-"],
+                                    text=True).split("\f")
+    assert "8. Conclusion" in pages[7] and "AI Disclosure Statement" in pages[7]
+    assert "References" in pages[8] and "References" not in "".join(pages[:8])
+    assert "??" not in "".join(pages)
+    print("The main text ends on page 8. References begin on page 9.")
+
+
+def check_tables():
+    source = " ".join(f.read_text() for f in HERE.rglob("*.tex"))
+    compact = re.sub(r"\s+", "", source)
+
+    def table_values(values):
+        assert ("&" + "&".join(values) + r"\\") in compact, values
+
+    for name, folder in [("channels", "channels"), ("matched", "populations")]:
+        pdf = name + ".pdf"
+        assert (HERE / "figures" / pdf).read_bytes() == (EXP / folder / pdf).read_bytes()
+
+    results = "responses/results/"
+    scores = results + "scores.csv"
+    for model in ("persistence", "fraction", "zero", "shared", "frozen", "fixed_shift"):
+        table_values([f"{float(row(scores, population='pooled', sample=k)[model]):.2f}"
+                      for k in ("first", "repeat", "all")])
+    for model in ("shared", "zero", "opinion_only", "trust_only", "separate"):
+        values = []
+        for sample in ("repeat", "repeat_opposed"):
+            r = row(results + "ablations.csv", population="pooled", model=model, sample=sample)
+            values.extend(f"{float(r[k]):.3f}" for k in ("adaptive", "frozen"))
+            if sample == "repeat":
+                assert float(r["adaptive"]) > float(r["frozen"])
+        table_values(values)
+
+    starts = json.loads((EXP / "responses/data/initial.json").read_text())
+    assert sum(v[4] > 50 for v in starts["large4"]) == 18
+    observed = rows(results + "endpoints.csv", model="observed")
+    assert max(int(r["sustained90"]) for r in observed) == 65
+    assert sum(int(r[k]) > 0 for r in observed
+               for k in ("gardens", "trains", "notebooks", "museums", "meetings")) == 23
+    pilot = rows("populations/observed.csv", P=1)
+    assert max(int(r["first100"]) for r in pilot) == 13
+    assert [sum(int(r[k]) for r in pilot) for k in ("opposed", "toward", "switched")] == [730, 730, 277]
+
+    for p in (1, 5):
+        for prior, shift in (("symmetric", "both"), ("fitted", "both"), ("fitted", "zero")):
+            cond = dict(P=p, prior=prior, shift=shift, scope="shared")
+            first = row("populations/comparison.csv", **cond, cycle=1)
+            end = row("populations/comparison.csv", **cond, cycle=p)
+            n = int(end["draws"])
+            winners = "---" if n > 5 else f"{round(float(end['side_match'])*5*p)}/{5*p}"
+            table_values([f"{100*float(first['majority']):.2f}", f"{100*float(end['majority']):.2f}",
+                          f"{round(n*float(end['consensus']))}/{n:,}",
+                          f"{100*float(end['majority_mae']):.2f}", winners])
+    for scope, shift, expected in (("shared", "both", .8), ("separate", "both", 0),
+                                    ("frozen", "both", 0), ("shared", "zero", 0)):
+        r = row("populations/comparison.csv", P=5, prior=60, scope=scope, shift=shift, cycle=5)
+        assert float(r["consensus"]) == expected
+
+    a = "0.7919643409896319"
+    for file, t in (("grid", 500), ("continuation", 5000)):
+        path = f"channels/{file}.csv"
+        assert [int(row(path, time=t, a_w=w, a_mu="0.3")["consensus"]) for w in ("0.0", a)] == [26, 8]
+        assert all(row(path, time=t, a_w=w, a_mu=a)["unanimous"] == "40" for w in ("0.0", a))
+        r = row(path, time=t, a_w=a, a_mu=a)
+        assert (r["issues_reversed_vs_aw0"], r["seeds_with_reversal"]) == ("32", "20")
+    for sample in ("all", "opposed"):
+        cond = dict(pool="full", seed="pooled", sample=sample)
+        exact = row("history/results/scores.csv", match="exact", **cond)
+        binned = row("history/results/scores.csv", match="bin10", **cond)
+        table_values([f"{float(r[k]):.3f}" for r, k in [(exact, "actual"), (exact, "frozen"),
+                                                        (binned, "permuted"), (exact, "permuted")]])
+    assert len(rows("cross-topic/pilot.csv")) == 193
+    delta = [float(r["difference"]) for r in rows("cross-topic/predictions.csv", model="shared")]
+    assert ",".join(f"{v:+.2f}" for v in delta) in compact
+    print("Selected manuscript tables, contrasts, pilot counts and figure copies verified.")
+
+
+if __name__ == "__main__":
+    check_build()
+    check_tables()
