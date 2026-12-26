@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,placeins,float}
+\usepackage{microtype,subcaption,fvextra,xurl}
+\usepackage{hyperref}
+\usepackage{icml2027}
+
+\newcommand{\hw}{h_{w}}
+\newcommand{\hmu}{h_{\mu}}
+\newcommand{\Fw}{F_{w}}
+\newcommand{\Fmu}{F_{\mu}}
+\newcommand{\FC}{F_{C}}
+\newcommand{\FV}{F_{V}}
+\newcommand{\Rwmu}{R_{w,\mu}}
+\newcommand{\Rmuc}{R_{\mu,c}}
+\newcommand{\Rcw}{R_{c,w}}
+\newcommand{\Rstat}{R_{\mu,\mathrm{stat}}}
+\newcommand{\Rcred}{R_{\mu,\mathrm{cred}}}
+\newcommand{\Tmu}{T_{\mu}}
+\newcommand{\fb}{f_{b}}
+
+\icmltitlerunning{Can Agreeableness Explain Consensus in LLM Populations?}
+\begin{document}
+\twocolumn[
+\icmltitle{Can Agreeableness Explain Consensus in LLM Populations?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+\icmlkeywords{Large language models, multi-agent systems, opinion dynamics, Bayesian learning, AI safety}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+A listener can change its mind after hearing a stranger, or learn to trust someone who persuades it later. Can we distinguish these routes to consensus from individual exchanges? We separate how perceived agreement affects opinion and trust updates in a Bayesian model. In a solvable reduction, only the trust shift determines which dissenters eventually switch sides. The shift needed for a fixed majority falls as the inverse square root of the number of issues. In the full model both shifts matter. Changing the opinion shift can even reverse the winning side while preserving unanimity. We test the mechanism in populations of large language model agents. Four of five Claude Haiku populations reached consensus on five issues before any speaker returned. A shift fitted to 36 isolated exchanges improved individual forecasts over a zero-shift fit. Freezing trust reduced error on repeat encounters from 4.14 to 3.74 rating points. On matched schedules, a model with high initial trust and zero shift predicted the speed of convergence more accurately. These results separate evidence for persuasion by strangers from evidence for learning whom to trust.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/populations}
+\input{sections/model}
+\input{sections/shifts}
+\input{sections/reduction}
+\input{sections/vector}
+\input{sections/forecast}
+\input{sections/discussion}
+\input{sections/statements}
+
+\bibliographystyle{icml2027}
+\bibliography{references}
+\clearpage
+\appendix
+\onecolumn
+\input{appendices/first_contact}
+\input{appendices/reduction}
+\FloatBarrier
+\input{appendices/populations}
+\FloatBarrier
+\input{appendices/responses}
+\FloatBarrier
+\input{appendices/theory}
+\end{document}

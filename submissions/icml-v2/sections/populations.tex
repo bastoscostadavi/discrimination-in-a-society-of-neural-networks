@@ -1,0 +1,21 @@
+\section{Consensus before a speaker returns}
+\label{sec:llm-populations}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/populations}
+\caption{\textbf{Agreement within populations can coexist with opposite decisions.}
+(a) Mean majority share across five issues and five populations per model. Shading spans the five population means. Each cycle gives each listener 39 messages. (b) Support for standing meetings in the five Haiku populations. All end unanimously, four in favor and one against.}
+\label{fig:llm-populations}
+\end{figure*}
+
+We study five populations of 40 Claude Haiku agents and five of 40 GPT-6 Luna agents. Each agent begins with independently sampled ratings of support from 0 to 100 for five proposals about gardens, travel, note-taking, museums and meetings. The population sees one fixed argument per side of each issue. A speaker sends the argument in favor if its rating is at least 50 and the argument against otherwise. The listener sees its current opinions, its history with this speaker and its last rating of the speaker's judgment, if any. It updates its view of the current issue and its rating of the speaker. No prompt asks for consensus.
+
+Each round pairs all agents. Each member sends one message to its partner on an independently drawn issue, then both update simultaneously. Over a cycle of 39 rounds each agent hears from every other agent exactly once. The models share starting ratings and schedules for five cycles, giving 39,000 responses per model. Luna continued for five more cycles. The software and instructions differ across models (Appendix~\ref{app:llm-populations}).
+
+\paragraph{Three outcomes.}
+Let $m_p$ be the fraction of all agents on the more popular side of issue $p$. Ratings of 50 count toward neither side and remain in the denominator. We define consensus at level $q$ by $\min_p m_p\geq q$, using $q=0.9$ throughout unless stated otherwise. We also track the mean majority share $\bar m=P^{-1}\sum_{p=1}^P m_p$ over time and record which side wins each issue.
+
+Both models start at $\bar m=57.1\%$ averaged over populations (Figure~\ref{fig:llm-populations}). Haiku reaches $97.1\%$ after one cycle and $99.7\%$ after five. Four populations already meet the all-issue criterion at round 39. All five meet it from round 65 through round 195. Luna reaches $67.0\%$ after one cycle and $89.4\%$ after ten. At that endpoint, every Luna population is unanimous on trains and notebooks, but the average majority on gardens is only $65.5\%$. None meets the criterion at any recorded round.
+
+\paragraph{A second test with one issue.}
+In a separate Haiku pilot, five 40-agent populations each discuss a single proposal. Each population reuses one topic's starting ratings and the corresponding pairings from one of the five earlier populations. All five reach unanimity by round 13. In all 730 exchanges between agents holding strictly opposing views, the listener moves toward the speaker. In 277 it crosses to the speaker's side. The pilot uses a different runtime wrapper and pairs each issue with just one seed (Appendix~\ref{app:pilot}). It demonstrates rapid consensus with strangers. It cannot isolate the effect of the number of issues.

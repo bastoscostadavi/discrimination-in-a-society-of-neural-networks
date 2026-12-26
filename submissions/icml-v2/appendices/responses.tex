@@ -1,0 +1,292 @@
+\section{Fitting and evaluating individual responses}
+\label{app:responses}
+
+\paragraph{The 36 isolated exchanges.}
+We gave Haiku a constructed state in a ten-agent discussion with no group labels.
+For 12 first encounters, prior support $u$ for the speaker's side took values
+$15,25,35,65,75,85$, twice each. For another 24 exchanges, we crossed
+$u\in\{15,35,65,85\}$ with three assigned prior ratings of the speaker's
+judgment, $25,45,65$, and two repetitions. Each of these prompts included one
+or two earlier statements by the same speaker on other issues. The issue and
+message side varied across prompts. These 36 responses also appear in an earlier
+252-probe analysis that pooled gains and initial distrust across four group-cue
+conditions. That analysis shares observations with this one. We use only the
+36 responses here, including when fitting the baselines.
+
+\paragraph{What the fit measures.}
+In 13 of the 16 probes with assigned ratings below 50, the listener moved
+toward the speaker. Interpreting those ratings as positive distrust would
+give the opposite direction for every $a_w$ and positive opinion gain.
+We therefore inferred distrust from opinion changes. This choice followed
+inspection of the responses. Although the prompts supplied the assigned ratings,
+neither those ratings nor the reported trust responses enter the numerical fit.
+
+We set $k=h_0$ separately for each probe. For each earlier statement in
+presentation order we applied Eq.~\eqref{eq:latent-trust} using the supplied
+view on that earlier issue, oriented toward the stated side. For the new
+message we predicted support with Eq.~\eqref{eq:observation}. We used
+$z=\Phi^{-1}(\operatorname{clip}(u/100,0.005,0.995))$ throughout.
+The objective was the sum of squared errors on the 36 revised ratings in
+points out of 100. For every nonlinear fit we took the best converged
+solution among 30 starts, with $a_w,a_\mu\in[-4,4]$,
+$\alpha_w,\alpha_\mu\in[0,8]$ and $h_0\in[-3,3]$.
+The proportional rule $u'=u+\lambda(100-u)$ gave $\lambda=0.330$ by
+least squares on the same probes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Scalar fits on isolated exchanges.} RMSE measures training
+error in rating points. The frozen row sets $\alpha_\mu=0$ after fitting the
+shared rule. The two fixed-trust rows impose this constraint during fitting.
+A dash denotes an inactive shift. The last three rows let trust evolve.}
+\label{tab:response-fits}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Rule & $a_w$ & $a_\mu$ & $\alpha_w$ & $\alpha_\mu$ & $h_0$ & RMSE \\
+\midrule
+Zero shift & 0 & 0 & 0.575 & 8 & $-2.669$ & 9.408 \\
+Shared shift & 0.792 & 0.792 & 1.084 & 8 & $-1.247$ & 8.665 \\
+Frozen after fitting & 0.792 & --- & 1.084 & 0 & $-1.247$ & 9.529 \\
+Fixed trust, zero shift & 0 & --- & 0.558 & 0 & $-3.000$ & 9.439 \\
+Fixed trust, free shift & 0.939 & --- & 1.105 & 0 & $-2.500$ & 9.024 \\
+\midrule
+Shift in opinions only & 1.041 & 0 & 1.244 & 8 & $-2.520$ & 8.822 \\
+Shift in trust only & 0 & 3.326 & 0.596 & 8 & $-1.783$ & 9.382 \\
+Separate shifts & 1.057 & 0.774 & 1.354 & 8 & $-1.200$ & 8.607 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The trust gain reaches its upper bound in every fit that lets trust evolve
+(Table~\ref{tab:response-fits}). In the earlier 252-probe joint fit the gain
+reached its lower bound and the estimated no-label shift was $0.895$.
+The two fits give little basis for inferring the rate of trust learning.
+In particular, the shared constraint equates two shifts whose separate
+effects the small sample may resolve poorly.
+
+\paragraph{One-step evaluation.}
+We reconstructed every pre-message rating and message side from starting
+views, schedules and earlier replies. Each rule used the observed pre-message
+view and side, carrying forward its own $k$ for that directed pair.
+All updates in a round used the state before the round. Each population
+contributes $1{,}560$ first encounters and $6{,}240$ repeat encounters.
+Table~\ref{tab:response-seeds} shows the repeat-encounter errors. Freezing
+trust improved the shared fit in all five populations, although it increased
+training error. The data contain few opposing messages late in the trajectories.
+Among 107 opposing repeat encounters, 80 occur in one population. Across
+those 107 encounters the shared, frozen and fixed-trust refit with free shift
+give RMSEs of $10.53$, $8.95$ and $8.83$, respectively. Keeping the prior
+view gives $19.26$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Repeat encounters by Haiku population.} The counts report
+listeners with prior support below 50 for the incoming message. The five
+error columns include all repeat encounters in that population. The last
+column refits the opinion shift and gain and the stranger prior at fixed trust.}
+\label{tab:response-seeds}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Seed & Opposed & Keep view & Zero shift & Shared & Frozen & Fixed, refitted \\
+\midrule
+0 & 0  & 3.41 & 4.37 & 4.17 & 3.63 & 3.57 \\
+1 & 11 & 3.66 & 4.52 & 4.02 & 3.76 & 3.69 \\
+2 & 80 & 4.28 & 4.80 & 4.45 & 3.94 & 3.87 \\
+3 & 6  & 2.99 & 4.40 & 3.59 & 3.39 & 3.29 \\
+4 & 10 & 3.78 & 4.78 & 4.41 & 3.94 & 3.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Freezing each fit at its own starting value.}
+We repeated the intervention in Table~\ref{tab:prediction} on all five
+adaptive rules. In each case we set only $\alpha_\mu$ to zero after fitting.
+The pooled error on returns falls for every rule, although the difference
+is only $0.002$ points for the zero-shift rule (Table~\ref{tab:frozen}).
+Among the 107 opposed repeat messages, the zero-shift and opinion-only
+rules instead give slightly smaller errors with trust learning.
+The comparisons use the same five populations throughout.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Value of the trust update conditional on each fit.}
+Root mean squared error in points. Each pair of columns compares the
+fitted rule with a copy that keeps the initial trust of every speaker.
+First-encounter predictions coincide within each pair.}
+\label{tab:frozen}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{All 31,200 returns} & \multicolumn{2}{c}{107 opposed returns}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rule & Adaptive & Frozen & Adaptive & Frozen \\
+\midrule
+Shared shift & 4.141 & 3.738 & 10.529 & 8.949 \\
+Zero shift & 4.578 & 4.576 & 10.639 & 10.688 \\
+Shift in opinions only & 3.641 & 3.627 & 8.898 & 8.952 \\
+Shift in trust only & 4.664 & 4.543 & 11.068 & 10.616 \\
+Separate shifts & 4.207 & 3.565 & 10.198 & 8.398 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Additional forecasts.}
+For autonomous predictions we supplied only the starting views and the
+schedule of speakers, listeners and issues. A rating of 50 sends the positive
+message and counts for neither side when measuring majorities. Each scalar
+rule generates its own subsequent messages with constant gains.
+Table~\ref{tab:response-variants} compares the additional fits. Estimating
+the two shifts separately slightly reduces training error but increases
+pooled one-step error relative to the shared fit. The final winning side
+strongly favors the positive message in this archive. Always predicting
+that side would match 23 of 25 population--issue outcomes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Additional scalar forecasts.} One-step RMSE uses all
+$39{,}000$ exchanges. The remaining columns use autonomous forecasts.
+Path error averages the absolute error in mean majority share over five
+populations and 195 rounds, in percentage points. The last two columns
+count populations reaching consensus and correctly predicted majority
+sides at round 195.}
+\label{tab:response-variants}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule & RMSE & Mean majority, round 39 & Path error & Consensus & Winners \\
+\midrule
+Fixed trust, zero shift & 5.02 & $90.4\%$ & 2.75 & $5/5$ & $18/25$ \\
+Shift in opinions only & 4.33 & $82.9\%$ & 3.92 & $5/5$ & $15/25$ \\
+Shift in trust only & 5.10 & $87.3\%$ & 3.71 & $5/5$ & $18/25$ \\
+Separate shifts & 4.60 & $89.8\%$ & 4.93 & $4/5$ & $18/25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Do earlier messages predict influence on another issue?}
+\label{app:history}
+
+Of $7{,}800$ directed pairs, $6{,}269$ discussed different issues in their
+first two meetings. For these pairs let $u_1,u_2$ denote support for the
+respective messages immediately before each encounter. We computed the
+distrust field $k$ after the first message with the shared fit. To predict
+the second response, we used this field, the unchanged stranger prior $h_0$,
+or a field drawn from another history in a matched set. Every prediction
+keeps the observed second message and $u_2$.
+
+\paragraph{Matching histories.}
+We grouped encounters by population, second issue, second message side and
+$u_2$ in ten-point intervals $[0,10),\ldots,[90,100]$. We also matched
+$u_2$ exactly. Write $C_i$ for the set containing observation $i$,
+$y_i$ for the revised support and $f(u_{2i},k_j)$ for the prediction from
+Eq.~\eqref{eq:observation} with the field of observation $j$. Under a
+uniform permutation within each set, every $j\in C_i$ supplies $i$'s field
+with probability $1/|C_i|$. For a sample $S$ we report the square root of
+the expected mean squared error,
+\[
+ \left[\frac{1}{|S|}\sum_{i\in S}\frac{1}{|C_i|}
+       \sum_{j\in C_i}\big(f(u_{2i},k_j)-y_i\big)^2\right]^{1/2}.
+\]
+This exact average includes self-assignments. Removing self-assignments
+where possible changes the overall binned score from $4.560$ to $4.562$.
+Singletons retain their own history.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Second meetings on a different issue.} The four rightmost
+columns give Haiku one-step errors for the observed history, the frozen
+prior and the two permutation controls. Opposed counts $u_2<50$.
+The last row restricts all four scores to those encounters.}
+\label{tab:history-matching}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Seed & Cases & Opposed & Observed history & Frozen & Binned shuffle & Exact shuffle \\
+\midrule
+0 & 1,252 & 0 & 4.195 & 3.325 & 4.158 & 4.172 \\
+1 & 1,255 & 9 & 4.827 & 4.200 & 4.849 & 4.831 \\
+2 & 1,243 & 45 & 4.851 & 3.908 & 4.877 & 4.859 \\
+3 & 1,277 & 5 & 3.599 & 3.345 & 3.611 & 3.616 \\
+4 & 1,242 & 4 & 4.946 & 4.052 & 5.153 & 4.947 \\
+\midrule
+Pooled & 6,269 & 63 & 4.509 & 3.782 & 4.560 & 4.510 \\
+Opposed & 63 & 63 & 10.211 & 8.092 & 10.079 & 10.245 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Overlap.}
+The small advantage of observed histories over shuffled histories nearly
+vanishes with exact matching (Table~\ref{tab:history-matching}). The binned
+and exact comparisons have 20 and 134 singletons overall, respectively,
+including 11 and 25 of the 63 opposed cases. Restricting binned sets to at
+least five cases and at least two distinct values of $u_1$ leaves $6{,}210$
+cases. The errors for observed, frozen and shuffled histories are then
+$4.408$, $3.739$ and $4.458$. Among the 41 opposed cases that remain these
+errors are $8.386$, $6.588$ and $8.370$.
+
+Only eight opposed cases belong to binned sets with $u_1$ on both sides of
+the fitted threshold $100\Phi(-a_\mu)\simeq21.42$. All eight are in
+population 2. Exact matching leaves three such cases. Only two Haiku
+encounters have $u_2=35$ and neither has $u_1\in\{15,35,65\}$.
+The archive provides no matched returning-speaker and stranger responses.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Opposed second encounters by initial support.}
+Movement is the mean change toward the second message in rating points,
+including unchanged views. We apply the Haiku cutoff to both datasets
+for this descriptive comparison.}
+\label{tab:history-support}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Haiku} & \multicolumn{3}{c}{GPT-6 Luna} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+First support $u_1$ & Cases & Moved toward & Movement & Cases & Moved toward & Movement \\
+\midrule
+$[0,21.42)$ & 3 & 3 & 19.00 & 322 & 87 & 1.47 \\
+$[21.42,50)$ & 12 & 12 & 15.42 & 738 & 258 & 1.88 \\
+$[50,100]$ & 48 & 48 & 15.83 & 1,167 & 342 & 1.59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Luna used the same starting views and schedules, with a different runtime
+and instructions. Its evolving views left many more encounters with an
+opposing speaker (Table~\ref{tab:history-support}). We did not estimate a
+Luna threshold here. Matching choices were retrospective and the histories
+depend on earlier interactions. These comparisons measure predictive error
+under the observed conversations and cannot isolate the effect of speaker
+identity. Observations within each of the five populations share agents
+and histories.
+
+\subsection{Design for a paired test of speaker identity}
+\label{app:paired}
+
+The intervention in Section~\ref{sec:discussion} crosses 20 ordered pairs
+of distinct topics with the two possible sides on each topic. Within each
+of these 80 blocks, the listener starts at $u_1=15,35,65$ in three separate
+trials. Support for the second message starts at 35 throughout. The listener
+is agent 1. We assign the first message to agent 2 in half the blocks
+and to agent 3 in the other half, using the same assignment at all three
+levels. The other agent is the stranger.
+
+Each first response supplies the revised view and a rating of the speaker's
+judgment. Two continuation prompts reproduce both numbers, the original
+statement and the information that the other speaker is new. Only the
+identity attached to the second message and the corresponding request for
+a trust rating change. This tests attribution with an explicit memory
+reminder. The design cannot separate memory of the argument from the
+reported trust score.
+
+For each case we would subtract the movement toward the second message
+under the stranger attribution from the movement under the returning
+speaker attribution. The primary contrast averages this paired difference
+over the 80 blocks at $u_1=35$. Comparing this mean to the one at 15
+tests the predicted change of sign. The level at 65 controls for initial
+agreement. A positive difference at all three levels could reflect
+familiarity alone.
+
+A complete panel would contain 240 first responses and 480 continuations.
+The pilot contains 66, 62 and 65 first responses at the three levels,
+respectively. We verified their original prompts and model records.
+There are no paired observations. We specified these contrasts after seeing
+the partial first-response archive and before collecting continuations.

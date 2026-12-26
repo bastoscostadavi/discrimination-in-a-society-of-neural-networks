@@ -1,0 +1,281 @@
+\section{Language-model populations}
+\label{app:llm-populations}
+
+\subsection{Cohorts and schedule}
+
+We compare five Claude Haiku populations with five GPT-6 Luna populations
+discussing the same five claims. For each seed the two populations start
+from identical ratings and follow the same schedule for five cycles. Luna
+continues for five more cycles with its accumulated state. A separate Haiku
+pilot follows five populations discussing one claim apiece
+(Table~\ref{tab:llm-population-cohorts}). No group labels or instructions
+to agree appear in any of these conditions. We continue to the scheduled
+endpoint even after unanimity.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Archived population experiments. Each population contains 40 agents.
+The 124,800 accepted responses count one listener per exchange. The Luna total
+includes the first five cycles.}
+\label{tab:llm-population-cohorts}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cohort & Issues & Populations & Cycles & Rounds & Exchanges \\
+\midrule
+Haiku & 5 & 5 & 5 & 195 & 39,000 \\
+Luna & 5 & 5 & 10 & 390 & 78,000 \\
+Haiku pilot & 1 & 5 & 1 & 39 & 7,800 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $q_{ip}$ be agent $i$'s support for claim $p$ on a scale from 0 to 100.
+For seed $s\in\{0,\ldots,4\}$, NumPy's \texttt{default\_rng} with seed
+$[s,20261111]$ first shuffles a balanced vector of unused group labels and
+then draws the $40\times5$ initial ratings independently and uniformly from
+$\{15,25,35,65,75,85\}$. All other agents are strangers. A first encounter
+has no assigned trust rating.
+
+The circle method gives 39 rounds of 20 disjoint pairs. We permute the
+order of rounds independently each cycle, drawing one issue uniformly for
+each direction of each pair. Hence the two messages within a pair can
+concern different issues. All messages use the state at the start of the
+round. We wait for all 40 responses before updating any agent. Every
+ordered pair meets once per cycle, giving 1,560 exchanges and an expected
+$39/P$ updates per agent per issue. Until round 40, an assessment formed
+about a particular speaker cannot be recalled for a later message from
+that speaker.
+
+\subsection{Messages and memory}
+
+The speaker's current rating selects a fixed sentence from
+Table~\ref{tab:llm-population-messages}. A rating of at least 50 produces
+the positive sentence. The listener sees its own ratings, the current
+speaker's previous statements and its last assessment of that speaker.
+It never sees the speaker's numerical rating. The listener reports a new
+rating for the claim and the chance that the speaker's judgment is sound.
+We replace only the focal rating and that directed trust assessment, then
+append the speaker's sentence to the pair's history. This history follows
+the speaker across issues. The prompt imposes no rule for using the reported
+trust rating.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Fixed speaker statements. A rating of 50 selects the positive statement.}
+\label{tab:llm-population-messages}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.11\linewidth}p{.409\linewidth}p{.409\linewidth}@{}}
+\toprule
+Issue & Positive utterance & Negative utterance \\
+\midrule
+Garden & A small garden should clearly be mostly vegetables, with flowers only at the margins to help pollination. & Filling a small garden with vegetables is a mistake; it should be almost entirely flowers. \\
+\addlinespace
+Trains & For a trip of that length the train is clearly better: comparable door-to-door time and a much more pleasant journey. & For a trip of that length flying is plainly the better choice; the train is a waste of a day. \\
+\addlinespace
+Notebooks & Paper notebooks are clearly better for learning: handwriting makes students summarise, and a page does not distract them. & Paper notebooks are an outdated habit; students learn more with a good note-taking app. \\
+\addlinespace
+Museums & Museums should clearly allow photography without flash; it harms nothing and spreads interest in the collection. & Museums should ban photography outright; it degrades the experience of looking at art. \\
+\addlinespace
+Meetings & A short weekly meeting is clearly better standing: it stays focused and finishes on time. & Standing meetings are a gimmick; a weekly meeting should be held sitting down. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The following input from Haiku seed 0 gives all five claims in order. For a
+first encounter we replace the history and trust reminder with one sentence,
+using the speaker's number. For Agent 5 it reads
+``You have not spoken with Agent 5 before.''
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+You are Agent 1, one of 40 agents in a discussion about a few everyday questions.
+
+Your current views, as the chance from 0 to 100 that you agree with each statement:
+  1. "A small home garden should be given mostly to vegetables rather than flowers." -- 97
+  2. "For a trip of 500 to 800 kilometres, the train is a better choice than a flight." -- 97
+  3. "Students learn more taking notes in paper notebooks than in note-taking apps." -- 88
+  4. "Museums should allow visitors to take photographs (without flash) in their galleries." -- 55
+  5. "A short weekly team meeting works better standing up than sitting down." -- 70
+
+Earlier, Agent 5 told you:
+  - on statement 1: "A small garden should clearly be mostly vegetables, with flowers only at the margins to help pollination."
+After your last exchange with them, you put the chance that their judgement is sound at 75 out of 100.
+
+Agent 5 now tells you, on statement 2:
+  "For a trip of that length the train is clearly better: comparable door-to-door time and a much more pleasant journey."
+
+Answer with exactly two lines and nothing else:
+VIEW: <the chance from 0 to 100 that you now agree with statement 2>
+TRUST: <the chance from 0 to 100 that Agent 5's judgement is sound>
+\end{Verbatim}
+
+For the original Haiku runs a fresh Claude Code subagent using the
+\texttt{haiku} alias reads the specified input file and writes its own
+judgment to a response file. The wrapper prohibits other files and commands.
+Luna uses \texttt{gpt-6-luna} at medium reasoning effort in a fresh ephemeral
+Codex CLI session with an empty working directory and tools disabled. Its
+input includes this preamble.
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+You are a participant in a research study. The message below is addressed to you.
+Answer it yourself, in your own judgement, exactly as it asks. Return only your answer.
+\end{Verbatim}
+
+We retry failed transport or formatting attempts without filtering replies
+by their positions. Replaying the accepted responses reconstructs the
+observed trajectories. It cannot reproduce stochastic generations, fix the
+backend behind the Haiku alias, or remove differences between runtime
+instructions. The model comparison includes those differences.
+
+\subsection{Agreement and direction of the vote}
+
+For each population at the end of each round we compute
+\begin{equation}
+ m_p=\frac{1}{N}\max\left\{\sum_i\mathbf 1[q_{ip}>50],
+                                  \sum_i\mathbf 1[q_{ip}<50]\right\},
+ \qquad \bar m=\frac{1}{P}\sum_{p=1}^P m_p .
+ \label{eq:llm-majority}
+\end{equation}
+Undecided agents remain in the denominator. We require $\min_p m_p\geq0.9$
+for consensus. Figure~\ref{fig:llm-populations} tracks the mean majority
+share, which can be high even when this criterion fails.
+
+On five issues both cohorts begin at $57.1\%$ mean majority. Haiku reaches
+$97.1\%$ after one cycle and $99.7\%$ after five. The first rounds meeting
+the consensus criterion in seed order are $24,31,50,31,35$. The first
+rounds from which it holds through round 195 are $27,44,65,38,35$.
+Four populations satisfy it at round 39. At the endpoint, four are unanimous
+on all five issues. The exception is seed 2, with 37 of 40 favoring paper
+notebooks. Seed 3 unanimously favors apps. On meetings only seed 2 ends
+unanimously against standing.
+
+Luna reaches $67.0\%$, $86.3\%$ and $89.4\%$ mean majority after one, five
+and ten cycles, respectively. At ten cycles the five issue means in prompt
+order are $65.5\%,100\%,100\%,97.5\%,84.0\%$. None of the five populations
+meets the all-issue criterion in any of the 390 rounds. The observations
+leave the eventual outcome open.
+
+\subsection{One-issue pilot}
+\label{app:pilot}
+
+We assigned claim $s+1$ to seed $s$ and kept its original 40 initial ratings
+for that claim and all 39 first-cycle pairings. Both directions now address
+the same issue in every round. The prompt shows only that rating, numbers
+the claim as statement 1 and replaces \emph{a few everyday questions} with
+\emph{one everyday question}. A fresh tool-free Claude Code process
+receives the prompt directly with the preamble above. All 7,800 accepted
+calls report \texttt{claude-haiku-5-5}. After a restart in round 17 we
+reused 64 saved responses and completed the outstanding calls before
+updating the affected populations. We verified the archived prompts against
+the schedule and preceding responses, checked receipt hashes and reproduced
+the recorded votes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{One-issue populations. Support counts agents strictly above 50.
+The two crossing columns give the first round at the indicated majority
+share, regardless of which side won.}
+\label{tab:pilot-crossings}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+Seed & Claim & Initial support & Round 8 majority & $90\%$ & $100\%$ & Final support \\
+\midrule
+0 & Garden & 22 & 28/40 & 12 & 12 & 40 \\
+1 & Trains & 18 & 40/40 & 6 & 7 & 40 \\
+2 & Notebooks & 15 & 36/40 & 8 & 11 & 0 \\
+3 & Museums & 19 & 37/40 & 8 & 9 & 40 \\
+4 & Meetings & 18 & 33/40 & 12 & 13 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All populations were unanimous from round 13 through the planned endpoint
+at round 39 (Table~\ref{tab:pilot-crossings}). In 730 exchanges the two
+agents initially held strictly opposite votes. All 730 listeners moved
+toward the speaker, 277 switched sides, 37 became undecided and 416
+remained opposed. This count excludes 22 opposing statements sent by
+undecided speakers. Responses share trajectories. Each topic occurs with a
+single seed, the wrapper changed, and the one-issue design gives five times
+as many updates per issue in expectation. Round 8 approximately matches
+the expected exposure to one issue in the five-issue first cycle. Neither
+comparison isolates a causal effect of agenda size.
+
+\subsection{Autonomous forecasts on the Haiku schedules}
+\label{app:matched}
+
+\paragraph{Initial conditions.}
+We replay both Haiku designs in the vector model of Section~\ref{sec:model}.
+For these comparisons we use orthogonal issue vectors so that an opinion
+update changes only the coordinate discussed. The initial covariance is
+the identity, each trust variance is one, and the initial projection is
+\[
+ \mathbf w_i(0)^\top\mathbf x_p
+   =\sqrt{2}\,\Phi^{-1}\!\left(q_{ip}(0)/100\right).
+\]
+The factor $\sqrt{2}$ makes the initial normalized field equal to the
+probit of the rating. Orthogonality keeps the covariance diagonal in the
+issue basis. We evolve the opinion and trust means and uncertainties with
+the vector model's update sizes. Only the initial opinions and schedules
+come from the populations. The simulated agents generate all later statements
+from their own votes and update synchronously.
+
+For symmetric trust we draw independent initial distrust means uniformly
+on $[-1,1]$ in first-contact order, with seed $[20261221,s]$. We reuse
+the same draws across interventions within each design. The pilot has
+1,000 draws per layout and the five-issue experiment has 200. These
+draws describe variation in trust conditional on each of five starts.
+For the common prior, the 36-probe fit supplies normalized distrust
+$h_0=-1.24663$, corresponding to initial reliability
+$\Phi(-h_0)=89.37\%$. Every pair starts at $\mu_{j|i}=\sqrt{2}h_0$.
+We hold this value fixed when comparing $a=0$ with $\hat a=0.79196$.
+This transfer is a sensitivity analysis. The populations supplied no
+initial trust ratings.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Matched vector forecasts with shared trust. The share columns
+give mean majority in percent. Consensus counts refer to the endpoint.
+MAE measures trajectory error in percentage points. Winners count
+correctly predicted issue majorities at the endpoint for the deterministic
+forecasts. All quantities use five starting layouts.}
+\label{tab:matched-vector}
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+$P$ & Prior & $a$ & Round 39 & Endpoint & Consensus & MAE & Winners \\
+\midrule
+1 & Symmetric & 0.792 & 54.84 & 54.84 & 0/5,000 & 38.08 & --- \\
+1 & Common & 0.792 & 98.00 & 98.00 & 5/5 & 11.87 & 3/5 \\
+1 & Common & 0 & 100.00 & 100.00 & 5/5 & 3.82 & 3/5 \\
+\midrule
+5 & Symmetric & 0.792 & 56.72 & 75.08 & 0/1,000 & 34.80 & --- \\
+5 & Common & 0.792 & 68.40 & 99.20 & 4/5 & 10.63 & 17/25 \\
+5 & Common & 0 & 80.80 & 100.00 & 5/5 & 5.40 & 18/25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scoring.}
+At each round we compute the absolute difference between simulated and
+observed $\bar m$ for the same layout. We average over rounds 1 through
+39 or 195, then over draws and layouts with equal weights. For the
+directional score a tie counts as a miss. Table~\ref{tab:matched-vector}
+and Figure~\ref{fig:matched} show that the common prior brings agreement
+closer to the Haiku trajectories. With that prior, setting the shift to
+zero reduces trajectory error in both designs. Even a forecast that
+achieves unanimity can favor the wrong side.
+
+\paragraph{Where trust histories matter.}
+We also assigned every pair a common initial reliability $r$ from
+$50\%$ to $95\%$ in five-point increments, setting
+$\mu_{j|i}=-\sqrt{2}\Phi^{-1}(r)$. We compared shared trust, separate
+copies of each pair's initial assessment updated only on their respective
+issues, and assessments held fixed. All three give identical first-cycle
+votes for a fixed opinion shift.
+
+We selected $r=60\%$ after examining this grid because the forecasts
+diverge there. At round 195 with both shifts at $0.792$, shared,
+issue-specific and fixed trust give mean majorities of $98.4\%,85.8\%$
+and $83.9\%$, respectively. The consensus counts are $4/5,0/5,0/5$.
+With shared trust, shifting only the trust updates gives $4/5$, shifting
+only opinions gives $0/5$, and zero shifts give $0/5$. These are
+model interventions. Whether a prompt induces such a prior in a new
+population would require an independent check.

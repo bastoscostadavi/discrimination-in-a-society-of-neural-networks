@@ -1,0 +1,67 @@
+\section{What can individual responses predict?}
+\label{sec:forecast}
+
+Do LLM populations converge because listeners learn to trust speakers they initially oppose? We first evaluate individual opinion changes. We then let the models generate entire discussions from the same starting states and schedules as Haiku. All comparisons are retrospective. We fit the parameters on isolated exchanges.
+
+\subsection{From an opinion report to a predicted update}
+
+In 36 isolated Haiku exchanges without group labels, 12 listeners encounter a stranger and 24 receive a short speaker history. The five issues and arguments match those in the population study. In 13 of 16 probes with assigned trust ratings below 50, the listener moves toward the speaker. Positive distrust in Eq.~\eqref{eq:w-modulation} would preclude that direction at any shift. We therefore infer trust from behavior. We made this choice after examining the responses.
+
+Let $u$ be the listener's support for the speaker's position in points, and $z=\Phi^{-1}(u/100)$ after clipping probabilities to $[0.005,0.995]$. A scalar approximation predicts the revised support and updates latent distrust by
+\begin{align}
+ \widehat u'&=100\,\Phi(z+\alpha_w\Fw(z+a_w,k)),\label{eq:observation}\\
+ k'&=k+\alpha_\mu\Fmu(z+a_\mu,k).\label{eq:latent-trust}
+\end{align}
+The initial value is $k=h_0$ for each ordered pair. We process the supplied history before the focal statement. Constant gains replace the evolving uncertainty factors of the vector model.
+
+With $a_w=a_\mu=a$, least squares gives $\hat a=0.792$, $\alpha_w=1.08$, $h_0=-1.25$ and $\alpha_\mu=8$, the upper bound. The inferred starting reliability $\Phi(-h_0)$ is $89.4\%$. Only $a_w$ enters the prediction for a stranger. Equating $a_\mu$ to $a_w$ is a modeling assumption. With separate shifts the estimates are $1.057$ for opinions and $0.774$ for trust, with little change in training error (Appendix~\ref{app:responses}).
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Predicting Haiku's next opinion.} Root mean squared error in points. The first 7,800 encounters involve strangers. The remaining 31,200 involve returning speakers. A frozen fit switches off trust learning without changing any other estimate. The last row refits with trust fixed throughout.}
+\label{tab:prediction}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & First & Repeat & All\\
+\midrule
+Keep current rating &12.26&3.65&6.38\\
+Move a fixed fraction &6.69&5.13&5.48\\
+Zero shift, refitted &6.80&4.58&5.10\\
+Shared shift &5.91&4.14&4.55\\
+Shared shift, frozen &5.91&3.74&4.26\\
+Opinion shift, fixed trust refit &6.22&3.67&4.30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Do previous encounters improve predictions?}
+
+For each of 39,000 exchanges we supply the actual prior opinion and speaker position. Each model updates its own latent trust through the observed history. A shared shift improves on the refitted zero-shift model in all five populations (Table~\ref{tab:prediction}). Freezing the shared fit's trust at $h_0$ leaves first encounters unchanged and reduces repeat-encounter error in all five populations. Freezing each of the other four adaptive fits also lowers its pooled error on returns (Appendix~\ref{app:responses}). By then most agents already agree, and simply keeping the current rating performs well.
+
+\paragraph{Where the evidence is thin.}
+Among 1,984 messages received by an initially opposing listener, 1,877 come from strangers. In 1,875 of these the listener moves toward the speaker. In the remaining two it stays put. Of the 107 opposing messages from returning speakers, 80 occur in a single population. Even on these 107 exchanges, freezing trust reduces error from 10.53 to 8.95 points. The exchanges share agents and histories. Only five populations contribute to the comparison.
+
+\paragraph{Does it matter which speaker returns?}
+We isolate 6,269 second encounters that concern a different issue from the first. We permute first-encounter histories within the same population, current issue, message side and exact current support. The square root of expected squared error is 4.510, compared with 4.509 using the actual history and 3.782 with frozen trust. Just 63 of these messages encounter opposition. The history comparison tests the fitted rule's use of speaker information. It cannot tell us what the listener would have done had a different speaker delivered the same statement (Appendix~\ref{app:history}).
+
+\subsection{From individual forecasts to entire discussions}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/matched}
+\caption{\textbf{The speed of consensus depends on how agents treat strangers.}
+Observed Haiku trajectories and autonomous vector simulations use identical starting ratings and schedules within each panel. The fitted prior sets the initial reliability of every speaker to $89.4\%$. The symmetric curves average 1,000 draws per schedule in (a) and 200 in (b). Panels differ in wrapper and topic assignment. Each contains five populations.}
+\label{fig:matched}
+\end{figure*}
+
+We now withhold all intermediate Haiku responses. The models see only starting ratings, who speaks to whom and on which issue. Each generates both the votes and the subsequent messages. This is a harder test than supplying the actual message at every step.
+
+\paragraph{Scalar forecasts.}
+After the first cycle, the shared shift predicts a mean majority of $89.3\%$, compared with $89.7\%$ at zero shift, $91.0\%$ for the fixed-fraction rule and $97.1\%$ in Haiku. At round 195 the shared fit predicts consensus in four of five populations. The refitted zero-shift and fixed-fraction rules predict all five. The shared fit predicts 20 of 25 winning sides. Always predicting the positive side would score 23 of 25.
+
+\paragraph{Vector forecasts.}
+The symmetric vector simulations in Section~\ref{sec:vector} draw new initial opinions and sample encounters with replacement. For a closer comparison we initialize each issue from its observed rating, using the same probit map as above, and update all receivers simultaneously. Orthogonal issue vectors ensure that a message changes only the current opinion, as in the LLM protocol. We retain evolving covariances and compare two initializations of directed trust (Appendix~\ref{app:matched}).
+
+With symmetric initial trust and both shifts at $\hat a$, none of 1,000 five-issue simulations reaches consensus by round 195 (Figure~\ref{fig:matched}). With every speaker starting at the fitted $h_0$, four of five reach it. Keeping this initialization and allowing trust to evolve, we set both shifts to zero. All five populations then reach consensus. Mean absolute error in $\bar m$ over the five trajectories and all 195 rounds falls from 10.63 to 5.40 percentage points. The fitted and zero shifts predict 17 and 18 of the 25 winning sides, respectively.
+
+The one-issue pilot provides a particularly direct comparison because no speaker returns. With symmetric initial trust and the fitted shift, none of 5,000 simulations reaches consensus by round 39. With the fitted initial trust, all five reach it at either shift. Both forecast the winning side in three of five. A high initial willingness to follow strangers can account for the endpoint while leaving substantial uncertainty about the path.

@@ -1,0 +1,30 @@
+\subsection{Two effects of perceived agreement}
+\label{sec:shifts}
+
+A listener can interpret an argument as closer to its own position than its prior opinion implies. We introduce two shifts to distinguish the effects of this perception. In the response functions and the corresponding uncertainty updates, use
+\begin{equation}
+\begin{aligned}
+h&=\hw+a_w &&\text{for } \Fw,\FC,\\
+h&=\hw+a_\mu &&\text{for } \Fmu,\FV.
+\end{aligned}
+\label{eq:disc-field}
+\end{equation}
+In both rows $k=\hmu$. Here $\FC$ and $\FV$ control the opinion covariance and distrust variance, respectively. We call $a_w$ the opinion shift and $a_\mu$ the trust shift. Equal shifts give a single agreeableness parameter $a$. These are behavioral modifications of the Bayesian update. We do not assume that either shift corresponds to a particular internal variable of an LLM.
+
+\paragraph{Trust despite disagreement.}
+Distrust falls precisely when $\hw>-a_\mu$. For example, $\hw=-0.3$ implies disagreement. At $a_\mu=0.5$ this same message builds trust. At initialization $\hw$ is Gaussian with variance $1/2$ and zero mean. For $a_\mu\geq 0$,
+\begin{equation}
+ \Pr(\Delta\mu_{e|r}<0\mid \hw<0)=\operatorname{erf}(a_\mu).
+ \label{eq:erf}
+\end{equation}
+
+\paragraph{Immediate agreement.}
+The first opinion update uses the pre-message trust. Under our symmetric priors, for every finite $a_w>0$,
+\begin{equation}
+ \Pr(\sigma_r^+=\sigma_e)<\tfrac12=\Pr(\sigma_r=\sigma_e).
+ \label{eq:anticopy}
+\end{equation}
+To see why, pair listeners equally far from indifference on opposite sides. Averaged over initial trust, the aligned listener is at least as likely to switch away from the speaker as the opposing listener is to switch toward it. The inequality is strict near indifference (Appendix~\ref{app:first-contact}). At $a_w=a_\mu=0.792$, agreement after one exchange is $49.41\%$, while $73.73\%$ of initially opposing listeners reduce their distrust. These probabilities concern the theoretical initialization. In the first Haiku round, agreement with the incoming statement rises from 106 to 144 of 200 listeners.
+
+\paragraph{When can trust affect a vote?}
+Consider a fixed schedule with no repeated ordered pair. Changing the trust update while keeping the opinion update and starting state fixed leaves the entire sequence of votes unchanged. Indeed, at every step the current assessment still equals its initial value. Induction gives the same message, opinion and opinion covariance in both trajectories. This argument holds for arbitrary issue geometry and initial trust. It gives the first cycle of our experiments a special role.

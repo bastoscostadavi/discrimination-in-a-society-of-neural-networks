@@ -1,0 +1,38 @@
+\section{Testing the separation in the full model}
+\label{sec:vector}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/crossover}
+\caption{\textbf{Testing the reduction at equal shifts $a_w=a_\mu=a$.}
+(a) Fraction of 40 populations meeting the consensus criterion on five issues. Points give the full model at 500 exchanges per ordered pair on average, with 95\% Wilson intervals. The curve includes initial ties. (b) The midpoint $a_{50}$ for 40 agents as the agenda varies. Bars span 95\% bootstrap intervals over simulation seeds. The curve uses the finite-population law without refitting.}
+\label{fig:slice}
+\end{figure*}
+
+The full model starts from independent opinion vectors and symmetric priors, with $P$ independent random unit issue directions in 30 dimensions. We update a uniformly drawn listener after a message from a uniformly drawn other agent on a random issue. Trust retains the pair's history and all uncertainties evolve. Time $t$ denotes the average number of exchanges per ordered pair. We measure consensus at $t=500$ unless otherwise indicated.
+
+\paragraph{How many issues?}
+We first set $a_w=a_\mu=a$. At $N=40$, the value $a_{50}$ at which half of the populations reach consensus falls from $0.84$ for one issue to $0.20$ for ten. The reduction predicts $0.79$ and $0.25$ (Figure~\ref{fig:slice}). For the tested agendas of four through ten issues, $a_{50}\sqrt P$ ranges from $0.63$ to $0.66$, below the finite-population prediction of $0.79$. The reduction captures the change with agenda size more accurately than the location of the crossover (Appendix~\ref{app:sweep}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/transfer}
+\caption{\textbf{Sharing trust across topics makes consensus easier.} With five issues, circles and squares give full-model frequencies over the same 40 seeds per point. Bars give 95\% Wilson intervals. Lines show the common-axis and independent-issue reductions. The vertical line is the shift estimated in Section~\ref{sec:forecast}.}
+\label{fig:transfer}
+\end{figure}
+
+\paragraph{What changes when trust is topic-specific?}
+We give each listener a separate assessment of each speaker on each issue. The five copies start identically. Only the copy for the current topic changes. We keep the same opinion geometry, starting states and schedules. This raises the midpoint from $0.28$ to $1.16$ (Figure~\ref{fig:transfer}). At $a=0.792$ the number of populations reaching consensus falls from 40 of 40 to zero. Extending the separate histories to $t=2{,}500$ equalizes the average updates per assessment. None reaches consensus at that endpoint either. In the idealization of entirely independent issues, the probability of agreement on every issue is the one-issue probability raised to the power $P$ (Appendix~\ref{app:transfer}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/channels}
+\caption{\textbf{Separating opinion and trust shifts.} Each cell counts how many of the same 40 populations reach $90\%$ agreement on every issue at the indicated time. Columns vary the trust shift, rows the opinion shift. The grid spacing is nonuniform. The label $.79$ denotes $0.79196$. The rightmost column of (b) conceals reversals in the winning side.}
+\label{fig:channels}
+\end{figure*}
+
+\paragraph{Can the opinion shift change the outcome?}
+We cross seven opinion shifts with ten trust shifts at $N=40$, $P=5$. The same 40 seeds determine the starting states, agendas and schedules for all 70 conditions, yielding 2,800 trajectories. Each speaker sends its own current vote. With $a_\mu=0$ no population reaches consensus at the endpoint for any tested $a_w$. With $a_w=0$ and $a_\mu=0.792$, every population already meets the criterion at $t=10$ (Figure~\ref{fig:channels}).
+
+The exact independence in the reduction fails in two ways. First, at $a_\mu=0.30$, raising $a_w$ from 0 to $0.792$ reduces consensus from 26 to 8 of 40 populations. The paired difference is $-45$ percentage points (95\% bootstrap interval $[-62.5,-27.5]$). Second, at $a_\mu=0.792$, both opinion shifts give unanimity on every issue in every population. Yet the unanimous vote reverses on 32 of 200 population--issue pairs, affecting 20 of 40 populations. The reversal rate is $16\%$ (interval $10.5$--$22.0\%$).
+
+We chose these contrasts after inspecting the grid and continued the 160 trajectories to $t=5{,}000$. Both differences persisted at that endpoint (Appendix~\ref{app:channels}). The intervals resample whole paired seeds. These are finite-time results. In the full model the camps and the axis of disagreement emerge as opinions evolve, leaving the winning position sensitive to early changes.

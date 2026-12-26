@@ -1,0 +1,17 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Forty agents debate whether a weekly team meeting works better standing up or sitting down. Just 18 start in favor of standing. All 40 end up in favor. In another population, presented with the same two arguments, all 40 end up against. An observer learning only that both populations were unanimous would miss how differently the discussions ended.
+
+The fate of dissent matters when a team of large language models (LLMs) is asked to check a decision \citep{hammond2025multiagent,du2023debate}. Discussion can correct an error or silence the only agent to identify one. Both processes can end in unanimity. Here we ask what individual responses tell us about \emph{whether} consensus emerges, \emph{when} it emerges and \emph{which side} prevails.
+
+Consider a listener who initially disagrees with a speaker. The listener may revise its opinion because it already trusts the speaker. Alternatively, it may stay opposed while giving the speaker credit for a reasonable argument. The new trust could matter when the two meet again, even if they discuss something else. This distinction suggests a simple experimental diagnostic. In a population where every exchange involves strangers, there is no opportunity to reuse a learned assessment of a particular speaker.
+
+We study both mechanisms in a model where agents infer what to believe and whom to trust \citep{alves2016distrust,alves2021frustration}. We represent \emph{agreeableness} as a shift in perceived agreement and vary the shift separately in each update. With symmetric priors, the opinion shift slightly reduces the probability of immediate agreement. The trust shift lets speakers earn trust across a divide. In a reduction with one axis of disagreement, we derive the entire distribution of the surviving minority. The trust shift alone determines the final votes. Matched simulations show precisely where this separation fails in the full model.
+
+We then test the model against archived LLM exchanges. An estimate from isolated responses improves forecasts of individual opinion changes. But the agents rapidly converge before speakers return, and the learned trust updates worsen forecasts on return visits. Matching the initial opinions and schedules reveals how several models can predict consensus and disagree on its timing and direction.
+
+\paragraph{Related work.}
+Bounded-confidence models restrict the messages an agent accepts \citep{deffuant2000mixing,hegselmann2002opinion,castellano2009statistical}. Structural balance describes the organization of signed relationships into camps \citep{cartwright1956structural,marvel2011continuous}. Interacting neural networks link these phenomena by allowing opinions and social ties to evolve together \citep{caticha2011agent,alves2016distrust,alves2021frustration}. Our analysis separates two effects of a single message on that joint evolution.
+
+LLM populations exhibit conventions, collective bias and opinion change \citep{ashery2025emergent,chuang2024simulating,taubenfeld2024systematic}. \citet{el2026physics} predict interacting-agent trajectories and find that attractive ties predominate. A willingness to agree can also undermine debate \citep{sharma2023sycophancy,pitre2025consensagent,yao2025peacemaker}. We ask whether attraction to a speaker precedes discussion or develops through interaction, and test these accounts on the same sequences of encounters.
