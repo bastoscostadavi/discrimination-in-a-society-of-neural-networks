@@ -101,7 +101,7 @@ def main():
     ax.set_xticklabels(['0','0.2','0.4','0.6','0.8','1.0','1.2'])
     ax.axvline(ah,ls=(0,(2.8,2)),color=muted,lw=.8,zorder=1)
     ax.plot([ah],[probability(ah)],'o',ms=5.7,color=blue,mec='white',mew=.85,clip_on=False)
-    ax.annotate('Haiku'+ '\n'+ r'$\hat a=0.79$',xy=(ah,.435),xytext=(.87,.435),va='center',ha='left',fontsize=7.6,
+    ax.annotate('LLM fit'+ '\n'+ r'$\hat a=0.79$',xy=(ah,.435),xytext=(.87,.435),va='center',ha='left',fontsize=7.6,
                 arrowprops=dict(arrowstyle='-',color=muted,lw=.7),color=ink)
     ax.legend(loc='lower right',frameon=False,fontsize=7.25,handlelength=1.65,handletextpad=.4,borderaxespad=.25)
     vectors(fig)

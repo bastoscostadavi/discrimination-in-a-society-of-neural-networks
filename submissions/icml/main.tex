@@ -38,13 +38,14 @@
 Even when AI agents are individually aligned, new capabilities and safety risks can emerge in multi-agent systems from their interactions.
 One such risk is the loss of dissent in teams that rely on independent judgments.
 Can we predict from individual responses whether a population of large language model (LLM) agents will reach consensus?
-Five populations of 40 Claude Haiku agents reached near unanimity, sometimes on opposite sides of the same issue.
+In our experiments, populations exposed to the same arguments sometimes reach consensus on opposite sides of an issue.
 We study this behavior in a Bayesian model of opinion and trust that yields polarization under symmetric initial conditions.
 We introduce \emph{agreeableness}, a shift in perceived agreement that lets a speaker earn trust despite disagreement.
 The shift slightly reduces the probability of agreement after the first exchange, yet can drive the population to consensus.
 In a solvable reduction, the agreeableness required for consensus falls as the inverse square root of the number of issues.
 Simulations trace this effect to trust carrying over across issues.
-An estimate from 36 isolated Haiku exchanges predicts consensus in the five populations, although the model underestimates the speed of convergence.
+We estimate agreeableness from isolated LLM exchanges.
+With this estimate, the model predicts the consensus observed in separate populations but underestimates how quickly it emerges.
 Extending the model to group bias reveals a symmetry between consensus and discrimination.
 \end{abstract}
 \input{sections/introduction}

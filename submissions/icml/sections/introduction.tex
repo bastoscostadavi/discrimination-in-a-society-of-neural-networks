@@ -1,9 +1,9 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Should teams stand during short weekly meetings? Five populations of large language model (LLM) agents discussed this question using the same pair of arguments. After discussion, every agent in four populations favored standing meetings. Every agent in the fifth opposed them. No agent had been asked to reach consensus.
+In multi-agent systems, the safety of a collective decision can depend on how the agents came to agree \citep{hammond2025multiagent}. Discussion can correct an error, but it can also silence the only agent to identify one.
 
-In a team of agents reviewing a decision, how consensus arises matters \citep{hammond2025multiagent}. Discussion can correct an error, but it can also silence the only agent to identify one. Can we predict whether dissent will survive by observing how individual agents respond to a speaker?
+In our experiments with large language model (LLM) agents, separate populations sometimes reach unanimous but opposite conclusions about the same question. They consider the same arguments, and no agent is asked to reach consensus. Can we predict whether dissent will survive by observing how individual agents respond to a speaker?
 
 An inclination to agree with an interlocutor \citep{sharma2023sycophancy} need not lead to collective consensus. If agents learn to trust only those who share their views, each agent may agree with everyone it trusts while the population splits into opposing camps. We study this possibility in a Bayesian model of opinion and trust \citep{alves2016distrust,alves2021frustration}. With symmetric initial conditions, the vote count on any issue at any fixed time has the same distribution as a sum of independent fair coin tosses.
 
@@ -11,14 +11,14 @@ An inclination to agree with an interlocutor \citep{sharma2023sycophancy} need n
  \centering
  \includegraphics[width=\linewidth]{figures/analytical}
  \caption{\textbf{From individual agreeableness to collective consensus.}
- Left, exact probability that at least $90\%$ of $40$ agents agree on every issue in the reduced model, averaged over random initial opinions. The curves follow from Eq.~\eqref{eq:mix} and include initial ties. The dot marks the five-issue prediction at the agreeableness inferred from individual LLM responses.
+ Left, exact probability that at least $90\%$ of agents agree on every issue in the reduced model, averaged over random initial opinions. The curves follow from Eq.~\eqref{eq:mix} and include initial ties. The dot marks the five-issue prediction at the agreeableness inferred from individual LLM responses.
  Right, two realizations of the full Bayesian model with identical initial conditions and interaction schedules. Each ray projects one agent's opinion vector or its trust in the other agents onto two dimensions. The two camps at $a=0$ give way to a common position at the fitted value.}
  \label{fig:phase}
 \end{figure*}
 
 We introduce \emph{agreeableness} as a shift in perceived agreement. An agreeable listener can come to trust a speaker while still disagreeing with the message. We derive which members of a minority change sides in a simplified model and test the resulting predictions in the full dynamics. One consequence is that discussing more issues can make consensus on \emph{all} of them easier.
 
-We estimate agreeableness from isolated LLM exchanges. The estimate places Haiku in the consensus regime (Figure~\ref{fig:phase}) without using the population outcomes in the fit. Finally, we ask how this prediction changes when a listener's perception of agreement depends on the speaker's group.
+We estimate agreeableness from individual opinion changes in isolated LLM exchanges. The estimate predicts the consensus observed in separate populations (Figure~\ref{fig:phase}) without using their outcomes in the fit. Finally, we ask how this prediction changes when a listener's perception of agreement depends on the speaker's group.
 
 \paragraph{Related work.}
 Opinion dynamics links microscopic rules to collective order \citep{castellano2009statistical}. Bounded confidence limits which messages agents accept \citep{deffuant2000mixing,hegselmann2002opinion}, while theories of structural balance describe how signed ties organize into camps \citep{cartwright1956structural,marvel2011continuous}. Models of interacting neural networks connect these phenomena by allowing opinions and trust to evolve together through online learning \citep{caticha2011agent,alves2016distrust,alves2021frustration}.
