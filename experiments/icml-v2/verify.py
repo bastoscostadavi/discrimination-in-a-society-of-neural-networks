@@ -17,6 +17,7 @@ STEPS = {
     "responses": ["-m unittest -v", "run.py --check"],
     "history": ["-m unittest -v", "history.py --check"],
     "populations": ["checks.py", "compare.py --check"],
+    "initial-trust": ["-m unittest -v test_calibration", "archive.py --check", "forecast.py --check"],
     "cross-topic": ["verify.py", "study.py check"],
 }
 
@@ -30,8 +31,8 @@ def main():
                 print(f"\n[{module}] {command}", flush=True)
                 subprocess.run([sys.executable, "-B", *command.split()],
                                cwd=ROOT / module, env=env, check=True)
-    print("\nAll offline checks passed. The cross-topic check validates the "
-          "available sample and forecasts. It does not collect model responses.")
+    print("\nAll offline checks passed. No model responses were collected. "
+          "The initial-trust runner is tested with synthetic replies only.")
 
 
 if __name__ == "__main__":
