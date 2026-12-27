@@ -10,7 +10,7 @@ We estimate initial trust, agreeableness and an update rate from individual opin
 |---|---|---|
 | [1. Phase diagram](figures/phase_vectors.pdf) | Where do the response fits place the populations? | Mean opinion overlap across initial distrust and agreeableness at unit gain, with projected opinions and directed trust profiles from two simulated societies |
 | [2. Vote structure](figures/vote_structure.pdf) | Can identical vote margins hide opposing camps? | Vote alignment M and cross-issue camp structure B before and after shuffling each issue independently, with all five observed populations per model |
-| [3. Forecasts](figures/forecast_order.pdf) | How much of collective behavior follows from individual updates? | Conditional responses and autonomous vote alignment in two held-out populations per model, using the fitted gains |
+| [3. Forecasts](figures/forecast_order.pdf) | How much of collective behavior follows from individual updates? | First-encounter responses, switches near the voting threshold and autonomous alignment in two held-out populations per model |
 
 The [figure sources and outputs](../../experiments/icml-v2/rate/atlas/) include the shared inputs to the plotting script, simulation protocol and reproduction commands. The reference map describes late-time simulated order. Only the held-out forecast uses the LLM schedules and fitted rates. Appendix J compares the microscopic objective with direct fits of collective trajectories. Appendix K derives the permutation baseline and explains the projections.
 

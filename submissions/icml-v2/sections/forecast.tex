@@ -3,8 +3,8 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.96\linewidth]{figures/forecast_order}
-\caption{\textbf{Predicting a society from individual responses.}
-Left, change in support for the speaker's side on first encounters in two held-out populations per LLM. Each point averages a ten-point bin of prior support. Lines average one-step predictions given those same arguments and opinions. Right, vote alignment $M$ in the same populations and autonomous simulations initialized from their starting ratings and schedules. Curves average over the two populations and, for the predictions, 256 initial trust draws per schedule. The dashed line refits initial trust and gain with agreeableness fixed at zero.}
+\caption{\textbf{From individual responses to collective alignment.}
+Left, change in support for the speaker's side during first encounters, averaged in ten-point bins. Center, fraction crossing above 50 among listeners who started at 40--49 (shaded bin). Both panels use the actual messages. Right, autonomous forecasts from starting ratings and schedules alone. Lines average two held-out populations and bands span the two values at each round. Each forecast averages 256 initial trust draws per schedule. Labels mark round 39 for Haiku and round 390 for Luna.}
 \label{fig:forecast-order}
 \end{figure*}
 
@@ -43,11 +43,12 @@ Luna &0.67&1.87&0.42&70.1\%&88.8\%\\
 
 \paragraph{Placement on the phase diagram.} Both fits give positive initial trust and a positive shift (Table~\ref{tab:microforecast}). At these $m$ values the prior assigns every stranger positive trust. Placing each fitted $(a,m)$ in the reference model of Figure~\ref{fig:phase} gives unanimity in all 12 simulations at both points. Yet $\lambda$ differs substantially, and the LLMs experience just five or ten encounters per pair.
 
-On the held-out responses, allowing $a$ to vary lowers the root mean squared error relative to refitting with $a=0$ from $3.97$ to $3.90$ points for Haiku and from $1.453$ to $1.448$ for Luna. The estimated shift depends on the response rate. Fixing $\lambda=1$ changes Haiku's estimated shift from $0.84$ to $-0.22$.
+The estimates depend on the response rate. Fixing $\lambda=1$ changes Haiku's estimated shift from $0.84$ to $-0.22$. We therefore interpret the coordinates jointly with the fitted rate (Appendix~\ref{app:placement}).
 
+\paragraph{Which replies change a vote?}
+A two-point error near the voting threshold can change which argument the listener sends next. Consider first encounters in which the listener gives the speaker's side 40--49 points (Figure~\ref{fig:forecast-order}, left). Haiku moves $14.3$ points toward the speaker on average and the model predicts $14.6$. Luna moves $4.1$ points where the model predicts $2.1$.
 
-\paragraph{A local discrepancy.}
-Figure~\ref{fig:forecast-order} (left) shows the first cycle, when each speaker is new to the listener. At prior support of 40--49, Haiku moves $14.3$ points toward the speaker on average and the model predicts $14.6$. Luna moves $4.1$ points where the model predicts $2.1$. Near an even split, a discrepancy of two points can determine which argument a listener later sends.
+How often does a listener then cross above 50? Haiku switches in 197 of 209 such encounters ($94.3\%$), close to the predicted $93.7\%$. Luna switches in 79 of 320 ($24.7\%$), over four times the predicted $5.5\%$ (center). The discrepancy appears in both Luna populations. We count switches separately for each draw of latent trust before averaging (Appendix~\ref{app:order}).
 
 \subsection{Predicting whole discussions}
 
@@ -57,7 +58,9 @@ Each simulation starts from the held-out population's initial ratings and schedu
 At the final round, all 512 simulations on the two Haiku schedules meet the 90\% criterion on every issue. None of the 512 Luna simulations do. The outcome matches both held-out populations of each LLM. Yet the model misses how quickly agreement develops (Figure~\ref{fig:forecast-order}). After 39 rounds both Haiku populations already meet the criterion, compared with only $5.5\%$ of simulations. The predicted mean majority is $86.8\%$, compared with $97.5\%$ observed. For Luna, a gap of nearly 19 percentage points persists at round 390.
 
 \paragraph{Collective order.}
-After one cycle, Haiku's observed $M$ is $0.920$, compared with $0.623$ predicted. Luna ends at $M=0.751$ compared with $0.236$ predicted. Is the missing alignment due to the model forming two camps? It predicts $B=0.013$, close to its shuffled expectation of $0.015$. The same schedules simulated from $(a,m,\lambda)=(0,0,1)$ instead give $B=0.201$ at round 390. The fitted model largely avoids forming camps, yet leaves too many agents on opposite sides of individual issues.
+By round 39, Haiku's observed $M$ is $0.920$, compared with $0.623$ predicted. Even the close match on switches in the highlighted bin leaves a timing error. For Luna, the model already understates alignment at round 39 ($0.015$ predicted versus $0.205$ observed). By round 390, it predicts $M=0.236$ versus $0.751$ observed. The shortfall is $0.52$ and $0.51$ in the two populations. This gap is consistent with too few listeners switching, although the conditional comparison alone cannot establish its cause.
+
+Does the simulation produce opposing camps instead? Luna's predicted $B=0.013$ is close to the shuffled expectation of $0.015$. The model leaves too many agents on opposite sides of individual issues without organizing them into two camps.
 
 \paragraph{Where does dissent survive?}
 The model predicts the smallest final majority on train travel, yet both held-out Luna populations are unanimous on that issue (Table~\ref{tab:luna-issues}). Conversely, gardens elicit the most dissent in Luna. A single response rule across issues misses this distinction. The model receives each argument's side but has no representation of its content.
@@ -78,7 +81,3 @@ Meetings &62.3\%&78.8\%\\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\paragraph{How much does each factor contribute?}
-We compare mean majority shares in every round, averaging the absolute error over rounds and held-out populations. With $m=0$, the errors are $41.91$ percentage points for Haiku and $27.36$ for Luna. Allowing initial trust while fixing $a=0$ gives $3.69$ and $24.10$ points. Estimating both gives $3.48$ and $21.26$ points. Initial trust accounts for most of the improvement in Haiku. Even with $a=0$, 509 of 512 Haiku simulations and no Luna simulations meet the final consensus criterion. Allowing a shift reduces Luna's error on both schedules. For Haiku it reduces the error on one schedule and increases it on the other.
-

@@ -24,4 +24,32 @@ We select the first seed at I, $(a,m)=(0.10,-0.40)$, and II, $(0.40,0.60)$. An o
 
 \subsection{Conditional responses and autonomous predictions}
 
-Figure~\ref{fig:forecast-order} uses the same two evaluation schedules for each LLM. Left panels contain $2\times39\times40=3{,}120$ responses per LLM. A point is the mean post-message support minus pre-message support in a bin, plotted at mean pre-message support. The first bin has just 9 Haiku and 14 Luna responses. The 40--49 bin has 209 and 320. Right panels average the order parameter within each round over initial trust draws and then over schedules. The simulations use simultaneous updates and orthogonal issues. Independent NumPy simulations reproduce the original mean majority curves throughout. The $B$ comparison with symmetric priors uses the same schedules and initial opinions with no shifts and unit gain.
+Figure~\ref{fig:forecast-order} uses the two held-out schedules for each LLM. The left panels contain $2\times39\times40=3{,}120$ responses each. A point is the mean post-message support minus pre-message support in a bin, plotted at mean pre-message support. The first bin has just 9 Haiku and 14 Luna responses.
+
+\paragraph{Strict switches on first encounters.}
+We examined the 40--49 bin after inspecting the response curves. It is the ten-point bin immediately below indifference. For support $u_e$ before and $u'_e$ after message $e$, let $\mathcal H=\{e:40\leq u_e<50\}$ in rounds 1--39. A switch requires $u'_e>50$. An undecided listener remains in the denominator. For each message we replay the actual history with the fitted parameters and the same 48 initial trust draws as in the rating evaluation. We estimate
+\[
+ S=\frac{\sum_{e\in\mathcal H}\mathbf 1[u'_e>50]}{|\mathcal H|},
+ \qquad
+ \widehat S=\frac{\sum_{e\in\mathcal H}\sum_{d=1}^{48}
+ \mathbf 1[\widehat u'_{ed}>50]}{48|\mathcal H|}.
+\]
+Thresholding the average predicted rating would instead assign one definite vote to each message. The predicted counts below sum the individual switch probabilities.
+
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+LLM & Schedule & Encounters & End at 50 & Observed switches & Expected switches\\
+\midrule
+Haiku & 3 & 106 & 4 & 100 & 99.65\\
+Haiku & 4 & 103 & 2 & 97 & 96.13\\
+Luna  & 3 & 173 & 20 & 43 & 8.19\\
+Luna  & 4 & 147 & 19 & 36 & 9.42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across all initially opposing listeners ($u_e<50$), Haiku switches in 391 of 711 encounters, versus 437 expected. Luna switches in 79 of 1,527, versus 18 expected. All of Luna's strict switches in these first encounters begin in the highlighted bin. Encounters share listeners and histories, so these counts describe the two schedules.
+
+\paragraph{Autonomous forecasts.}
+The right panels use the same parameters with simultaneous updates and orthogonal issues. We average $M$ over 256 initial trust draws per schedule and then over the two schedules. Bands show their range at each round. Luna's two final observed values are $0.862$ and $0.639$, compared with forecasts of $0.339$ and $0.133$. Independent NumPy simulations reproduce the original mean majority curves throughout.

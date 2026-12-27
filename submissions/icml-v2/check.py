@@ -54,6 +54,21 @@ def check_order():
     for name in ("phase_vectors", "vote_structure", "forecast_order"):
         file = name + ".pdf"
         assert (HERE / "figures" / file).read_bytes() == (directory / file).read_bytes()
+    graphic = subprocess.check_output(["pdftotext", "-raw", str(directory/"forecast_order.pdf"), "-"],
+                                      text=True)
+    assert "Round" in graphic and "Cycles" not in graphic and "Refitted" not in graphic
+    forecast = (HERE/"sections/forecast.tex").read_text()
+    assert "a=0" not in forecast
+    for name in ("haiku", "luna"):
+        trials = rows("rate/atlas/switching.csv", model=name, lower=40)
+        assert {r["seed"] for r in trials} == {"3", "4"}
+        n = sum(int(r["n"]) for r in trials)
+        count = sum(int(r["switched"]) for r in trials)
+        assert f"{count} of {n}" in forecast
+        for key in ("switched", "expected"):
+            rate = 100 * sum(Decimal(r[key]) for r in trials) / n
+            value = str(rate.quantize(Decimal(".1"), rounding=ROUND_HALF_UP))
+            assert value+"%" in graphic and value+r"\%" in forecast
     for time, expected in zip([10, 50, 500], [.11349, .02771, .00550]):
         cells = rows("rate/atlas/map.csv", t=time)
         assert len(cells) == 651
