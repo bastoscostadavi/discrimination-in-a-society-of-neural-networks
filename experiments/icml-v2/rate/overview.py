@@ -1,4 +1,4 @@
-"""Synthesis for the main paper. Independent seeds supply the four annotations."""
+"""Main figure. Reference trajectories and forecasts from individual ratings only."""
 from plot import HERE, plt, np, csv, PercentFormatter, INK, RED, BLUE, GOLD, read, save, LinearSegmentedColormap
 
 with (HERE/'phase/phase.csv').open() as f:
@@ -32,9 +32,12 @@ for index,(name,nt) in enumerate([("haiku",195),("luna",390)],1):
     ax.set_axisbelow(True)
     ax.grid(axis="y",color="#e1e7ea",lw=.8)
     for rule,title,color,style,lw in [
-            ("observed","Observed",INK,"-",2.3),("trust","Initial trust only",GOLD,":",2.5),
+            ("observed","Observed",INK,"-",2.3),("trust","Initial trust only",GOLD,":",2.8),
             ("shift","Shift only",BLUE,"--",1.8),("both","Both factors",RED,"-",1.7)]:
-        y=[float(r["mean_majority"]) for r in read("curves" if rule=="observed" else "aggregate_curves",name,rule)]
+        y=[float(r["mean_majority"]) for r in read("curves",name,rule)]
+        assert len(y)==nt
+        summary,=[r for r in read("rollouts",name,rule) if r["layout"]=="pooled"]
+        np.testing.assert_allclose([y[38],y[-1]], [float(summary[k]) for k in ("mean39","last")])
         ax.plot(np.arange(1,nt+1),y,style,color=color,lw=lw,label=title)
     ax.set(xlim=(0,nt),ylim=(.5,1.025),xticks=np.linspace(0,nt,6),xlabel="Round",
            yticks=[.5,.6,.7,.8,.9,1],ylabel="Mean majority" if index==1 else "")

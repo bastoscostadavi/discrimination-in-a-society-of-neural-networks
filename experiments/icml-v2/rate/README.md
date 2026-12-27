@@ -1,10 +1,12 @@
 # Initial trust and perceived agreement in unprompted LLM societies
 
-The Bayesian model has two routes to consensus. In the LLM data, initial trust accounts for most of the predictive improvement. Whether the estimated agreement shift is positive depends on the observations used to fit it.
+We fit the Bayesian model to individual opinion changes, fix its parameters, then predict agreement on held-out schedules. The model predicts which populations meet the consensus threshold, but it underestimates early convergence in Haiku and final agreement in Luna.
 
 ![The theoretical phase diagram and held-out LLM trajectories](overview.png)
 
-The horizontal coordinate is mean initial trust `m = −E[μ(0)]`. The manuscript uses μ for **distrust**. The raw directed prior is a uniform draw on [−1,1] minus m. Its width stays fixed. A positive m represents trust and may exceed one. The vertical coordinate a shifts perceived agreement in both the opinion and the trust update. See the [manuscript](../../../submissions/icml-v2/main.pdf), Figure 5 and Appendix J.
+Panels (b) and (c) use only the [observations and forecasts from individual ratings](curves.csv). Each restricted model refits the remaining parameters to individual responses. The direct fits to majority curves appear in the appendix comparison below.
+
+In panel (a), the horizontal coordinate is mean initial trust `m = −E[μ(0)]`. The manuscript uses μ for **distrust**. The raw directed prior is a uniform draw on [−1,1] minus m. Its width stays fixed. A positive m represents trust and may exceed one. The vertical coordinate a shifts perceived agreement in both the opinion and the trust update. See the [manuscript](../../../submissions/icml-v2/main.pdf), Figure 5 and Appendix J.
 
 ## What changes the theoretical outcome?
 
@@ -27,7 +29,9 @@ The same response gain λ multiplies the changes in both latent means. The two u
 
 **Autonomous dynamics.** From the initial ratings we let agents generate all subsequent statements on the actual schedules. Each forecast averages over 256 independent prior draws per held-out layout. The [matched map](matched.csv) uses 24 of these per layout per cell, fixing that LLM's fitted λ and horizon. The two schedules per LLM are the units of empirical replication. The many simulations quantify prior uncertainty only. These maps differ from the random-issue theory sweep in geometry, schedules, initial opinions, rates and horizon. The two-factor rating fit predicts final majority shares of 100% for Haiku and 70.1% for Luna, versus 100% and 88.75% observed on these layouts. See [rollouts](rollouts.csv) and [paths](curves.csv). Rules named remove_shift and remove_trust zero the corresponding parameter while retaining the other two, whereas the restricted fits below reestimate every free parameter.
 
-## What if we fit agreement directly?
+**Where dissent survives.** The [issue-level forecasts](issues.csv) use the same fixed rating parameters and exactly the same initial draws as Figure 5. The two held-out Luna populations both reach unanimity on trains. The model predicts a 58.0% average majority for trains and 76.9% for gardens. Gardens actually have the smallest majority at 66.25%. Each forecast uses the side of the argument, with no input about the content.
+
+## Appendix J.1 — What if we fit agreement directly?
 
 ![Profiled error in predicting training majority curves](profile.png)
 
@@ -50,6 +54,8 @@ Use Python 3.10+, NumPy, SciPy, Matplotlib and a C++17 compiler. Run from this d
 python3 -B check.py
 python3 -B fit.py
 python3 -B forecast.py
+python3 -B issues.py
+python3 -B issues.py --check
 python3 -B sensitivity.py
 python3 -B aggregate.py
 python3 -B edges.py
