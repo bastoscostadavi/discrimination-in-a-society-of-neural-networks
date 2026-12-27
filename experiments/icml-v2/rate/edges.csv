@@ -1,0 +1,7 @@
+model,extension,a,mean_trust,rate,train_mae_pp,test_mae_pp
+haiku,higher_trust,-0.25,6.0,1.75,1.75866275,1.3670022
+haiku,more_negative_shift,-1.25,4.0,1.0,3.25486111,2.91704227
+haiku,higher_trust_zero_shift,0.0,6.0,1.75,1.75897436,1.36794872
+luna,higher_trust,-0.25,4.5,0.4,3.2767183,9.95013021
+luna,more_negative_shift,-2.0,2.5,0.15,1.7543937,7.02078325
+luna,higher_trust_zero_shift,0.0,6.0,0.45,3.4444578,9.81355919
