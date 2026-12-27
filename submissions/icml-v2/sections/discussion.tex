@@ -1,21 +1,20 @@
-\section{Evidence for trust learning}
+\section{Implications for multi-agent AI safety}
 \label{sec:discussion}
 
-\label{sec:scalar-probes}
-Most of the gain in predicting individual replies comes from initial trust. With only the update rate free, the root mean squared errors on held-out ratings are $6.128$ points for Haiku and $1.672$ for Luna. Allowing initial trust to vary lowers these to $3.970$ and $1.453$. Adding agreeableness brings them to $3.897$ and $1.448$ (Table~\ref{tab:placement}).
+\paragraph{Unanimity can hide opposite histories.}
+A team may use discussion to catch mistakes that individual agents miss. Counting the final votes as independent checks overlooks how agents influence one another. Across five Haiku populations discussing five issues each, 24 of 25 decisions were unanimous at round 195. In 16 cases the initial minority disappeared. In the other eight, the initial minority won every vote. For Luna, the initial minority prevailed in six of 13 unanimous decisions at round 390. These counts describe the same five issues across populations. We assigned the starting opinions and the questions have no correct answer, so we cannot tell which reversals improved a decision.
 
-Freezing trust and refitting the other parameters gives nearly the same errors, $3.903$ and $1.450$. The positive shift helps locate both populations on the phase diagram, but the rating errors alone give little evidence that agents learn whom to trust.
+\paragraph{Dissent can also be misleading.}
+A divided vote can give the impression that a team retains many independent perspectives. In the polarized model, a population of 40 can express just two opposing vote patterns across the entire agenda. Vote alignment $M$ measures how evenly votes split. Camp structure $B$ measures how consistently divisions recur (Figure~\ref{fig:order}). Luna retains dissent with little evidence of such camps. Neither measure establishes that agents reason independently.
 
-There are few opportunities to identify learning in Haiku. Only 107 of 1,984 opposing messages come from returning speakers, and 80 occur in one population. Permuting histories among comparable second encounters on new issues barely changes prediction error (Appendix~\ref{app:history}). The first cycle already removes most dissent, limiting the evidence for a speaker-specific effect.
+\paragraph{The timing of influence.}
+Screening agents for immediate agreement can miss a collective risk. In the Bayesian model, increasing agreeableness can make listeners less likely to copy the first speaker while making eventual consensus more likely. An evaluation that starts only once speakers meet again can also miss the loss of dissent. Both held-out Haiku populations reached consensus before any speaker returned.
 
-\paragraph{An identifying experiment.}
-Hold a listener's opinions and two messages fixed. Attribute the second message, on a new topic, either to the first speaker or to a stranger. The trust shift predicts that the returning speaker can gain influence even after mild disagreement. Appendix~\ref{app:paired} derives the contrast using a scalar fit to 36 isolated Haiku exchanges. We have no paired continuations to test it.
+Initial trust accounts for most of the improvement in predicting replies (Table~\ref{tab:placement}). Freezing trust and refitting changes the root mean squared error by less than $0.01$ rating points for each LLM. The data thus give little evidence that learning whom to trust drove convergence (Appendices~\ref{app:history} and~\ref{app:paired}).
 
-\paragraph{Scope and safety.}
-Fixed arguments, shared model priors and the convention for undecided speakers can favor one answer. Without ground truth, loss of dissent tells us little about accuracy. A safety evaluation could preserve each agent's initial private judgment and measure how often discussion corrects a mistaken majority or silences a correct minority.
+\paragraph{Evaluating a deliberating team.}
+One direct test would use binary questions with verifiable answers. Record each agent's private judgment and select cases where a correct minority faces a mistaken majority. Randomly assign teams to discuss or to reconsider privately for the same amount of time. Compare how often the correct answer wins a majority and how often it loses every vote. This would distinguish the spread of a valid objection from its disappearance.
 
 \section{Conclusion}
 
-Individual responses place both Haiku and Luna in the consensus region of the Bayesian model. Both move toward consensus in held-out discussions, as predicted. Vote alignment shows how far each population moves. Camp structure shows that Luna's residual dissent has little in common with the opposing camps of the symmetric model.
-
-Predicting the direction of change is easier than predicting its pace. The model misses Haiku's rapid convergence and understates Luna's final agreement. For a team assembled to check a decision, the survival of a dissenting vote gives little assurance that the team has preserved independent judgment.
+Fitting individual replies places both Haiku and Luna in the consensus region of the Bayesian model. All four held-out populations move toward consensus, although the model underestimates how fast Haiku converges and how far Luna moves. Individual responses can warn us that a team is likely to lose dissent. Determining whether the team had good reason to agree requires an independent check on the decision.

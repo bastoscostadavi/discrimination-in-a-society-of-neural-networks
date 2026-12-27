@@ -71,6 +71,9 @@ Both &3.897&1.448&3.48&21.26&1.76&7.59\\
 \end{tabular}
 \end{table}
 
+\paragraph{Initial and learned trust.}
+With all three parameters free, held-out root mean squared rating errors are $3.897$ for Haiku and $1.448$ for Luna. Holding each directed trust assessment at its initial value throughout the discussion and refitting the remaining parameters gives $3.903$ and $1.450$, respectively. Most of the gain over fitting only the rate comes from allowing $m$ to vary (Table~\ref{tab:placement}).
+
 \paragraph{Sensitivity to a fixed rate.}
 Setting $\lambda=1$ during estimation changes the fitted $a$ to $-0.22$ for Haiku and $1.54$ for Luna. This constraint changes the inference about initial trust and agreeableness, whereas the common rate in Figure~\ref{fig:phase} applies only to simulations after fitting.
 

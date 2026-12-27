@@ -99,11 +99,24 @@ def check():
         assert sub['unanimous'][sub['t']==500].sum()==len(SEEDS)
         sample=panel(name)
         check_switches(name,sample)
+        # Section 7 counts all five populations, including the training runs.
+        endpoints = []
         for seed in range(5):
             observed=dyn[(dyn['model']==name)&(dyn['rule']=='observed')&(dyn['seed']==seed)]
-            truth=order(np.array(list(empirical(sample,seed))))
+            votes = np.stack(list(empirical(sample,seed)))
+            assert len(votes)-1 == (195 if name == 'haiku' else 390)
+            endpoints.append(votes[[0, -1]].sum(axis=1))
+            truth=order(votes)
             for i,metric in enumerate(['M','B','B_null','majority','consensus','unanimous','undecided']):
                 np.testing.assert_allclose(observed[metric],truth[:,i],atol=1.e-9)
+        # One decision per population and issue. A tie at 50 contributes zero.
+        initial, final = np.stack(endpoints, axis=1)
+        assert initial.shape == (5, P) and np.all(initial != 0)
+        unanimous = np.abs(final) == N
+        minority_won = unanimous & (initial * final < 0)
+        counts = (unanimous.sum(), minority_won.sum())
+        assert counts == {'haiku': (24, 8), 'luna': (13, 6)}[name]
+        print(f'{name}: initial minority won {counts[1]} of {counts[0]} unanimous decisions.')
         first=updates[(updates['model']==name)&(updates['visit']=='first')]
         assert len(first)==10 and first['n'].sum()==2*39*40
         for rule in ['observed','both','trust']:

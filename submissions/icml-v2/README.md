@@ -22,9 +22,11 @@ The [population-specific check](../../experiments/icml-v2/rate/atlas/population_
 |---|---|
 | Sections 2 and 5, Appendices A and B | [Matched schedules and one-issue pilot](../../experiments/icml-v2/populations/), [individual responses](../../experiments/icml-v2/responses/) and [original archive](../icml/analysis/) |
 | Sections 3, 4 and 6, Appendices B and C | [Split-shift proof, integrations and vector grid](../../experiments/icml-v2/channels/) and [original crossover and transfer simulations](../icml/analysis/onset/) |
-| Section 7, Appendix A | [History permutations](../../experiments/icml-v2/history/) and [paired test design](../../experiments/icml-v2/cross-topic/PLAN.md) |
+| Section 7, Appendices A and B | [Initial and final votes](../../experiments/icml-v2/rate/atlas/check.py), [history permutations](../../experiments/icml-v2/history/) and [paired test design](../../experiments/icml-v2/cross-topic/PLAN.md) |
 | Figures 1–3 and Appendix B | [Population fits, phase diagram and replication](../../experiments/icml-v2/rate/) |
 | Appendix C | Bayesian update, symmetry proofs and the reduced model. The separate two-group extension remains in the [previous paper](../icml/) |
+
+Section 7 counts unanimous decisions across all five populations and five issues per LLM, using each population's last round. The side that initially held fewer votes won 8 of 24 unanimous decisions in Haiku and 6 of 13 in Luna. The questions concern preferences, so vote reversals carry no accuracy label.
 
 The cross-topic predictions are prospective. The pilot has 193 first responses and no paired continuations. A live study would require 47 additional first responses and 480 continuations. Its instructions are [kept separately](../../experiments/icml-v2/cross-topic/README.md) from the offline analyses. The paper makes no estimate of a paired speaker effect.
 
