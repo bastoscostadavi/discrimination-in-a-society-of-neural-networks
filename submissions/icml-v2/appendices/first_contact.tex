@@ -1,4 +1,4 @@
-\section{Trust and agreement in the first exchange}
+\subsection{Trust and agreement in the first exchange}
 \label{app:first-contact}
 
 Here $a$ denotes $a_\mu$ in the trust calculation and $a_w$ in the vote calculation. A positive trust shift makes trust more likely to grow. A positive opinion shift
@@ -6,16 +6,16 @@ Here $a$ denotes $a_\mu$ in the trust calculation and $a_w$ in the vote calculat
 their first exchange. Both statements follow from the shifted update rule
 at initialization, before taking any population or long-time limit.
 
-Take a unit issue vector $\mathbf x$, independent $\mathbf w_i\sim\mathcal N(0,I)$,
-$C_i=I$, independent $\mu_{e|r}\sim\mathrm{Unif}[-1,1]$ and $V_{e|r}=1$.
+Take a unit issue vector $\mathbf x$, independent $\mathbf w_i\sim\mathcal N(0,I_K)$,
+$C_i=I_K$, independent $\mu_{e|r}\sim\mathrm{Unif}[-1,1]$ and $V_{e|r}=1$.
 For a receiver $r$ and a distinct speaker $e$, put
 \[
  H=\sigma_e\mathbf w_r^\top\mathbf x/\sqrt{2}\sim\mathcal N(0,1/2),
  \qquad k=\mu_{e|r}/\sqrt{2},\qquad h=H+a.
 \]
 The initial alignment $H$ is independent of $k$. Write
-$D(z)=2\Phi(z)-1$, $\eta=-D(k)$ and $m=D(1/\sqrt{2})=\operatorname{erf}(1/2)$.
-The signed trust $\eta$ has a symmetric distribution on $[-m,m]$.
+$D(z)=2\Phi(z)-1$, $\eta=-D(k)$ and $\eta_*=D(1/\sqrt{2})=\operatorname{erf}(1/2)$.
+The signed trust $\eta$ has a symmetric distribution on $[-\eta_*,\eta_*]$.
 
 \paragraph{Trust.}
 The distrust mean changes by $\Delta\mu_{e|r}=\Fmu(h,k)/\sqrt{2}$,
@@ -25,16 +25,16 @@ which is negative precisely when $H+a>0$. Thus for $a\geq 0$,
  =\Pr(-a<H<0\mid H<0)=\operatorname{erf}(a).
  \label{eq:first-trust}
 \end{equation}
-The magnitude of the effect can also be computed. Integrating
-$\Fmu=\partial_k\log Z$ over the uniform prior gives
+Let $S(a)$ be the expected decrease in distrust at shift $a$. Integrating
+$\Fmu=\partial_k\log Z$ over the uniform prior and writing $\mathbb E_H$ for the average over $H$ gives
 \begin{equation}
  S(a)=-\mathbb E[\Delta\mu_{e|r}]
  =\frac12\mathbb E_H\log\frac{Z(H+a,-1/\sqrt{2})}{Z(H+a,1/\sqrt{2})}
- =\mathbb E_H\operatorname{arctanh}\!\big[mD(H+a)\big].
+ =\mathbb E_H\operatorname{arctanh}\!\big[\eta_* D(H+a)\big].
  \label{eq:first-source}
 \end{equation}
 This function is odd and strictly increasing, with
-$S'(0)=\mathbb E_H[2m g(H)/(1-m^2D(H)^2)]\simeq 0.35555$.
+$S'(0)=\mathbb E_H[2\eta_* g(H)/(1-\eta_*^2 D(H)^2)]\simeq 0.35555$.
 
 \paragraph{Agreement.}
 The receiver's updated vote agrees with the speaker if
@@ -45,8 +45,8 @@ Since $2Z(h,k)=1+\eta D(h)>0$, this is equivalent to
 \]
 Pair the equally likely margins $H=\pm u$ for $u>0$ and set
 $A_\pm=g(a\pm u)\pm uD(a\pm u)$. If $Q(t)=\Pr(\eta>t)$, then
-$Q(t)=1/2-\Phi^{-1}((1+t)/2)/\sqrt{2}$ for $0\leq t<m$ and
-$Q(t)=0$ for $t\geq m$. By symmetry of $\eta$, the chance of gaining
+$Q(t)=1/2-\Phi^{-1}((1+t)/2)/\sqrt{2}$ for $0\leq t<\eta_*$ and
+$Q(t)=0$ for $t\geq\eta_*$. By symmetry of $\eta$, the chance of gaining
 agreement from $H=-u$ is $Q(u/|A_-|)$, and the chance of losing it
 from $H=u$ is $Q(u/|A_+|)$. A zero denominator gives zero probability.
 

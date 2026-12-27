@@ -1,6 +1,6 @@
 # Initial trust and perceived agreement in unprompted LLM societies
 
-We fit the Bayesian model to individual opinion changes, fix its parameters, then predict agreement on held-out schedules. The model predicts which populations meet the consensus threshold, but it underestimates early convergence in Haiku and final agreement in Luna.
+We fit the Bayesian model to individual opinion changes, fix its parameters, then predict agreement on held-out schedules. Both fits place the populations in the consensus region. All four held-out populations move toward consensus. The model underestimates early convergence in Haiku and final agreement in Luna.
 
 The [main figures and order parameters](atlas/) use these fits for the revised manuscript. The earlier overview below shows the threshold frequencies and majority shares for comparison.
 
@@ -8,13 +8,13 @@ The [main figures and order parameters](atlas/) use these fits for the revised m
 
 Panels (b) and (c) use only the [observations and forecasts from individual ratings](curves.csv). Each restricted model refits the remaining parameters to individual responses. The direct fits to majority curves appear in the appendix comparison below.
 
-In panel (a), the horizontal coordinate is mean initial trust `m = −E[μ(0)]`. The manuscript uses μ for **distrust**. The raw directed prior is a uniform draw on [−1,1] minus m. Its width stays fixed. A positive m represents trust and may exceed one. The vertical coordinate a shifts perceived agreement in both the opinion and the trust update. See the [manuscript](../../../submissions/icml-v2/main.pdf), Figure 5 and Appendix J.
+In panel (a), the horizontal coordinate is mean initial trust `m = −E[μ(0)]`. The manuscript uses μ for **distrust**. The raw directed prior is a uniform draw on [−1,1] minus m. Its width stays fixed. A positive m represents trust and may exceed one. The vertical coordinate a shifts perceived agreement in both the opinion and the trust update. See the [manuscript](../../../submissions/icml-v2/main.pdf), Figure 1 and Appendix B.
 
-## What changes the theoretical outcome?
+## Initial trust and agreeableness in the reference model
 
 In the [random-agenda sweep](phase/), 8,280 populations cover 414 cells at the original response rate. We chose a contrast near the transition after viewing that sweep and evaluated it on 100 fresh seeds shared across conditions. At 500 exchanges per directed pair on average, raising initial trust alone to 0.2 yields consensus in 3 populations, raising a alone to 0.2 yields 6, and raising both yields 79. The baseline yields none. Consensus requires 36 of 40 votes on the same side of each of five issues. Only 25 of the 79 are unanimous.
 
-## Where do the unprompted populations lie?
+## Microscopic fits for Haiku and Luna
 
 We used the original five unprompted layouts for each LLM, with 40 agents, five issues, 39,000 Haiku and 78,000 Luna responses. No prompted trust intervention, reported trust, assigned reliability, or new model call enters this analysis. We infer initial trust behaviorally. An opinion change can also reflect shared preferences or the argument's content. These estimates describe an effective model.
 
@@ -33,7 +33,7 @@ The same response gain λ multiplies the changes in both latent means. The two u
 
 **Where dissent survives.** The [issue-level forecasts](issues.csv) use the same fixed rating parameters and exactly the same initial draws as Figure 5. The two held-out Luna populations both reach unanimity on trains. The model predicts a 58.0% average majority for trains and 76.9% for gardens. Gardens actually have the smallest majority at 66.25%. Each forecast uses the side of the argument, with no input about the content.
 
-## Appendix J.1 — What if we fit agreement directly?
+## Direct fits to collective trajectories in Appendix B
 
 ![Profiled error in predicting training majority curves](profile.png)
 

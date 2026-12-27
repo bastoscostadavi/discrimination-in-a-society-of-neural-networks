@@ -156,65 +156,37 @@ def structure():
 
 
 def forecast():
-    '''Show the joint fit, from individual replies through strict vote changes to M.'''
-    updates, switches, data = (table(name) for name in ('updates','switching','dynamics'))
-    fig,axes = plt.subplots(2,3,figsize=(12.5,5.6),
-                           gridspec_kw={'width_ratios':[1.08,.62,1.42]})
-    fig.subplots_adjust(left=.1,right=.987,bottom=.135,top=.812,wspace=.365,hspace=.35)
-    observed, model = navy, '#00887e'
-    for i,name in enumerate(['haiku','luna']):
-        left, middle, right = axes[i]
-        u = updates[(updates['model']==name)&(updates['visit']=='first')]
-        for ax in axes[i]:
-            ax.grid(axis='y',color='#dae3e6',lw=.65)
-            ax.set_axisbelow(True)
-            ax.tick_params(length=3,pad=3)
-        left.axvspan(40,50,facecolor='#e0e7e9',lw=0,zorder=0)
-        left.set(xlim=(0,100),xticks=[0,20,40,60,80,100],ylabel='Change (points)',
-                 ylim=(-1,30) if not i else (-.16,5),yticks=[0,10,20,30] if not i else range(6))
-        left.plot(u['support'],u['both'],c=model,lw=2.5,ls='--')
-        left.scatter(u['support'],u['observed'],s=48,color=observed,zorder=5,
-                     edgecolors='white',lw=.8)
-        left.text(-.31,.5,name.title(),rotation=90,ha='center',va='center',fontsize=16,
-                  transform=left.transAxes,weight='bold',color=navy)
-
-        # Pool trials in the highlighted bin. Preserve the real count of messages
-        # on each schedule and integrate over unobserved trust for each trial.
-        s = switches[(switches['model']==name)&(switches['lower']==40)]
-        rates = np.array([s['switched'].sum(),s['expected'].sum()])/s['n'].sum()
-        middle.set(xlim=(-.64,1.64),ylim=(0,1.1),xticks=[],yticks=[0,.5,1],
-                   yticklabels=['0%','50%','100%'])
-        middle.bar([0,1],rates,color=[observed,model],width=.69)
-        for j,rate in enumerate(rates):
-            middle.text(j,rate+.022,f'{rate:.1%}',ha='center',va='bottom',
-                        fontsize=12.4,color=(observed,model)[j],weight='bold')
-
-        d = data[(data['model']==name)&(data['seed']>=3)]
-        finish = d['round'].max()
-        times = np.arange(finish+1)
-        right.set(xlim=(0,finish),ylim=(-.025,1.065),ylabel='Vote alignment  $M$',
-                  yticks=[0,.25,.50,.75,1],
-                  xticks=[0,39,100,150,195] if i==0 else [0,100,200,300,390])
-        for j,(rule,color) in enumerate([('observed',observed),('both',model)]):
-            paths = np.stack([d['M'][(d['rule']==rule)&(d['seed']==seed)]
-                              for seed in (3,4)])
-            avg = paths.mean(0)
-            right.fill_between(times,paths.min(0),paths.max(0),color=color,lw=0,alpha=.11)
-            right.plot(times,avg,c=color,lw=2.4,ls='--' if j else '-',zorder=3)
-            t = finish if i else 39
-            right.scatter(t,avg[t],s=36,fc=color,ec='white',lw=.7,clip_on=False,zorder=5)
-            offset = [(-6,8),(-6,-21)][j] if i else [(-6,1),(6,-13)][j]
-            right.annotate(f'{avg[t]:.2f}',(t,avg[t]),offset,textcoords='offset points',
-                           ha='right' if i or j==0 else 'left',color=color,weight='bold',fontsize=12)
-    for ax,title in zip(axes[0],['Individual response','Switching sides','Collective forecast']):
-        ax.set_title(title,pad=9,color=navy,fontsize=15)
-    axes[1,0].set_xlabel('Prior support for speaker’s side')
-    axes[1,1].set_xlabel('Prior support 40–49',labelpad=22)
-    axes[1,2].set_xlabel('Round')
-    fig.legend([Line2D([],[],color=observed,lw=2.4,marker='o'),
-                Line2D([],[],color=model,lw=2.4,ls='--')],
-               ['Observed LLM','Bayesian prediction'],loc='upper center',
-               bbox_to_anchor=(.54,1.015),ncol=2,frameon=False,fontsize=13)
+    """Show Haiku as the worked example of the response fit and forecast."""
+    updates, data, fits = table('updates'), table('dynamics'), table('../fit')
+    name = "haiku"
+    fig,(left,right)=plt.subplots(1,2,figsize=(10.45,3.3))
+    fig.subplots_adjust(wspace=.27,top=.79,bottom=.19)
+    fit,=fits[(fits['model']==name)&(fits['rule']=='both')]
+    finish=data['round'][data['model']==name].max()
+    u=updates[(updates['model']==name)&(updates['visit']=='first')]
+    left.set(xlim=(0,100),ylim=(-1,30),
+             xlabel='Prior support for speaker’s side',ylabel='Change (points)',
+             yticks=[0,10,20,30])
+    right.set(xlim=(0,finish),ylim=(-.03,1.04),ylabel='Vote alignment  $M$',
+              xlabel='Round',yticks=[0,.25,.50,.75,1],xticks=np.linspace(0,finish,6,dtype=int))
+    for ax in (left,right):
+        ax.grid(axis='y',color='#d9e1e2',lw=.65)
+        ax.set_axisbelow(True)
+    left.plot(u['support'],u['both'],c=green,lw=2)
+    left.scatter(u['support'],u['observed'],s=42,color=ink,zorder=4,edgecolors='white',lw=.85)
+    for rule,color in [('observed',ink),('both',green)]:
+        d=data[(data['model']==name)&(data['rule']==rule)]
+        paths=[]
+        for seed in (3,4):
+            trajectory=d[d['seed']==seed]
+            np.testing.assert_array_equal(trajectory['round'],np.arange(finish+1))
+            paths.append(trajectory['M'])
+        right.plot(np.arange(finish+1),np.mean(paths,axis=0),color=color,lw=2)
+    left.set_title('Individual response',pad=9)
+    right.set_title('Autonomous forecast',pad=9)
+    fig.legend([Line2D([],[],color=ink,lw=2,marker='o'),Line2D([],[],color=green,lw=2)],
+               ['Observed '+name.title(),rf"Bayesian prediction  ($\lambda={fit['rate']:.2f}$)"],
+               loc='lower center',bbox_to_anchor=(.51,.906),ncol=2,frameon=False)
     save(fig,'forecast_order')
 
 

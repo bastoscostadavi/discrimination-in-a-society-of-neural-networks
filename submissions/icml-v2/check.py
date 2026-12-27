@@ -36,13 +36,23 @@ def check_build():
     assert "8. Conclusion" in pages[7] and "AI Disclosure Statement" in pages[7]
     assert "References" in pages[8] and "References" not in "".join(pages[:8])
     assert "??" not in "".join(pages)
+    aux = (HERE / "main.aux").read_text()
+    assert all(r"\newlabel{app:" + key + "}{{" + letter + "}{" in aux
+               for key, letter in zip(("experiments", "estimation", "dynamics"), "ABC"))
+    assert not re.search(r"\\newlabel\{app:[^}]+\}\{\{D[.}]", aux)
+
     excerpt = HERE / "icml-v2.pdf"
     def extract(file, *opts):
         return subprocess.check_output(["pdftotext", "-raw", *opts, str(file), "-"])
     assert extract(excerpt) == extract(HERE/"main.pdf", "-f", "1", "-l", "8")
-    aux = (HERE / "main.aux").read_text()
     for n, label in enumerate(["phase", "order", "forecast-order"], 1):
         assert r"\newlabel{fig:" + label + "}{{" + str(n) + "}{" in aux
+    # Figure floats must also follow the definitions in the compiled paper.
+    def pdf_page(label):
+        return int(re.search(r"\\newlabel\{"+re.escape(label)+r"\}\{\{[^}]*\}\{(\d+)\}", aux)[1])
+    assert pdf_page("eq:alignment") <= pdf_page("eq:vote-covariance") <= pdf_page("eq:camps") < pdf_page("fig:order")
+    for source in HERE.rglob("*.tex"):
+        assert not re.search(r"\\(?:sub)*section\*?\{[^}\n]*\?|\\paragraph\{[^}\n]*\?", source.read_text()), source
     main_text = "".join(pages[:8])
     assert all("Figure " + str(k) + "." in main_text for k in [1, 2, 3])
     assert "Figure 4." not in main_text
@@ -56,19 +66,48 @@ def check_order():
         assert (HERE / "figures" / file).read_bytes() == (directory / file).read_bytes()
     graphic = subprocess.check_output(["pdftotext", "-raw", str(directory/"forecast_order.pdf"), "-"],
                                       text=True)
+    assert "Observed Haiku" in graphic and "Luna" not in graphic
     assert "Round" in graphic and "Cycles" not in graphic and "Refitted" not in graphic
     forecast = (HERE/"sections/forecast.tex").read_text()
-    assert "a=0" not in forecast
+    assert "a=0" not in forecast and "Switching sides" not in graphic
+    switches = (HERE/"appendices/placement.tex").read_text()
+    for name in ("haiku", "luna"):
+        estimate = row("rate/fit.csv",model=name,rule="both")
+        rate = f"{float(estimate['rate']):.2f}"
+        assert (rate in graphic) == (name == "haiku")
+        assert (r"\hat\lambda_{\mathrm{"+name.title()+"}}="+rate) in forecast
+        # Check the reference phase separately from the held-out direction.
+        grid = rows("rate/atlas/examples.csv", setting=name, t=500)
+        assert len({r["seed"] for r in grid}) == len(grid) == 12
+        assert all(r["a"] == estimate["a"] and r["m"] == estimate["mean_trust"]
+                   and float(r["unanimous"]) == 1 for r in grid)
+        initial = []
+        for seed in (3, 4):
+            series = rows("rate/atlas/dynamics.csv", model=name, rule="observed", seed=seed)
+            assert int(series[0]["round"]) == 0
+            assert int(series[-1]["round"]) == (195 if name == "haiku" else 390)
+            assert float(series[-1]["M"]) > float(series[0]["M"])
+            initial.append(Decimal(series[0]["majority"]))
+        assert mean(initial) == Decimal(".555")
+        for layout in range(5):
+            case = f"layout_{layout}"
+            single = row("rate/sensitivity.csv", model=name, case=case)
+            runs = rows("rate/atlas/population_fits.csv", model=name, case=case, t=500)
+            assert len(runs) == 12 and {r["seed"] for r in runs} == {r["seed"] for r in grid}
+            assert all(r["a"] == single["a"] and r["m"] == single["mean_trust"]
+                       and float(r["unanimous"]) == 1 for r in runs)
+    origin = rows("rate/atlas/examples.csv", setting="origin", t=500)
+    assert len(origin) == 12 and all(float(r["unanimous"]) == 0 for r in origin)
     for name in ("haiku", "luna"):
         trials = rows("rate/atlas/switching.csv", model=name, lower=40)
         assert {r["seed"] for r in trials} == {"3", "4"}
         n = sum(int(r["n"]) for r in trials)
         count = sum(int(r["switched"]) for r in trials)
-        assert f"{count} of {n}" in forecast
+        assert f"{count} of {n}" in switches
         for key in ("switched", "expected"):
             rate = 100 * sum(Decimal(r[key]) for r in trials) / n
             value = str(rate.quantize(Decimal(".1"), rounding=ROUND_HALF_UP))
-            assert value+"%" in graphic and value+r"\%" in forecast
+            assert value+r"\%" in switches
     for time, expected in zip([10, 50, 500], [.11349, .02771, .00550]):
         cells = rows("rate/atlas/map.csv", t=time)
         assert len(cells) == 651

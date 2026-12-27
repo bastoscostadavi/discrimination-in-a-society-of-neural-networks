@@ -2,7 +2,7 @@
 
 [Eight-page main text](icml-v2.pdf) · [Complete manuscript with references and appendices](main.pdf) · [LaTeX entry point](main.tex) · [Experiments and data](../../experiments/icml-v2/) · [Earlier ICML version](../icml/)
 
-We estimate initial trust, agreeableness and an update rate from individual opinion changes in the first 78 rounds of three populations per LLM. We freeze the parameters and forecast two other populations per LLM from their initial ratings and schedules alone. The model predicts Haiku's consensus and Luna's persistent dissent, but underestimates Haiku's early convergence and Luna's eventual agreement.
+We fit agreeableness, initial trust and an update rate separately for each LLM using individual replies in the first 78 rounds of three populations. Both fits fall in the consensus region of the phase diagram. All four held-out populations move toward consensus. Only Haiku reaches the 90% threshold on every issue. Simulations from initial ratings and schedules underestimate how fast Haiku converges and how far Luna moves.
 
 ## How the figures build the argument
 
@@ -10,19 +10,21 @@ We estimate initial trust, agreeableness and an update rate from individual opin
 |---|---|---|
 | [1. Phase diagram](figures/phase_vectors.pdf) | Where do the response fits place the populations? | Mean opinion overlap across initial distrust and agreeableness at unit gain, with projected opinions and directed trust profiles from two simulated societies |
 | [2. Vote structure](figures/vote_structure.pdf) | Can identical vote margins hide opposing camps? | Vote alignment M and cross-issue camp structure B before and after shuffling each issue independently, with all five observed populations per model |
-| [3. Forecasts](figures/forecast_order.pdf) | How much of collective behavior follows from individual updates? | First-encounter responses, switches near the voting threshold and autonomous alignment in two held-out populations per model |
+| [3. Forecasts](figures/forecast_order.pdf) | How much of collective behavior follows from individual updates? | First-encounter responses and the time course of vote alignment in two held-out Haiku populations. Table 1 reports forecasts for both LLMs |
 
-The [figure sources and outputs](../../experiments/icml-v2/rate/atlas/) include the shared inputs to the plotting script, simulation protocol and reproduction commands. The reference map describes late-time simulated order. Only the held-out forecast uses the LLM schedules and fitted rates. Appendix J compares the microscopic objective with direct fits of collective trajectories. Appendix K derives the permutation baseline and explains the projections.
+The [figure sources and outputs](../../experiments/icml-v2/rate/atlas/) include the shared inputs to the plotting script, simulation protocol and reproduction commands. The reference map describes late-time simulated order. Only the held-out forecast uses the LLM schedules and fitted rates. Appendix B derives the permutation baseline and explains the projections. It also compares fits to individual replies with fits to collective trajectories.
+
+The [population-specific check](../../experiments/icml-v2/rate/atlas/population_fits.csv) places each of the ten individual fits in the reference model. All 12 simulations per fit reach unanimity. This check uses all populations, while Table 1 uses a separate training and evaluation split.
 
 ## Evidence and scope
 
 | Manuscript | Sources |
 |---|---|
-| Sections 2 and 5, Appendices D and E | [Matched schedules and one-issue pilot](../../experiments/icml-v2/populations/), [individual responses](../../experiments/icml-v2/responses/) and [original archive](../icml/analysis/) |
-| Sections 3, 4 and 6, Appendices A–C | [Split-shift proof, integrations and vector grid](../../experiments/icml-v2/channels/) and [original crossover and transfer simulations](../icml/analysis/onset/) |
-| Section 7, Appendix F | [History permutations](../../experiments/icml-v2/history/) and [paired test design](../../experiments/icml-v2/cross-topic/PLAN.md) |
-| Figures 1–3 and Appendices J–K | [Population fits, phase diagram and replication](../../experiments/icml-v2/rate/) |
-| Appendices G–I | Bayesian update, symmetry proofs and the group experiment retained from the [previous paper](../icml/) |
+| Sections 2 and 5, Appendices A and B | [Matched schedules and one-issue pilot](../../experiments/icml-v2/populations/), [individual responses](../../experiments/icml-v2/responses/) and [original archive](../icml/analysis/) |
+| Sections 3, 4 and 6, Appendices B and C | [Split-shift proof, integrations and vector grid](../../experiments/icml-v2/channels/) and [original crossover and transfer simulations](../icml/analysis/onset/) |
+| Section 7, Appendix A | [History permutations](../../experiments/icml-v2/history/) and [paired test design](../../experiments/icml-v2/cross-topic/PLAN.md) |
+| Figures 1–3 and Appendix B | [Population fits, phase diagram and replication](../../experiments/icml-v2/rate/) |
+| Appendix C | Bayesian update, symmetry proofs and the reduced model. The separate two-group extension remains in the [previous paper](../icml/) |
 
 The cross-topic predictions are prospective. The pilot has 193 first responses and no paired continuations. A live study would require 47 additional first responses and 480 continuations. Its instructions are [kept separately](../../experiments/icml-v2/cross-topic/README.md) from the offline analyses. The paper makes no estimate of a paired speaker effect.
 

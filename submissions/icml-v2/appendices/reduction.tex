@@ -1,4 +1,4 @@
-\section{Which agents change sides in the reduced model?}
+\subsection{Vote changes in the reduced model}
 \label{app:reduction}
 
 We allow any finite opinion shift $a_w\in\mathbb R$ and any trust shift
@@ -8,12 +8,12 @@ this result under a common opinion axis, instantaneous trust adjustment,
 fixed opinion susceptibility and continuous mean drift. The full vector
 model relaxes all four assumptions.
 
-\subsection{Projection and switching rule}
+\subsubsection{Projection and switching rule}
 
 Take $P$ orthogonal unit issue vectors $\mathbf x_p$. The initial fields
 $z_{ip}=\mathbf w_i^\top\mathbf x_p/\sqrt2$ are independent
 $\mathcal N(0,1/2)$ variables. For a fixed $v$ with $v_p\in\{-1,1\}$,
-the least-squares projection of $z_i$ onto the span of $v$ has coordinates
+the least-squares projection of the field vector $z_i=(z_{i1},\ldots,z_{iP})$ onto the span of $v$ has coordinates
 $v_p y_i$, where $y_i=P^{-1}\sum_p v_p z_{ip}$. Independence between $v$
 and the Gaussian draws gives the variance in Eq.~\eqref{eq:projection}.
 Selecting the axis after observing which camps emerge would generally
@@ -26,11 +26,10 @@ gives $\Delta y_i=s\Fw(a_w+s y_i,k)/(2P)$ on any issue. In the trust update,
 the sign of $a_\mu+s y_i$ determines whether distrust falls or rises.
 Write $\tau_s(y)=\operatorname{sign}(a_\mu+s y)$. We take $k\to-\infty$
 for $\tau_s=1$ and $k\to+\infty$ for $\tau_s=-1$ before updating the
-opinion. Equation~\eqref{eq:w-modulation} gives
+opinion. Write $r(x)=g(x)/\Phi(x)$. The limiting response $f_s$ from Eq.~\eqref{eq:w-modulation} is
 \begin{equation}\label{eq:saturated}
  f_s(y)=\lim_{k\to-\tau_s(y)\infty}\Fw(a_w+s y,k)
- =\tau_s(y)\,r\bigl(\tau_s(y)(a_w+s y)\bigr),\qquad
- r(x)=g(x)/\Phi(x).
+ =\tau_s(y)\,r\bigl(\tau_s(y)(a_w+s y)\bigr).
 \end{equation}
 Let $p_i$ denote the fraction of positive speakers among agents other than $i$.
 Averaging over speakers, taking continuous small steps in the opinion and absorbing
@@ -50,7 +49,7 @@ every nonzero field keeps its sign. Initial fields have probability zero
 of landing on a switching surface. Our result concerns eventual signs
 regardless of whether magnitudes converge.
 
-\subsection{Strict majorities and tied starts}
+\subsubsection{Strict majorities and tied starts}
 
 The two shifts can differ, so the argument of $r$ may be negative
 even for a trusted speaker. On the entire real line,
@@ -99,7 +98,7 @@ the first switcher in a tie, the winning side and the final votes
 therefore depend on the initial projections and $a_\mu$ alone.
 The switching times can depend on $a_w$.
 
-\subsection{Exact finite-population distribution}
+\subsubsection{Exact finite-population distribution}
 \label{app:law}
 
 Let $L$ and $D$ denote the initial and final minority sizes. Write
@@ -107,9 +106,9 @@ $R=\operatorname{erfc}(a_\mu\sqrt P)$ for the probability that an agent's
 initial magnitude exceeds the trust threshold, as in Eq.~\eqref{eq:survival}.
 Since signs and magnitudes are independent, $D\mid L=k$ is binomial with
 parameters $k,R$ for $k<N/2$, giving Eq.~\eqref{eq:minority}.
-Set $d=N-\lceil qN\rceil$ and let $B_{k,R}(d)$ denote the binomial
+Let the maximum number of dissenters allowed at threshold $q$ be $d=N-\lceil qN\rceil$ and let $B_{k,R}(d)$ denote the binomial
 cumulative probability through $d$. Write $\pi_N=0$ for odd $N$.
-All issues have the same majority size. For $1/2<q\leq1$,
+Write $T_{N,R}(d)$ for the probability of at most $d$ final dissenters given a tied start, setting the tie contribution to zero for odd $N$. All issues have the same majority size. For $1/2<q\leq1$, the probability $\mathcal C_{N,P}(a_\mu;q)$ of reaching consensus is
 \begin{equation}
  \mathcal C_{N,P}(a_\mu;q)
  =2^{1-N}\sum_{0\le k<N/2}\binom Nk B_{k,R}(d)+\pi_N\,T_{N,R}(d).
@@ -119,8 +118,8 @@ In a tie the number $J$ of agents with fixed signs is binomial with
 parameters $N,R$. Conditional on $J=j<N$, the first switcher is
 uniformly distributed among agents by exchangeability. Given its identity,
 the $j$ agents with fixed signs form a uniform subset of the other $N-1$.
-The number of them among the $n-1$ remaining members of the losing side
-is hypergeometric. Thus for $N=2n$,
+Let $\ell$ count those among the $n-1$ remaining members of the losing side.
+This count is hypergeometric. Thus for $N=2n$,
 \begin{equation}
  T_{N,R}(d)=
  \sum_{j=0}^{N-1}\binom Nj R^j(1-R)^{N-j}
@@ -134,15 +133,13 @@ single-issue binomial tail for every $a_w$ in the reduction.
 \paragraph{Width and location.}
 Take long time before increasing $N$. With $G_N$ the sum of the initial
 signs divided by $\sqrt N$, we have $L/N=1/2-|G_N|/(2\sqrt N)$ and
-$G_N\Rightarrow G\sim\mathcal N(0,1)$. The probability of a tie is
-$O(N^{-1/2})$. Conditional binomial concentration gives
-$M_N=1-D/N\to 1-R/2=\Phi(a_\mu\sqrt{2P})$ in probability, as in
-Eq.~\eqref{eq:majority-limit}. At fixed $P$ and $a_\mu>0$, the
-fluctuations satisfy
+$G_N\Rightarrow G$, where $\Rightarrow$ denotes convergence in distribution and $G$ is standard normal. The probability of a tie is
+$O(N^{-1/2})$. Write $m_N=1-D/N$ for the final majority share. Conditional binomial concentration gives
+$m_N\to 1-R/2=\Phi(a_\mu\sqrt{2P})$ in probability, as in
+Eq.~\eqref{eq:majority-limit}. At fixed $P$ and $a_\mu>0$, let $Z_0$ be standard normal and independent of $G$. The fluctuations satisfy
 \begin{equation}
- \sqrt N\left[M_N-\left(1-\frac R2\right)\right]
- \ \Rightarrow\ \frac R2 |G|+\sqrt{\frac{R(1-R)}2}\,Z_0 ,
- \qquad Z_0\sim\mathcal N(0,1)\ \text{independent of }G .
+ \sqrt N\left[m_N-\left(1-\frac R2\right)\right]
+ \ \Rightarrow\ \frac R2 |G|+\sqrt{\frac{R(1-R)}2}\,Z_0 .
  \label{eq:fluctuations}
 \end{equation}
 Indeed, the conditional characteristic function of $(LR-D)/\sqrt N$
@@ -153,15 +150,14 @@ advantage, which can put the finite-population midpoint below its limit.
 
 Let $a_\mu$ equal the threshold in Eq.~\eqref{eq:threshold} plus
 $u/\sqrt{NP}$ for fixed $u$ and $1/2<q<1$. Taylor expansion of the
-normal CDF adds $u\sqrt{2}\,g(\Phi^{-1}(q))$ to the right side of
-Eq.~\eqref{eq:fluctuations} for the limit of $\sqrt N(M_N-q)$, with
+normal distribution function adds $u\sqrt{2}\,g(\Phi^{-1}(q))$ to the right side of
+Eq.~\eqref{eq:fluctuations} for the limit of $\sqrt N(m_N-q)$, with
 $R=2(1-q)$. The crossover width therefore scales as $1/\sqrt{NP}$.
 Unanimity requires $D=0$. Its conditional probability on a strict
-majority is $(1-R)^L$, giving the limit $\exp(-\lambda/2)$ when
-$NR\to\lambda$ and zero for fixed finite $a_\mu,P$.
+majority is $(1-R)^L$. If $NR$ tends to a finite constant $\xi$, this probability tends to $\exp(-\xi/2)$. For fixed finite $a_\mu,P$ it tends to zero.
 
 \paragraph{Numerical checks.}
-We integrated the flow using DOP853, restarting at each zero crossing
+We integrated the flow using the DOP853 Runge--Kutta method, restarting at each zero crossing
 and exit from the interval $(-a_\mu,a_\mu)$. For each
 $a_w\in\{-0.6,0,0.35,0.79,1.2\}$ we used the same 98 cases, comprising
 four starts per combination of $N\in\{5,6,40\}$, $P\in\{1,5\}$ and
@@ -173,10 +169,10 @@ the 98 cases occurred at time 1.86 for $a_w=-0.6$ and 6.63 for $a_w=1.2$.
 We also checked Eq.~\eqref{eq:mix} by sampling random initial signs and
 magnitudes at $N=9,10,40$. The theoretical curves use the exact law.
 
-\section{Numerical tests of the reduction}
+\subsection{Numerical tests of the reduction}
 \label{app:sweep}
 
-\subsection{A common shift across different population and agenda sizes}
+\subsubsection{A common shift across different population and agenda sizes}
 \begin{figure}[H]
 \centering
 \includegraphics[width=.88\linewidth]{figures/crossover}
@@ -219,7 +215,7 @@ We define the numerical midpoint by the first crossing of $0.5$ under linear int
 
 We first inspected the five-issue data and varied $N$ at $P=5$ and $P$ at $1,3,10$. We then checked the predicted scaling on additional grids at $P=2,4,8$ using common values of $a\sqrt P$. No coefficient was fitted to the full-model crossover. The 10--90\% width in $a$ at $P=5$ is $0.200,0.174,0.128$ for $N=20,40,80$ in the full model, compared with $0.278,0.205,0.148$ in the reduction. These data support a narrowing crossover. They leave open its asymptotic shape in the full model.
 
-\subsection{Changing the opinion and trust shifts separately}
+\subsubsection{Changing the opinion and trust shifts separately}
 \label{app:channels}
 \begin{figure}[H]
 \centering
@@ -230,15 +226,14 @@ We first inspected the five-issue data and varied $N$ at $P=5$ and $P$ at $1,3,1
 
 For Figure~\ref{fig:channels}, we set $h=\hw+a_w$ for $\Fw,\FC$ and
 $h=\hw+a_\mu$ for $\Fmu,\FV$ in Eqs.~\eqref{eq:app-modulation}--\eqref{eq:app-covariances}.
-We cross seven values of $a_w$ with ten of $a_\mu$,
+In this sweep $\hat a=0.79196434$ denotes the reference shift from 36 isolated Haiku exchanges (Appendix~\ref{app:responses}). We cross seven values of $a_w$ with ten of $a_\mu$,
 \[
  \begin{aligned}
  a_w&\in\{0,0.20,0.30,0.40,0.60,\hat a,1.20\},\\
  a_\mu&\in\{0,0.10,0.20,0.25,0.30,0.35,0.40,0.50,0.60,\hat a\}.
  \end{aligned}
 \]
-Here $\hat a=0.79196434$ is the common shift fitted to 36 isolated
-exchanges. We use it as a reference value on both axes. Unequal shifts
+Unequal shifts
 intervene on the update rule while retaining learning in both channels.
 
 We use 40 matched seeds, $N=40$ agents and $P=5$ issues. Each seed
@@ -272,7 +267,7 @@ $\hat a$ & $\hat a$ & 0 & 34 & 40 & 40 & 40 & 100\%\\
 \end{tabular}
 \end{table}
 
-\paragraph{Does the opinion shift change only the timing?}
+\paragraph{Effects of the opinion shift on final votes.}
 We selected two contrasts after inspecting the grid. At $a_\mu=0.30$,
 raising $a_w$ from zero to $\hat a$ lowered the fraction at consensus
 after 500 exchanges per ordered pair by 45 percentage points
@@ -301,7 +296,7 @@ In the full model with symmetric priors we observe consensus in $13/40$
 and $40/40$ runs, respectively, after 500 exchanges per ordered pair
 on average. Both conditions use random asynchronous schedules.
 
-\subsection{When trust stays within an issue}
+\subsubsection{Issue-specific trust}
 \label{app:transfer}
 \begin{figure}[H]
 \centering

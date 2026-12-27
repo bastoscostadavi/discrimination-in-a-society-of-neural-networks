@@ -1,8 +1,175 @@
-\section{Where do LLM populations lie in the phase diagram?}
+\subsection{Fitting individual replies}
 \label{app:placement}
 
+\paragraph{Averaging over unobserved trust.}
+Equation~\eqref{eq:rating} applies to each draw of the initial trust matrix. We average predictions over randomized assignments of equally spaced midpoint quantiles on each link, using 12 draws for fitting and 48 for testing. This averages over unobserved priors without conditioning link draws on the listener's earlier responses. We exclude trust reports from the fit. The agents received no assigned speaker records.
+
+\paragraph{Retrospective split.}
+We fit the first 78 rounds of layouts 0--2, comprising 9,360 messages per LLM, and evaluate all rounds of layouts 3 and 4. Earlier analyses already examined the five populations. This split withholds observations from estimation but provides no prospective validation. We minimize mean squared rating error over $a\in[-1.5,2.5]$, $m\in[-1,4]$ and $\lambda\in[0,4]$ with multiple starts. Each restricted model refits all remaining parameters. The independent units are populations. Responses within each population share agents and histories.
+
+\subsection{Responses near the voting threshold}
+\label{app:switches}
+
+The response comparison uses $2\times39\times40=3{,}120$ first encounters per LLM across the two held-out schedules. Figure~\ref{fig:forecast-order} (left) illustrates the calculation for Haiku. A point is the mean post-message support minus pre-message support in a bin, plotted at mean pre-message support. The first bin has just 9 Haiku and 14 Luna responses.
+
+\paragraph{Strict switches on first encounters.}
+We examined the 40--49 bin after inspecting the response curves. It is the ten-point bin immediately below indifference. Let $u_n$ and $u'_n$ be support before and after message $n$. Define the set of encounters $\mathcal H=\{n:40\leq u_n<50\}$ in rounds 1--39. A switch requires $u'_n>50$. An undecided listener remains in the denominator. For each message we replay the actual history with the fitted parameters and the same 48 initial trust draws as in the rating evaluation. Let $\widehat u'_{nd}$ denote the predicted support after message $n$ in draw $d$. The observed switch rate $S$ and predicted rate $\widehat S$ are
+\[
+ S=\frac{\sum_{n\in\mathcal H}\mathbf 1[u'_n>50]}{|\mathcal H|},
+ \qquad
+ \widehat S=\frac{\sum_{n\in\mathcal H}\sum_{d=1}^{48}
+ \mathbf 1[\widehat u'_{nd}>50]}{48|\mathcal H|}.
+\]
+Thresholding the average predicted rating would instead assign one definite vote to each message. The predicted counts below sum individual switch probabilities. Haiku switches in 197 of 209 encounters ($94.3\%$), compared with $93.7\%$ predicted. Luna switches in 79 of 320 ($24.7\%$), compared with $5.5\%$ predicted.
+
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+LLM & Schedule & Encounters & End at 50 & Observed switches & Expected switches\\
+\midrule
+Haiku & 3 & 106 & 4 & 100 & 99.65\\
+Haiku & 4 & 103 & 2 & 97 & 96.13\\
+Luna  & 3 & 173 & 20 & 43 & 8.19\\
+Luna  & 4 & 147 & 19 & 36 & 9.42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across all initially opposing listeners ($u_n<50$), Haiku switches in 391 of 711 encounters, versus 437 expected. Luna switches in 79 of 1,527, versus 18 expected. All of Luna's strict switches in these first encounters begin in the 40--49 bin. Encounters share listeners and histories, so these counts describe the two schedules.
+
+\paragraph{Autonomous forecasts.}
+For the right panel of Figure~\ref{fig:forecast-order} we use the same fitted parameters with simultaneous updates and orthogonal issues. We average $M$ over 256 initial trust draws per schedule and then over the two schedules. Independent NumPy simulations reproduce the original mean majority curves throughout.
+
+\subsection{Forecasts at the fitted rates}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.89\linewidth]{figures/placement}
+\caption{\textbf{The effect of initial trust depends on the response rate and the horizon.}
+The horizontal axes in the top panels show $m=-\mathbb{E}[\mu(0)]$. Red dots mark the rating fits. Colors show the fraction reaching consensus at the last round across 24 independent prior draws per held-out schedule. Lines interpolate 50\%. Bottom panels compare the forecasts from individual ratings with the direct fits to majority curves described in Appendix~\ref{app:aggregate}. We average 256 simulations per held-out schedule. Each fit generates every message after initialization.}
+\label{fig:placement}
+\end{figure}
+
+\subsection{Comparison with direct fits to collective trajectories}
+\label{app:aggregate}
+
+\begin{table}[H]
+\centering\small
+\caption{\textbf{Initial trust accounts for most of the predictive improvement.}
+The first two errors are held-out root mean squared errors for individual ratings. The next two are mean absolute errors in the population's mean majority share, in percentage points, using those same parameters. The final two refit to majority curves on the training populations. We average absolute differences across held-out layouts and rounds after averaging model predictions over initial trust draws.}
+\label{tab:placement}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Rating error}&\multicolumn{2}{c}{Majority error}&\multicolumn{2}{c}{Majority error after refit}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Free factors beyond $\lambda$ &Haiku&Luna&Haiku&Luna&Haiku&Luna\\
+\midrule
+Neither &6.128&1.672&40.63&26.96&41.13&26.89\\
+Shift $a$ &6.073&1.688&41.91&27.36&14.40&10.94\\
+Initial trust $m$ &3.970&1.453&3.69&24.10&1.52&9.73\\
+Both &3.897&1.448&3.48&21.26&1.76&7.59\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Sensitivity to a fixed rate.}
+Setting $\lambda=1$ during estimation changes the fitted $a$ to $-0.22$ for Haiku and $1.54$ for Luna. This constraint changes the inference about initial trust and agreeableness, whereas the common rate in Figure~\ref{fig:phase} applies only to simulations after fitting.
+
+\paragraph{Direct fits to majority curves.}
+We instead use all rounds of the three training layouts and minimize mean absolute trajectory error. We evaluate 15 shifts in $[-1,1.5]$, 17 trust means in $[0,4]$ and 23 gains in $[0.15,4]$. We use 12 prior draws per layout at each grid point, rescore the five best triples per restriction with 96 draws, then test with 256 draws. The selected two-factor triples are $(0.5,4,2)$ for Haiku and $(-1,1.5,0.45)$ for Luna. Both lie on grid boundaries. With a wider search, Haiku's fitted error at $m=6$ differs by less than $0.01$ percentage points between $a=-0.25$ and $a=0$. For Luna, extending the grid to $a=-2$ lowers training error further, to $1.75$ points, with $7.02$ points on the held-out populations. Boundary solutions warn against interpreting the fitted coordinates as precise measurements.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.97\linewidth]{figures/profile}
+\caption{\textbf{Fitting the same populations at different scales.} At each $(a,m)$ the color shows the training trajectory error above the best grid value, in percentage points, after minimizing over $\lambda$. Red lines enclose regions within 0.5 points of that minimum where the contour can be drawn. This tolerance is descriptive. It does not quantify sampling uncertainty. The plotted markers use the respective fitted gains.}
+\label{fig:profile}
+\end{figure}
+
+\paragraph{Interpreting the difference.}
+The rating fit receives the actual message and the listener's current opinion. In an autonomous discussion, even small errors can change which side speaks next. In Luna, setting $a$ to zero at the rating fit's fixed $m,\lambda$ raises predicted final agreement from $70.1\%$ to $97.0\%$. Refitting $m,\lambda$ to individual ratings at $a=0$ instead gives $62.2\%$. The direction of this comparison therefore depends on which parameters are allowed to compensate.
+
+\subsection{Autonomous forecasts on the Haiku schedules}
+\label{app:matched}
+
+\paragraph{Initial conditions.}
+We replay both Haiku designs in the vector model of Section~\ref{sec:model}.
+For these comparisons we use orthogonal issue vectors so that an opinion
+update changes only the coordinate discussed. The initial covariance is
+the identity, each trust variance is one, and the initial projection is
+\[
+ \mathbf w_i(0)^\top\mathbf x_p
+   =\sqrt{2}\,\Phi^{-1}\!\left(q_{ip}(0)/100\right).
+\]
+The factor $\sqrt{2}$ makes the initial normalized field equal to the
+probit of the rating. Orthogonality keeps the covariance diagonal in the
+issue basis. We evolve the opinion and trust means and uncertainties with
+the vector model's update sizes. Only the initial opinions and schedules
+come from the populations. The simulated agents generate all later statements
+from their own votes and update synchronously.
+
+For symmetric trust we draw independent initial distrust means uniformly
+on $[-1,1]$ in first-contact order, with seed $[20261221,s]$. We reuse
+the same draws across interventions within each design. The pilot has
+1,000 draws per layout and the five-issue experiment has 200. These
+draws describe variation in trust conditional on each of five starts.
+For the common prior, the 36-probe fit supplies normalized distrust
+$h_0=-1.24663$, corresponding to initial reliability
+$\Phi(-h_0)=89.37\%$. Every pair starts at $\mu_{j|i}=\sqrt{2}h_0$.
+We hold this value fixed when comparing $a=0$ with the probe estimate $a=0.79196$.
+This transfer is a sensitivity analysis. The populations supplied no
+initial trust ratings.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Matched vector forecasts with shared trust. The share columns
+give mean majority in percent. Consensus counts refer to the endpoint.
+Mean absolute error (MAE) measures trajectory error in percentage points. Winners count
+correctly predicted issue majorities at the endpoint for the deterministic
+forecasts. All quantities use five starting layouts.}
+\label{tab:matched-vector}
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+$P$ & Prior & $a$ & Round 39 & Endpoint & Consensus & MAE & Winners \\
+\midrule
+1 & Symmetric & 0.792 & 54.84 & 54.84 & 0/5,000 & 38.08 & --- \\
+1 & Common & 0.792 & 98.00 & 98.00 & 5/5 & 11.87 & 3/5 \\
+1 & Common & 0 & 100.00 & 100.00 & 5/5 & 3.82 & 3/5 \\
+\midrule
+5 & Symmetric & 0.792 & 56.72 & 75.08 & 0/1,000 & 34.80 & --- \\
+5 & Common & 0.792 & 68.40 & 99.20 & 4/5 & 10.63 & 17/25 \\
+5 & Common & 0 & 80.80 & 100.00 & 5/5 & 5.40 & 18/25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scoring.}
+At each round we compute the absolute difference between simulated and
+observed $\bar m$ for the same layout. We average over rounds 1 through
+39 or 195, then over draws and layouts with equal weights. For the
+directional score a tie counts as a miss. Table~\ref{tab:matched-vector}
+and Figure~\ref{fig:matched} show that the common prior brings agreement
+closer to the Haiku trajectories. With that prior, setting the shift to
+zero reduces trajectory error in both designs. Even a forecast that
+achieves unanimity can favor the wrong side.
+
+\paragraph{The role of speaker history.}
+We also assigned every pair a common initial reliability $r$ from
+$50\%$ to $95\%$ in five-point increments, setting
+$\mu_{j|i}=-\sqrt{2}\Phi^{-1}(r)$. We compared shared trust, separate
+copies of each pair's initial assessment updated only on their respective
+issues, and assessments held fixed. All three give identical first-cycle
+votes for a fixed opinion shift.
+
+We selected $r=60\%$ after examining this grid because the forecasts
+diverge there. At round 195 with both shifts at $0.792$, shared,
+issue-specific and fixed trust give mean majorities of $98.4\%,85.8\%$
+and $83.9\%$, respectively. The consensus counts are $4/5,0/5,0/5$.
+With shared trust, shifting only the trust updates gives $4/5$, shifting
+only opinions gives $0/5$, and zero shifts give $0/5$. These are
+model interventions. Whether a prompt induces such a prior in a new
+population would require an independent check.
+
 \paragraph{A reference fit from isolated exchanges.}
-We first illustrate the effect of the prior in the matched Haiku schedules of Appendix~\ref{app:matched}. The one-issue pilot involves only first encounters. With the same initial reliability of $89.4\%$ for every speaker, the vector model reaches consensus in all five pilot populations with or without the shift. Both versions predict three of the five winning sides. Table~\ref{tab:prediction} evaluates the scalar rules fitted to the same 36 probes.
+Figure~\ref{fig:matched} illustrates the effect of the prior on the matched Haiku schedules. The one-issue pilot involves only first encounters. With the same initial reliability of $89.4\%$ for every speaker, the vector model reaches consensus in all five pilot populations with or without the shift. Both versions predict three of the five winning sides. Table~\ref{tab:prediction} evaluates the scalar rules fitted to the same 36 probes.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.91\linewidth]{figures/matched}
@@ -27,64 +194,3 @@ Opinion shift, fixed trust refit &6.22&3.67&4.30\\
 \bottomrule
 \end{tabular}
 \end{table}
-\paragraph{Two routes to consensus.}
-We draw initial raw distrust on each directed link as $\mu(0)=U-m$, with $U\sim\mathrm{Unif}[-1,1]$. Positive $m$ indicates mean initial trust. It is a location parameter in field units, so it can exceed one. We vary $a_w=a_\mu=a$ while holding the width of this distribution fixed. On the random agendas of Section~\ref{sec:vector}, we simulate 20 common seeds per cell. At 500 exchanges per directed pair on average, the symmetric baseline $(a,m)=(0,0)$ gives two exactly opposite vote patterns in all 20 populations and consensus in none. Moving to either $(0.5,0)$ or $(0,0.5)$ gives consensus in all 20. At time 10 those counts are 14 and 19. After inspecting this sweep we tested $m,a\in\{0,0.2\}$ on 100 new matched seeds. At $t=500$ the joint effect exceeds the sum of the individual effects by 70 percentage points (95\% paired bootstrap interval 60--79, 10,000 resamples). Of the 79 joint-condition populations reaching 90\% on every issue, 25 are unanimous and 54 retain a small camp opposed on every issue. None reaches unanimity with either change alone.
-
-\paragraph{From the model to individual ratings.}
-For the LLM schedules we use five orthogonal issues. We multiply both mean increments in Eqs.~\eqref{eq:update-ideo}--\eqref{eq:update-aff} by $\lambda$ and update $C,V$ once per message as before. This is a response gain. At $\lambda=1$ we recover the original updates. For a one-step prediction, we insert the listener's actual pre-message support as $\hw=z$ from Section~\ref{sec:forecast}, retain the model's covariance and directed trust history, and predict
-\[
-  \widehat u'=100\,\Phi\!\left(
-  \frac{\sqrt{1+C_{pp}}\,z+\lambda C_{pp}\Fw(z+a,\hmu)/\sqrt{1+C_{pp}}}
-       {\sqrt{1+C'_{pp}}}\right).
-\]
-Here $p$ indexes the current issue and $C'$ includes the current message. We average predictions over randomized assignments of equally spaced midpoint quantiles on each link, using 12 draws for fitting and 48 for testing. This averages over unobserved priors without conditioning link draws on the listener's earlier responses. We exclude trust reports from the fit. The agents received no assigned speaker records.
-
-\paragraph{Retrospective split.}
-We fit the first 78 rounds of layouts 0--2, comprising 9,360 messages per LLM, and evaluate all rounds of layouts 3 and 4. Earlier analyses already examined the five populations. This split withholds observations from estimation but provides no prospective validation. We minimize mean squared rating error over $a\in[-1.5,2.5]$, $m\in[-1,4]$ and $\lambda\in[0,4]$ with multiple starts. Each restricted model refits all remaining parameters. The independent units are populations. Responses within each population share agents and histories.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=.89\linewidth]{figures/placement}
-\caption{\textbf{The effect of initial trust depends on the response rate and the horizon.}
-The horizontal axes in the top panels show $m=-\mathbb{E}[\mu(0)]$. Red dots mark the rating fits. Colors show the fraction reaching consensus at the last round across 24 independent prior draws per held-out schedule. Lines interpolate 50\%. Bottom panels compare the forecasts from individual ratings with the direct fits to majority curves described in Appendix~\ref{app:aggregate}. We average 256 simulations per held-out schedule. Each fit generates every message after initialization.}
-\label{fig:placement}
-\end{figure}
-
-\clearpage
-\subsection{What changes when we fit the collective trajectory?}
-\label{app:aggregate}
-
-\begin{table}[H]
-\centering\small
-\caption{\textbf{Initial trust accounts for most of the predictive improvement.}
-The first two errors are held-out root mean squared errors for individual ratings. The next two are mean absolute errors in the population's mean majority share, in percentage points, using those same parameters. The final two refit to majority curves on the training populations. We average absolute differences across held-out layouts and rounds after averaging model predictions over initial trust draws.}
-\label{tab:placement}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-&\multicolumn{2}{c}{Rating error}&\multicolumn{2}{c}{Majority error}&\multicolumn{2}{c}{Majority error after refit}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Free factors beyond $\lambda$ &Haiku&Luna&Haiku&Luna&Haiku&Luna\\
-\midrule
-Neither &6.128&1.672&40.63&26.96&41.13&26.89\\
-Shift $a$ &6.073&1.688&41.91&27.36&14.40&10.94\\
-Initial trust $m$ &3.970&1.453&3.69&24.10&1.52&9.73\\
-Both &3.897&1.448&3.48&21.26&1.76&7.59\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{How stable are the individual fits?}
-Estimated $(a,m,\lambda)$ are $(0.837,1.373,2.938)$ for Haiku and $(0.675,1.875,0.422)$ for Luna. Fitting the first 78 rounds of each population separately gives positive $m$ and $a$ in all ten cases. The estimated shifts span $0.67$--$0.92$ for Haiku and $0.34$--$0.83$ for Luna. Setting $\lambda=1$ changes the pooled training estimates of $a$ to $-0.22$ and $1.54$. Freezing trust and refitting gives held-out rating errors of $3.903$ and $1.450$, close to the unrestricted errors. A positive shared shift provides little evidence for a positive shift specifically in trust learning.
-
-\paragraph{Direct fits to majority curves.}
-We instead use all rounds of the three training layouts and minimize mean absolute trajectory error. We evaluate 15 shifts in $[-1,1.5]$, 17 trust means in $[0,4]$ and 23 gains in $[0.15,4]$. We use 12 prior draws per layout at each grid point, rescore the five best triples per restriction with 96 draws, then test with 256 draws. The selected two-factor triples are $(0.5,4,2)$ for Haiku and $(-1,1.5,0.45)$ for Luna. Both lie on grid boundaries. With a wider search, Haiku's fitted error at $m=6$ differs by less than $0.01$ percentage points between $a=-0.25$ and $a=0$. For Luna, extending the grid to $a=-2$ lowers training error further, to $1.75$ points, with $7.02$ points on the held-out populations. Boundary solutions warn against interpreting the fitted coordinates as precise measurements.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=.97\linewidth]{figures/profile}
-\caption{\textbf{Fitting the same populations at different scales.} At each $(a,m)$ the color shows the training trajectory error above the best grid value, in percentage points, after minimizing over $\lambda$. Red lines enclose regions within 0.5 points of that minimum where the contour can be drawn. This tolerance is descriptive. It does not quantify sampling uncertainty. The plotted markers use the respective fitted gains.}
-\label{fig:profile}
-\end{figure}
-
-\paragraph{Interpreting the difference.}
-The rating fit receives the actual message and the listener's current opinion. In an autonomous discussion, even small errors can change which side speaks next. In Luna, setting $a$ to zero at the rating fit's fixed $m,\lambda$ raises predicted final agreement from $70.1\%$ to $97.0\%$. Refitting $m,\lambda$ to individual ratings at $a=0$ instead gives $62.2\%$. The direction of this comparison therefore depends on which parameters are allowed to compensate.

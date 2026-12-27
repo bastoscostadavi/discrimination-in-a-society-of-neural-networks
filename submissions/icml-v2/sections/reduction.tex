@@ -1,9 +1,9 @@
-\section{How trust sustains a minority}
+\section{Survival of a dissenting minority}
 \label{sec:macro}
-The two camps in Figure~\ref{fig:order} suggest a solvable question. Once the axis of disagreement is fixed, which dissenters survive?
+With the division across issues fixed as in Figure~\ref{fig:order}, we can identify which dissenters survive.
 
 \paragraph{A common axis.}
-Let $v_p\in\{-1,1\}$ specify one camp's position on each of $P$ orthogonal issues. The other camp takes the opposite positions. We fix $v$ independently of the initial opinion weights and keep only the projection of the initial fields onto that axis,
+Let $\mathbf x_p$ represent issue $p$ on an agenda of $P$ orthogonal issues. Fix one camp's vote pattern $v=(v_1,\dots,v_P)$, with $v_p=\pm1$, independently of initial opinions. The opposite camp votes $-v$. Let $y_i$ be agent $i$'s position along this axis. With the initial Gaussian weights,
 \begin{equation}
  y_i(0)=\frac1P\sum_{p=1}^P v_p
  \frac{\mathbf w_i^\top\mathbf x_p}{\sqrt 2}
@@ -12,7 +12,7 @@ Let $v_p\in\{-1,1\}$ specify one camp's position on each of $P$ orthogonal issue
 \end{equation}
 Agent $i$ votes $v_p\,\operatorname{sign}(y_i)$ on issue $p$. This assumption fixes the pattern of disagreement while leaving camp membership and final sizes undetermined.
 
-Let trust adjust instantly, hold opinion susceptibility fixed and take a continuous mean drift over speakers. A listener trusts a speaker on side $s$ when $a_\mu+s y_i>0$ and distrusts it otherwise.
+We hold the opinion covariance fixed at the identity and average the drift over speakers in continuous time. For a speaker voting $s v$ with $s=\pm1$, trust adjusts instantly. The listener trusts the speaker if $a_\mu+s y_i>0$ and distrusts it if $a_\mu+s y_i<0$.
 
 \paragraph{Proposition.}
 For any finite $a_w$ and $a_\mu\geq0$, suppose one side has a strict initial majority. Almost surely the final minority consists exactly of those initial minority members with $|y_i(0)|>a_\mu$.
@@ -20,26 +20,29 @@ For any finite $a_w$ and $a_\mu\geq0$, suppose one side has a strict initial maj
 For $|y_i|>a_\mu$, messages from either side reinforce the listener's vote. For $|y_i|<a_\mu$, both sides are trusted. A member of the minority moves toward the majority at a rate bounded away from zero, and no member of the majority crosses in the opposite direction. The opinion shift $a_w$ changes the speed but preserves the eventual votes (proof and ties in Appendix~\ref{app:reduction}).
 
 \paragraph{A law for the surviving minority.}
-Let $L$ and $D$ denote the initial and final minority sizes. The signs and magnitudes in Eq.~\eqref{eq:projection} are independent. Conditional on a strict initial majority,
-\begin{align}
- D\mid L=k &\sim\mathrm{Binomial}(k,R),\quad k<N/2,
- \label{eq:minority}\\
- R&=\Pr(|y_i(0)|>a_\mu)=\operatorname{erfc}(a_\mu\sqrt P).
+Let $L$ and $D$ be the initial and final minority sizes. Define the complementary error function by $\operatorname{erfc}(z)=1-\operatorname{erf}(z)$. The probability $R$ that an initial minority member keeps its vote follows from Eq.~\eqref{eq:projection},
+\begin{equation}
+ R=\Pr(|y_i(0)|>a_\mu)=\operatorname{erfc}(a_\mu\sqrt P).
  \label{eq:survival}
-\end{align}
-Averaging over initial sizes and ties gives the finite-population probability of consensus in Eq.~\eqref{eq:mix}. Taking long time first and then increasing $N$, the majority share converges in probability to
+\end{equation}
+Initial signs and magnitudes are independent. Given a strict majority and $k$ initial dissenters,
+\begin{equation}
+ D\mid L=k \sim\mathrm{Binomial}(k,R),\quad k<N/2.
+ \label{eq:minority}
+\end{equation}
+Averaging over initial sizes and ties gives the finite-population probability of consensus in Eq.~\eqref{eq:mix}. Taking long time first and then increasing $N$, the majority share converges in probability to a limit $m_\infty$ given by
 \begin{equation}
  m_\infty=1-\tfrac12 R=\Phi(a_\mu\sqrt{2P}).
  \label{eq:majority-limit}
 \end{equation}
-For fixed $1/2<q<1$, the probability of meeting the criterion approaches a step at
+For fixed $1/2<q<1$, the consensus probability approaches a step at the critical shift $a_{\mu,q}(P)$,
 \begin{equation}
  \boxed{a_{\mu,q}(P)=\frac{\Phi^{-1}(q)}{\sqrt{2P}}.}
  \label{eq:threshold}
 \end{equation}
 The majority fraction itself varies smoothly. For $P>1$ every outcome lies on $B=(1-M)^2$. The $P^{-1/2}$ scaling comes from the width of the initial projection onto the common axis.
 
-\paragraph{Where the reduction fails.}
-In the full model at $m=0$, increasing $P$ from one to ten lowers the shift at which half the simulations reach consensus from $0.84$ to $0.20$. The finite-population law predicts $0.79$ and $0.25$. With five issues, assigning a separate trust history to each topic raises this midpoint from $0.28$ to $1.16$ (Appendix~\ref{app:sweep}).
+\paragraph{Limits of the reduction.}
+Let $a_{50}$ be the common shift at which half the simulations reach consensus. At $m=0$, increasing $P$ from one to ten lowers $a_{50}$ from $0.84$ to $0.20$. The finite-population law predicts $0.79$ and $0.25$. With five issues, assigning a separate trust history to each topic raises this midpoint from $0.28$ to $1.16$ (Appendix~\ref{app:sweep}).
 
 However, the full model can change its axis of disagreement. With $a_\mu=0.792$, raising $a_w$ from zero to $0.792$ leaves all 40 populations unanimous but reverses the winning side on 32 of 200 population--issue pairs. At $a_\mu=0.30$ the same change reduces consensus from 26 to 8 of 40 populations (Appendix~\ref{app:channels}). Even perfect prediction of $M$ and $B$ would miss a reversal of the winning side.

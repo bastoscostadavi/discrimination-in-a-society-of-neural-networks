@@ -1,8 +1,5 @@
-\section{Language-model populations}
+\subsection{Populations and schedules}
 \label{app:llm-populations}
-
-\subsection{Cohorts and schedule}
-
 We compare five Claude Haiku populations with five GPT-6 Luna populations
 discussing the same five claims. For each seed the two populations start
 from identical ratings and follow the same schedule for five cycles. Luna
@@ -135,7 +132,7 @@ instructions. The model comparison includes those differences.
 \label{fig:llm-populations}
 \end{figure}
 
-For each population at the end of each round we compute
+Let $\mathbf 1[\cdot]$ equal one when its argument is true and zero otherwise. For each population at the end of each round we compute
 \begin{equation}
  m_p=\frac{1}{N}\max\left\{\sum_i\mathbf 1[q_{ip}>50],
                                   \sum_i\mathbf 1[q_{ip}<50]\right\},
@@ -205,84 +202,3 @@ single seed, the wrapper changed, and the one-issue design gives five times
 as many updates per issue in expectation. Round 8 approximately matches
 the expected exposure to one issue in the five-issue first cycle. Neither
 comparison isolates a causal effect of agenda size.
-
-\subsection{Autonomous forecasts on the Haiku schedules}
-\label{app:matched}
-
-\paragraph{Initial conditions.}
-We replay both Haiku designs in the vector model of Section~\ref{sec:model}.
-For these comparisons we use orthogonal issue vectors so that an opinion
-update changes only the coordinate discussed. The initial covariance is
-the identity, each trust variance is one, and the initial projection is
-\[
- \mathbf w_i(0)^\top\mathbf x_p
-   =\sqrt{2}\,\Phi^{-1}\!\left(q_{ip}(0)/100\right).
-\]
-The factor $\sqrt{2}$ makes the initial normalized field equal to the
-probit of the rating. Orthogonality keeps the covariance diagonal in the
-issue basis. We evolve the opinion and trust means and uncertainties with
-the vector model's update sizes. Only the initial opinions and schedules
-come from the populations. The simulated agents generate all later statements
-from their own votes and update synchronously.
-
-For symmetric trust we draw independent initial distrust means uniformly
-on $[-1,1]$ in first-contact order, with seed $[20261221,s]$. We reuse
-the same draws across interventions within each design. The pilot has
-1,000 draws per layout and the five-issue experiment has 200. These
-draws describe variation in trust conditional on each of five starts.
-For the common prior, the 36-probe fit supplies normalized distrust
-$h_0=-1.24663$, corresponding to initial reliability
-$\Phi(-h_0)=89.37\%$. Every pair starts at $\mu_{j|i}=\sqrt{2}h_0$.
-We hold this value fixed when comparing $a=0$ with $\hat a=0.79196$.
-This transfer is a sensitivity analysis. The populations supplied no
-initial trust ratings.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Matched vector forecasts with shared trust. The share columns
-give mean majority in percent. Consensus counts refer to the endpoint.
-MAE measures trajectory error in percentage points. Winners count
-correctly predicted issue majorities at the endpoint for the deterministic
-forecasts. All quantities use five starting layouts.}
-\label{tab:matched-vector}
-\begin{tabular}{@{}rlrrrrrr@{}}
-\toprule
-$P$ & Prior & $a$ & Round 39 & Endpoint & Consensus & MAE & Winners \\
-\midrule
-1 & Symmetric & 0.792 & 54.84 & 54.84 & 0/5,000 & 38.08 & --- \\
-1 & Common & 0.792 & 98.00 & 98.00 & 5/5 & 11.87 & 3/5 \\
-1 & Common & 0 & 100.00 & 100.00 & 5/5 & 3.82 & 3/5 \\
-\midrule
-5 & Symmetric & 0.792 & 56.72 & 75.08 & 0/1,000 & 34.80 & --- \\
-5 & Common & 0.792 & 68.40 & 99.20 & 4/5 & 10.63 & 17/25 \\
-5 & Common & 0 & 80.80 & 100.00 & 5/5 & 5.40 & 18/25 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Scoring.}
-At each round we compute the absolute difference between simulated and
-observed $\bar m$ for the same layout. We average over rounds 1 through
-39 or 195, then over draws and layouts with equal weights. For the
-directional score a tie counts as a miss. Table~\ref{tab:matched-vector}
-and Figure~\ref{fig:matched} show that the common prior brings agreement
-closer to the Haiku trajectories. With that prior, setting the shift to
-zero reduces trajectory error in both designs. Even a forecast that
-achieves unanimity can favor the wrong side.
-
-\paragraph{Where trust histories matter.}
-We also assigned every pair a common initial reliability $r$ from
-$50\%$ to $95\%$ in five-point increments, setting
-$\mu_{j|i}=-\sqrt{2}\Phi^{-1}(r)$. We compared shared trust, separate
-copies of each pair's initial assessment updated only on their respective
-issues, and assessments held fixed. All three give identical first-cycle
-votes for a fixed opinion shift.
-
-We selected $r=60\%$ after examining this grid because the forecasts
-diverge there. At round 195 with both shifts at $0.792$, shared,
-issue-specific and fixed trust give mean majorities of $98.4\%,85.8\%$
-and $83.9\%$, respectively. The consensus counts are $4/5,0/5,0/5$.
-With shared trust, shifting only the trust updates gives $4/5$, shifting
-only opinions gives $0/5$, and zero shifts give $0/5$. These are
-model interventions. Whether a prompt induces such a prior in a new
-population would require an independent check.

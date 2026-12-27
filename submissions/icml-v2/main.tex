@@ -41,7 +41,7 @@ Can we predict from individual responses whether a population of large language 
 In our experiments, populations exposed to the same arguments sometimes reach consensus on opposite sides of an issue.
 We study this behavior in a Bayesian model of opinion and trust that yields polarization under symmetric initial conditions.
 We introduce \emph{agreeableness}, a shift in perceived agreement that lets a speaker earn trust despite disagreement.
-We fit agreeableness, initial trust and an update rate to individual opinion changes. Both Claude Haiku and GPT-6 Luna fall in the consensus region of the phase diagram at a common update rate. At their fitted rates, autonomous simulations predict consensus in both held-out Haiku populations and continued dissent in both Luna populations over the observed discussions. Two order parameters reveal what the binary prediction misses. Luna's dissent shows little evidence of opposing camps, and its vote alignment reaches $0.75$ on a unit scale, compared with $0.24$ predicted.
+We fit agreeableness, initial trust and an update rate to individual opinion changes. The first two estimates place both Claude Haiku and GPT-6 Luna in the consensus region of the model's phase diagram. We therefore predict that both populations will move toward consensus. All four held-out populations do. Mean majority share across issues grows from $55.5\%$ to $100\%$ for Haiku and $88.8\%$ for Luna, with little evidence of opposing camps. Simulations using each LLM's fitted rate underestimate how quickly Haiku converges and how far Luna moves.
 \end{abstract}
 \input{sections/introduction}
 \input{sections/populations}
@@ -59,14 +59,21 @@ We fit agreeableness, initial trust and an update rate to individual opinion cha
 \clearpage
 \appendix
 \onecolumn
-\input{appendices/first_contact}
-\input{appendices/reduction}
-\FloatBarrier
+\section{LLM experiments and speaker history}
+\label{app:experiments}
 \input{appendices/populations}
-\FloatBarrier
 \input{appendices/responses}
 \FloatBarrier
-\input{appendices/theory}
-\input{appendices/placement}
+
+\section{Measurement, estimation and prediction}
+\label{app:estimation}
 \input{appendices/order}
+\input{appendices/placement}
+\FloatBarrier
+
+\section{Bayesian dynamics and minority survival}
+\label{app:dynamics}
+\input{appendices/theory}
+\input{appendices/first_contact}
+\input{appendices/reduction}
 \end{document}

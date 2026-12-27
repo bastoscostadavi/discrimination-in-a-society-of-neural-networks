@@ -1,8 +1,10 @@
-\section{What can we infer about trust?}
+\section{Evidence for trust learning}
 \label{sec:discussion}
 
 \label{sec:scalar-probes}
-The individual fits assign every stranger positive trust, and a positive $a$ modestly improves response prediction. Can we attribute this improvement to agents learning whom to trust? Freezing trust and refitting the other parameters gives held-out rating errors of $3.903$ and $1.450$ points for Haiku and Luna, close to $3.897$ and $1.448$ with evolving trust.
+Most of the gain in predicting individual replies comes from initial trust. With only the update rate free, the root mean squared errors on held-out ratings are $6.128$ points for Haiku and $1.672$ for Luna. Allowing initial trust to vary lowers these to $3.970$ and $1.453$. Adding agreeableness brings them to $3.897$ and $1.448$ (Table~\ref{tab:placement}).
+
+Freezing trust and refitting the other parameters gives nearly the same errors, $3.903$ and $1.450$. The positive shift helps locate both populations on the phase diagram, but the rating errors alone give little evidence that agents learn whom to trust.
 
 There are few opportunities to identify learning in Haiku. Only 107 of 1,984 opposing messages come from returning speakers, and 80 occur in one population. Permuting histories among comparable second encounters on new issues barely changes prediction error (Appendix~\ref{app:history}). The first cycle already removes most dissent, limiting the evidence for a speaker-specific effect.
 
@@ -10,10 +12,10 @@ There are few opportunities to identify learning in Haiku. Only 107 of 1,984 opp
 Hold a listener's opinions and two messages fixed. Attribute the second message, on a new topic, either to the first speaker or to a stranger. The trust shift predicts that the returning speaker can gain influence even after mild disagreement. Appendix~\ref{app:paired} derives the contrast using a scalar fit to 36 isolated Haiku exchanges. We have no paired continuations to test it.
 
 \paragraph{Scope and safety.}
-Fixed arguments, shared model priors and the convention for undecided speakers can favor one answer. Without ground truth, loss of dissent tells us little about accuracy. A safety evaluation could preserve each agent's initial private judgment and measure how often discussion corrects a mistaken majority or silences a correct minority. Group cues also matter (Appendix~\ref{app:groups}).
+Fixed arguments, shared model priors and the convention for undecided speakers can favor one answer. Without ground truth, loss of dissent tells us little about accuracy. A safety evaluation could preserve each agent's initial private judgment and measure how often discussion corrects a mistaken majority or silences a correct minority.
 
 \section{Conclusion}
 
-A listener can become less likely to agree with the next speaker even as the population becomes more likely to reach consensus. Conversely, two societies can agree by identical margins and differ sharply in polarization. These distinctions motivate fitting individual responses and evaluating the resulting population with separate measures of alignment and camp structure.
+Individual responses place both Haiku and Luna in the consensus region of the Bayesian model. Both move toward consensus in held-out discussions, as predicted. Vote alignment shows how far each population moves. Camp structure shows that Luna's residual dissent has little in common with the opposing camps of the symmetric model.
 
-Initial trust and agreeableness place both LLMs on the consensus side of the reference model. At their fitted rates we predict which populations retain dissent, yet miss much of Luna's alignment. For a team assembled to check a decision, that gap matters. A surviving dissenting vote gives little assurance that the team has preserved independent judgment.
+Predicting the direction of change is easier than predicting its pace. The model misses Haiku's rapid convergence and understates Luna's final agreement. For a team assembled to check a decision, the survival of a dissenting vote gives little assurance that the team has preserved independent judgment.

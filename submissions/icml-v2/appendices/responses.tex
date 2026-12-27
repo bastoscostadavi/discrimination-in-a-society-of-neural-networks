@@ -1,14 +1,12 @@
-\section{Fitting and evaluating individual responses}
+\subsection{Scalar fits to isolated Haiku responses}
 \label{app:responses}
 
-A positive shared shift can improve predictions through the opinion update alone. To test the contribution of learned trust, we also fit a scalar rule on 36 isolated Haiku exchanges, 12 with a stranger and 24 with a short speaker history. Constant gains replace the evolving uncertainty factors,
+A positive shared shift can improve predictions through the opinion update alone. To test the contribution of learned trust, we also fit a scalar rule on 36 isolated Haiku exchanges, 12 with a stranger and 24 with a short speaker history. As in Section~\ref{sec:forecast}, $z$ is the normal quantile of the listener's prior support for the speaker's side. Let $k$ be the listener's distrust field for this speaker, initially $h_0$. We replace the evolving uncertainty factors with constant gains $\alpha_w$ and $\alpha_\mu$ for opinion and distrust. The predicted next rating $\widehat u'$ and updated field $k'$ are
 \begin{align}
  \widehat u'&=100\,\Phi(z+\alpha_w\Fw(z+a_w,k)),\label{eq:observation}\\
  k'&=k+\alpha_\mu\Fmu(z+a_\mu,k).\label{eq:latent-trust}
 \end{align}
-With equal shifts we estimate $\hat a=0.792$, $\alpha_w=1.08$, initial distrust field $k=h_0=-1.25$ and $\alpha_\mu=8$, the upper bound. This is the reference shift used in Section~\ref{sec:macro}.
-
-
+For this scalar rule with equal shifts we estimate $a_w=a_\mu=0.792$, $\alpha_w=1.08$, initial distrust field $k=h_0=-1.25$ and $\alpha_\mu=8$, the upper bound. This is the reference shift used in Section~\ref{sec:macro}.
 
 \paragraph{The 36 isolated exchanges.}
 We gave Haiku a constructed state in a ten-agent discussion with no group labels.
@@ -22,7 +20,7 @@ message side varied across prompts. These 36 responses also appear in an earlier
 conditions. That analysis shares observations with this one. We use only the
 36 responses here, including when fitting the baselines.
 
-\paragraph{What the fit measures.}
+\paragraph{Estimation of the scalar rule.}
 In 13 of the 16 probes with assigned ratings below 50, the listener moved
 toward the speaker. Interpreting those ratings as positive distrust would
 give the opposite direction for every $a_w$ and positive opinion gain.
@@ -39,12 +37,12 @@ The objective was the sum of squared errors on the 36 revised ratings in
 points out of 100. For every nonlinear fit we took the best converged
 solution among 30 starts, with $a_w,a_\mu\in[-4,4]$,
 $\alpha_w,\alpha_\mu\in[0,8]$ and $h_0\in[-3,3]$.
-The proportional rule $u'=u+\lambda(100-u)$ gave $\lambda=0.330$ by
+A baseline moves a fraction $\beta$ of the remaining distance, $\widehat u'=u+\beta(100-u)$. We estimated $\beta=0.330$ by
 least squares on the same probes.
 
 \begin{table}[htbp]
 \centering\small
-\caption{\textbf{Scalar fits on isolated exchanges.} RMSE measures training
+\caption{\textbf{Scalar fits on isolated exchanges.} Root mean squared error (RMSE) measures training
 error in rating points. The frozen row sets $\alpha_\mu=0$ after fitting the
 shared rule. The two fixed-trust rows impose this constraint during fitting.
 A dash denotes an inactive shift. The last three rows let trust evolve.}
@@ -108,7 +106,7 @@ Seed & Opposed & Keep view & Zero shift & Shared & Frozen & Fixed, refitted \\
 \end{table}
 
 \paragraph{Freezing each fit at its own starting value.}
-We repeated the intervention in Table~\ref{tab:prediction} on all five
+We repeated the frozen-trust comparison in Table~\ref{tab:prediction} on all five
 adaptive rules. In each case we set only $\alpha_\mu$ to zero after fitting.
 The pooled error on returns falls for every rule, although the difference
 is only $0.002$ points for the zero-shift rule (Table~\ref{tab:frozen}).
@@ -171,7 +169,7 @@ Separate shifts & 4.60 & $89.8\%$ & 4.93 & $4/5$ & $18/25$ \\
 \end{table}
 
 \FloatBarrier
-\section{Do earlier messages predict influence on another issue?}
+\subsection{Speaker influence across issues}
 \label{app:history}
 
 Of $7{,}800$ directed pairs, $6{,}269$ discussed different issues in their
@@ -185,15 +183,14 @@ keeps the observed second message and $u_2$.
 \paragraph{Matching histories.}
 We grouped encounters by population, second issue, second message side and
 $u_2$ in ten-point intervals $[0,10),\ldots,[90,100]$. We also matched
-$u_2$ exactly. Write $C_i$ for the set containing observation $i$,
-$y_i$ for the revised support and $f(u_{2i},k_j)$ for the prediction from
+$u_2$ exactly. For observation $i$ let $\mathcal J_i$ be its matched set. Write $u_{2i}$ and $u'_{2i}$ for its second-encounter support before and after the message. Let $k_j$ be the field from history $j$. Write $f(u_{2i},k_j)$ for the prediction from
 Eq.~\eqref{eq:observation} with the field of observation $j$. Under a
-uniform permutation within each set, every $j\in C_i$ supplies $i$'s field
-with probability $1/|C_i|$. For a sample $S$ we report the square root of
+uniform permutation within each set, every $j\in\mathcal J_i$ supplies $i$'s field
+with probability $1/|\mathcal J_i|$. For a sample $S$ we report the square root of
 the expected mean squared error,
 \[
- \left[\frac{1}{|S|}\sum_{i\in S}\frac{1}{|C_i|}
-       \sum_{j\in C_i}\big(f(u_{2i},k_j)-y_i\big)^2\right]^{1/2}.
+ \left[\frac{1}{|S|}\sum_{i\in S}\frac{1}{|\mathcal J_i|}
+       \sum_{j\in\mathcal J_i}\big(f(u_{2i},k_j)-u'_{2i}\big)^2\right]^{1/2}.
 \]
 This exact average includes self-assignments. Removing self-assignments
 where possible changes the overall binned score from $4.560$ to $4.562$.

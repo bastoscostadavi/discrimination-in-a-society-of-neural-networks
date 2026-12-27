@@ -1,17 +1,19 @@
 \section{The phase diagram}
 \label{sec:vector}
 
-What happens when agents can act on what they have learned about one another? We set $a_w=a_\mu=a$ and vary $a$ and $m$ independently. Each of 40 agents discusses five random unit directions in 30 dimensions. At each step we choose a listener, a different speaker and an issue uniformly at random. Only the listener updates. Time $t$ counts exchanges per ordered pair on average.
+We set $a_w=a_\mu=a$ and vary $a$ and $m$ independently, using 40 agents and five random issue directions in 30 dimensions. At each step we draw a listener, a different speaker and an issue uniformly. Only the listener updates. Time $t$ counts exchanges per ordered pair on average.
 
-\paragraph{Opinion and trust order parameters.}
-Each directed link has a signed reliability
-$\eta_{J|I}=1-2\Phi(h_{\mu,J|I})$ in $[-1,1]$. For opinion vectors with pairwise cosine $\rho_{IJ}$, we define mean opinion overlap $C_w=\langle\rho_{IJ}\rangle$ and two measures of trust,
+\paragraph{Opinion overlap.}
+Write $\langle\cdot\rangle$ for an average over distinct ordered pairs of agents. Let $\rho_{IJ}$ be the cosine between $\mathbf w_I$ and $\mathbf w_J$. Mean opinion overlap $C_w=\langle\rho_{IJ}\rangle$ measures how similarly agents weigh issues. Two people can vote alike on all five issues yet have different weights in directions the votes never test.
+
+\paragraph{Trust and opinion similarity.}
+For listener $I$ and speaker $J$, the distrust field $h_{\mu,J|I}=\mu_{J|I}/\sqrt{1+V_{J|I}}$ gives signed trust $\eta_{J|I}=1-2\Phi(h_{\mu,J|I})$. It ranges from $-1$ for complete distrust to $+1$ for complete trust. We measure mean trust $T_\mu$ and its alignment with opinion similarity $R_{w,\mu}$ by
 \begin{equation}
  T_\mu=\langle\eta_{J|I}\rangle,\qquad
- R_{w,\mu}=\langle\rho_{IJ}\eta_{J|I}\rangle,
+ R_{w,\mu}=\langle\rho_{IJ}\eta_{J|I}\rangle.
  \label{eq:trust-order}
 \end{equation}
-averaging over distinct ordered pairs. $T_\mu$ measures generalized trust. $R_{w,\mu}$ measures whether trust follows opinion similarity. In two balanced camps, trust within camps cancels distrust between them in $T_\mu$. Both kinds of link contribute positively to $R_{w,\mu}$. Thus $T_\mu$ near zero can coexist with strong social order.
+In two balanced camps, trust within camps nearly cancels distrust across camps in $T_\mu$. Both contribute positively to $R_{w,\mu}$ because agents trust those who think alike and distrust those who think differently.
 
 In the ideal case, each agent votes a common pattern or its opposite. Write $c_i=\pm1$ for camp membership. If trust is saturated within camps and distrust saturated across them, $\eta_{j|i}=c_ic_j$. Since $M=(\sum_i c_i/N)^2$,
 \begin{equation}
@@ -19,14 +21,14 @@ In the ideal case, each agent votes a common pattern or its opposite. Write $c_i
        =\frac{NM-1}{N-1}.
  \label{eq:bridge}
 \end{equation}
-This connects latent trust to an observable vote statistic under explicit assumptions. Across the grid the median absolute deviation of cell means from Eq.~\eqref{eq:bridge} falls from $0.113$ at $t=10$ to $0.0055$ at $t=500$. It can still reach $0.234$ (Appendix~\ref{app:order}).
+This connects latent trust to an observable vote statistic under explicit assumptions. Over the 651 settings in Figure~\ref{fig:phase}, the median absolute deviation of cell means from Eq.~\eqref{eq:bridge} falls from $0.113$ at $t=10$ to $0.0055$ at $t=500$. It can still reach $0.234$ (Appendix~\ref{app:parameters}).
 
 \paragraph{Reading the map.}
-Figure~\ref{fig:phase} shows $C_w$ at $t=500$ for 651 settings, each averaging the same 12 seeds. At the symmetric origin, $C_w=0.011$ and $T_\mu=0.018$. Despite these small averages, $R_{w,\mu}=0.577$ and the votes show strong polarization ($M=0.043$, $B=0.919$). The opposing camps in I illustrate this cancellation. At II, $(a,m)=(0.4,0.6)$, all 12 populations are unanimous. Even here $C_w=0.550$ because agents can agree on all five issues while differing in other directions.
+Each cell shows $C_w$ at $t=500$ for the same 12 seeds. At $(a,m)=(0,0)$, $C_w=0.011$ and $T_\mu=0.018$. Despite these small averages, $R_{w,\mu}=0.577$ and the votes show strong polarization ($M=0.043$, $B=0.919$). The opposing camps in I illustrate this cancellation. At II, $(a,m)=(0.4,0.6)$, all 12 populations are unanimous. Yet $C_w=0.550$.
 
 We use the term phase for these finite-population regimes. Intermediate colors can reflect unequal camps or variation across populations. Figure~\ref{fig:order} checks the votes behind the map. Across all 475 cells with $C_w>0.4$, mean $M$ exceeds $0.85$.
 
-\paragraph{How the two factors interact.}
+\paragraph{Interaction of initial trust and agreeableness.}
 After inspecting an initial sweep we ran 100 fresh matched simulations at each of four points. Starting at $(0,0)$, no population reaches the $90\%$ criterion at $t=500$. Raising $m$ alone to $0.2$ gives three such populations and raising $a$ alone to $0.2$ gives six. Raising both gives 79, an excess of 70 percentage points over the sum of the separate increases (paired bootstrap 95\% interval, 60--79).
 
 Of these 79 populations, 25 reach unanimity and 54 retain a small camp voting against the majority on every issue. Thus a large effect on the threshold decision can coexist with a persistent division.
