@@ -23,3 +23,16 @@ python3 -B check.py
 ```
 
 The sweep writes `phase.csv`, and the plot script writes `phase.png` and `phase.pdf`. The seed range and axes are fixed in `sweep.py`. The kernel source remains in `../../channels/channels.cpp` and is compiled into a temporary directory for each run.
+
+## Independent seed check for the joint effect
+
+The 414-cell sweep suggested a pronounced joint effect near 0.2. After inspecting it, we chose the four combinations below and ran another 100 seeds, each held fixed across all four conditions. The same schedule, random initial opinions and directed prior draws are reused within a seed. At 500 exchanges per link on average, the risk difference for increasing both factors exceeds the sum of the single-factor differences by 70 percentage points. A paired bootstrap over 100 whole seeds gives a 95% interval of 60 to 79 points. The contrast is on the thresholded outcome. It does not imply that the two increments multiply or that there is a comparable interaction in language models.
+
+| Initial trust | Shift | Consensus at 10 | Consensus at 500 | Unanimous at 500 |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 |
+| 0.2 | 0 | 0 | 3 | 0 |
+| 0 | 0.2 | 0 | 6 | 0 |
+| 0.2 | 0.2 | 29 | 79 | 25 |
+
+Of the 79 joint-condition consensus outcomes, 54 retain a small minority with the opposite vote on every issue. The numerical definition of consensus is important here. See [replicate.csv](replicate.csv). Reproduce with `python3 -B replicate.py`.

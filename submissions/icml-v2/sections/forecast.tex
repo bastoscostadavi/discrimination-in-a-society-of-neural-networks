@@ -1,7 +1,7 @@
 \section{What can individual responses predict?}
 \label{sec:forecast}
 
-Do LLM populations converge because listeners learn to trust speakers they initially oppose? We first evaluate individual opinion changes. We then let the models generate entire discussions from the same starting states and schedules as Haiku. All comparisons are retrospective. We fit the parameters on isolated exchanges.
+Do LLM populations converge because listeners learn to trust speakers they initially oppose? We first evaluate individual opinion changes. We then let the models generate entire discussions from the same starting states and schedules as Haiku. All comparisons are retrospective. We start with isolated exchanges, then fit population responses directly.
 
 \subsection{From an opinion report to a predicted update}
 
@@ -48,10 +48,9 @@ We isolate 6,269 second encounters that concern a different issue from the first
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/matched}
-\caption{\textbf{The speed of consensus depends on how agents treat strangers.}
-Observed Haiku trajectories and autonomous vector simulations use identical starting ratings and schedules within each panel. The fitted prior sets the initial reliability of every speaker to $89.4\%$. The symmetric curves average 1,000 draws per schedule in (a) and 200 in (b). Panels differ in wrapper and topic assignment. Each contains five populations.}
-\label{fig:matched}
+\includegraphics[width=\linewidth]{figures/overview}
+\caption{\textbf{Two routes to consensus.} (a) Color shows consensus frequency at $t=500$ in 20 Bayesian populations per cell. The line interpolates 50\%. Labels give results on 100 fresh seeds at four selected points. (b,c) We fit the mean majority curves on three populations per LLM and forecast two held-out populations. Each restriction refits the response gain. The two-factor fit gives a positive shift for Haiku and a negative one for Luna.}
+\label{fig:routes}
 \end{figure*}
 
 We now withhold all intermediate Haiku responses. The models see only starting ratings, who speaks to whom and on which issue. Each generates both the votes and the subsequent messages. This is a harder test than supplying the actual message at every step.
@@ -64,4 +63,9 @@ The symmetric vector simulations in Section~\ref{sec:vector} draw new initial op
 
 With symmetric initial trust and both shifts at $\hat a$, none of 1,000 five-issue simulations reaches consensus by round 195 (Figure~\ref{fig:matched}). With every speaker starting at the fitted $h_0$, four of five reach it. Keeping this initialization and allowing trust to evolve, we set both shifts to zero. All five populations then reach consensus. Mean absolute error in $\bar m$ over the five trajectories and all 195 rounds falls from 10.63 to 5.40 percentage points. The fitted and zero shifts predict 17 and 18 of the 25 winning sides, respectively.
 
-The one-issue pilot provides a particularly direct comparison because no speaker returns. With symmetric initial trust and the fitted shift, none of 5,000 simulations reaches consensus by round 39. With the fitted initial trust, all five reach it at either shift. Both forecast the winning side in three of five. A high initial willingness to follow strangers can account for the endpoint while leaving substantial uncertainty about the path.
+\paragraph{Locating the LLM populations.}
+In the full model we translate the uniform prior so that initial trust $m=-\mathbb E[\mu(0)]$ can vary. The two factors reinforce each other near the transition (Figure~\ref{fig:routes}a). In 100 fresh simulations, raising $m$ from zero to $0.2$ alone gives consensus in three populations. Raising $a$ to $0.2$ alone gives six. Raising both gives 79, of which 25 are unanimous. Where do the LLMs lie in this plane?
+
+We fit the first 78 rounds of three populations per LLM. A gain $\lambda$ scales both mean updates. The fitted $(a,m,\lambda)$ are $(0.84,1.37,2.94)$ for Haiku and $(0.67,1.87,0.42)$ for Luna. On two held-out populations each, adding $a$ to a refitted trust-only model reduces rating error from $3.97$ to $3.90$ and from $1.453$ to $1.448$ points, respectively. Both estimates of $a$ are positive, but fixing $\lambda=1$ reverses the sign for Haiku.
+
+The limited gains in rating accuracy do not carry over uniformly to the collective predictions. The Luna fit predicts only $70.1\%$ mean agreement at round 390, versus $88.8\%$ observed. Fitting the majority curves directly favors a negative shift for Luna (Figure~\ref{fig:routes}c). For Haiku, a refit using initial trust alone predicts the held-out curves within $1.52$ percentage points on average, compared with $1.76$ using both factors (Appendix~\ref{app:placement}).

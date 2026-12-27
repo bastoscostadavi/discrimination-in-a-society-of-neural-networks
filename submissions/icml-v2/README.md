@@ -6,6 +6,8 @@ The eight-page main text asks when an opinion changes because the speaker is alr
 
 The revision separates the two agreement shifts in the equations, proves which shift determines limiting votes in the reduction and tests both shifts in the full vector dynamics. It distinguishes the speed of consensus from the identity of the winning side. It also adds controls that freeze or permute trust, compares autonomous forecasts using the observed starting states and schedules, and moves the group-label results to Appendix I.
 
+The population fits use the unprompted Haiku and Luna archives. Figure 5 shows how initial trust and perceived agreement reinforce each other in a separate 100-seed simulation and compares forecasts for the two LLMs. Appendix J checks whether the same parameters explain both individual ratings and population trajectories.
+
 ## Evidence and scope
 
 | Manuscript | Sources |
@@ -13,6 +15,7 @@ The revision separates the two agreement shifts in the equations, proves which s
 | Sections 2 and 6, Appendices D and E | [Matched schedules and one-issue pilot](../../experiments/icml-v2/populations/), [individual responses](../../experiments/icml-v2/responses/) and [original archive](../icml/analysis/) |
 | Sections 3–5, Appendices A–C | [Split-shift proof, integrations and vector grid](../../experiments/icml-v2/channels/) and [original crossover and transfer simulations](../icml/analysis/onset/) |
 | Sections 6–7, Appendix F | [History permutations](../../experiments/icml-v2/history/) and [paired test design](../../experiments/icml-v2/cross-topic/PLAN.md) |
+| Figure 5 and Appendix J | [Population fits, phase diagram and replication](../../experiments/icml-v2/rate/) |
 | Appendices G–I | Bayesian update, symmetry proofs and the group experiment retained from the [previous paper](../icml/) |
 
 The cross-topic predictions are prospective. The pilot has 193 first responses and no paired continuations. A live study would require 47 additional first responses and 480 continuations. Its instructions are [kept separately](../../experiments/icml-v2/cross-topic/README.md) from the offline analyses. The paper makes no estimate of a paired speaker effect.

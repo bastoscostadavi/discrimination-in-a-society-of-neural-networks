@@ -48,7 +48,7 @@ def main():
         a,m,r=[float(row[k]) for k in ("a","mean_trust","rate")]
         x,y,z=grid("matched",name,"consensus")
         ax=axes[0,i]
-        im=ax.pcolormesh(x,y,z,cmap=cmap,vmin=0,vmax=1,shading="nearest")
+        im=ax.pcolormesh(x,y,z,cmap=cmap,vmin=0,vmax=1,shading="nearest",rasterized=True)
         ax.contour(x,y,z,levels=[.5],colors=[INK],linewidths=.9)
         ax.scatter(m,a,s=95,c=RED,ec="white",lw=1.6,zorder=4)
         ax.set(xlabel="Mean initial trust  $m$",ylabel="Shared shift  $a$",
@@ -80,7 +80,7 @@ def main():
     fig.subplots_adjust(left=.075,right=.99,bottom=.26,top=.9,wspace=.23)
     for ax,name in zip(axes,("haiku","luna")):
         x,y,z=grid("profile",name,"mae_pp")
-        im=ax.pcolormesh(x,y,z-z.min(),shading="nearest",cmap="cividis_r",vmin=0,vmax=10)
+        im=ax.pcolormesh(x,y,z-z.min(),shading="nearest",cmap="cividis_r",vmin=0,vmax=10,rasterized=True)
         ax.contour(x,y,z-z.min(),levels=[.5],colors=["#91272d"],linewidths=1.4)
         for file,marker,color,label in [("fit","o",RED,"Fit to ratings"),
                                         ("aggregate","D",INK,"Fit to majorities")]:

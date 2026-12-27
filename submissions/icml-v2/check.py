@@ -97,6 +97,19 @@ def check_tables():
     assert len(rows("cross-topic/pilot.csv")) == 193
     delta = [float(r["difference"]) for r in rows("cross-topic/predictions.csv", model="shared")]
     assert ",".join(f"{v:+.2f}" for v in delta) in compact
+    for model in ("original","shift","trust","both"):
+        def pair(name,key,prec,**extra):
+            return [f"{float(row('rate/'+name+'.csv',model=llm,rule=model,**extra)[key]):.{prec}f}"
+                    for llm in ("haiku","luna")]
+        table_values(pair("test","rmse",3,layout="pooled",sample="all")
+                     +pair("rollouts","trajectory_mae_pp",2,layout="pooled")
+                     +pair("aggregate","test_mae_pp",2))
+    for name in ("placement","overview","profile"):
+        assert (HERE/"figures"/(name+".pdf")).read_bytes()==(EXP/"rate"/(name+".pdf")).read_bytes()
+    for m,a,expected in [(0.,0.,0),(.2,0.,3),(0.,.2,6),(.2,.2,79)]:
+        group=rows("rate/phase/replicate.csv",mean_trust=m,a=a,time=500)
+        assert len({r["seed"] for r in group})==100
+        assert sum(int(r["consensus"]) for r in group)==expected
     print("Selected manuscript tables, contrasts, pilot counts and figure copies verified.")
 
 

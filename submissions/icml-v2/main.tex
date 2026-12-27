@@ -35,7 +35,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A listener can change its mind after hearing a stranger, or learn to trust someone who persuades it later. Can we distinguish these routes to consensus from individual exchanges? We separate how perceived agreement affects opinion and trust updates in a Bayesian model. In a solvable reduction, only the trust shift determines which dissenters eventually switch sides. The shift needed for a fixed majority falls as the inverse square root of the number of issues. In the full model both shifts matter. Changing the opinion shift can even reverse the winning side while preserving unanimity. We test the mechanism in populations of large language model agents. Four of five Claude Haiku populations reached consensus on five issues before any speaker returned. A shift fitted to 36 isolated exchanges improved individual forecasts over a zero-shift fit. Freezing trust reduced error on repeat encounters from 4.14 to 3.74 rating points. On matched schedules, a model with high initial trust and zero shift predicted the speed of convergence more accurately. These results separate evidence for persuasion by strangers from evidence for learning whom to trust.
+In a Bayesian model of social learning, agents with symmetric beliefs about strangers polarize into opposing camps. In contrast, four of five Claude Haiku populations reached consensus on five issues before any speaker returned. GPT-6 Luna populations converged more slowly and retained dissent. We use the contrast to investigate two routes to agreement. Listeners can trust strangers from the outset, or perceive arguments as closer to their views than they are. Across 100 matched model populations, modest increases in each factor alone give consensus in three and six populations, respectively. Together they give at least 90\% agreement on every issue in 79 populations, with unanimity in 25. We fit both factors to individual opinion updates, allowing the response rate to vary by language model. Both fits favor positive initial trust and a positive agreement shift. Initial trust explains most of the improvement in predicting held-out responses. Fitting the collective trajectories directly leaves the shift poorly constrained for Haiku and favors a negative shift for Luna. These results show why consensus alone provides limited evidence about how agents learn whom to trust.
 \end{abstract}
 \input{sections/introduction}
 \input{sections/populations}
@@ -47,6 +47,7 @@ A listener can change its mind after hearing a stranger, or learn to trust someo
 \input{sections/discussion}
 \input{sections/statements}
 
+\clearpage
 \bibliographystyle{icml2027}
 \bibliography{references}
 \clearpage
@@ -60,4 +61,5 @@ A listener can change its mind after hearing a stranger, or learn to trust someo
 \input{appendices/responses}
 \FloatBarrier
 \input{appendices/theory}
+\input{appendices/placement}
 \end{document}

@@ -4,6 +4,7 @@ These experiments accompany the [ICML v2 manuscript](../../submissions/icml-v2/m
 
 | Question | Analysis and outputs | Main observation |
 |---|---|---|
+| Where do unprompted LLM populations lie in the phase diagram? | [Rate, initial trust and perceived agreement](rate/) | Initial trust explains most of the improvement. Both rating fits give positive agreement shifts. Direct trajectory fits leave Haiku’s shift uncertain and favor a negative shift for Luna. |
 | Which shift changes the outcome? | [Separate opinion and trust shifts](channels/) | In the reduction only the trust shift changes limiting votes. In 40 matched vector simulations at the fitted trust shift, changing the opinion shift reversed 32 of 200 winners even though both conditions ended in unanimity. |
 | Does updating trust help predict the next rating? | [Scalar fits, ablations and autonomous forecasts](responses/) | Freezing the fitted trust reduced repeat-encounter RMSE from 4.14 to 3.74 points across 31,200 messages. Keeping the prior rating scored 3.65. |
 | Does the identity of the first speaker matter to the forecast? | [Conditional history permutation](history/) | For 6,269 second encounters on a new issue, actual and permuted histories gave nearly identical errors. Only 63 messages met opposition. |
