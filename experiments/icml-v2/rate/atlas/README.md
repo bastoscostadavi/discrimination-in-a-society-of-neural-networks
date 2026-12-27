@@ -2,6 +2,8 @@
 
 These are the sources for Figures 1–3 in the [ICML v2 manuscript](../../../../submissions/icml-v2/). All computations use the archived discussions and local Bayesian simulations. There are no model API calls.
 
+![Mean opinion overlap on the initial distrust and agreeableness plane, with opinion and trust directions for the two phases](phase_vectors.png)
+
 ## Reproduction
 
 Use Python 3.11 or later, NumPy, SciPy, Matplotlib and a C++17 compiler. Run in this folder, with the parent rate fits and anonymized rating archives present.
@@ -12,6 +14,8 @@ python3 -B measure.py
 python3 -B plot.py
 python3 -B check.py
 ```
+
+To refresh the preview above with Poppler, run `pdftoppm -singlefile -scale-to 1800 -png phase_vectors.pdf phase_vectors`.
 
 Copy the three generated PDFs into the manuscript's figures folder after regenerating. The first command alone runs 7,812 trajectories of 780,000 exchanges. The second command includes independent rollouts on the two held-out schedules. If the CSV and NPZ files are present, the final two commands suffice to render and check the figures.
 
