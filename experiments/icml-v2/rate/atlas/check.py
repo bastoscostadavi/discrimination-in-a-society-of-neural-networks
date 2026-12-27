@@ -1,0 +1,74 @@
+"""Offline checks for the main figures. Run after measure.py and plot.py."""
+import numpy as np
+from measure import HERE, SEEDS, EXAMPLES, order, fits, panel, empirical
+from simulate_map import A, M, N, P, TIMES, stats
+
+
+def table(path):
+    return np.genfromtxt(HERE/path, delimiter=',', names=True, dtype=None, encoding='utf8')
+
+
+def check():
+    data = table('map.csv')
+    assert len(data)==len(A)*len(M)*len(TIMES)
+    np.testing.assert_allclose(np.array([data[k] for k in ['a','m','t']]).T,
+                               [(a,m,t) for a in A for m in M for t in TIMES])
+    assert np.all(data['n']==len(SEEDS))
+    for k in ['M','B','B_null','mean_majority','consensus','unanimous','opposite_camps']:
+        assert ((data[k]>=0)&(data[k]<=1)).all()
+    assert (np.abs(data['T_mu'])<=1).all() and (data['unanimous']<=data['consensus']).all()
+    late=data[data['t']==500]
+    assert (late['T_mu']<.05).sum()==73 and late['B'][late['T_mu']<.05].min()>.877
+    assert (late['T_mu']>.95).sum()==460 and late['M'][late['T_mu']>.95].min()>.953
+    ex=table('examples.csv')
+    portraits=np.load(HERE/'portraits.npz')
+    for k,(a,m) in {**EXAMPLES,'origin':(0.,0.)}.items():
+        for t in TIMES:
+            cell,=data[(data['a']==a)&(data['m']==m)&(data['t']==t)]
+            sub=ex[(ex['setting']==k)&(ex['t']==t)]
+            np.testing.assert_array_equal(sub['seed'], SEEDS)
+            for metric in ['T_mu','R_wmu','mean_cosine','M','B','B_null','consensus','unanimous']:
+                np.testing.assert_allclose(cell[metric],sub[metric].mean(),atol=6e-9)
+        if k in EXAMPLES:
+            w,e,s=(portraits[k+'_'+f] for f in ('opinion','trust','votes'))
+            np.testing.assert_allclose(stats(w,e,s)[:3],[sub[0][f] for f in ('T_mu','R_wmu','mean_cosine')],atol=1e-9)
+            np.testing.assert_allclose(order(s)[:2],[sub[0][f] for f in ('M','B')])
+    v=portraits['I_votes']
+    shuffled=np.random.default_rng(42).permuted(v,axis=0)
+    np.testing.assert_equal(v.sum(0),shuffled.sum(0))
+    np.testing.assert_allclose(order(v)[:3],[.0225,.95550625,.02450016],atol=1e-8)
+    np.testing.assert_allclose(order(shuffled)[:2],[.0225,.03775625])
+    # Test the analytic permutation null on a population including undecided agents.
+    rng=np.random.default_rng(27)
+    votes=rng.integers(-1,2,(N,P))
+    perm=rng.permuted(np.broadcast_to(votes,(10000,N,P)),axis=1)
+    np.testing.assert_allclose(order(perm)[:,1].mean(),order(votes)[2],atol=.0002)
+    curves=table('../curves.csv')
+    dyn=table('dynamics.csv')
+    updates=table('updates.csv')
+    for name in ('haiku','luna'):
+        sub=ex[ex['setting']==name]
+        a,m,_=fits()[name,'both']
+        assert (sub['a']==a).all() and (sub['m']==m).all()
+        assert sub['unanimous'][sub['t']==500].sum()==len(SEEDS)
+        sample=panel(name)
+        for seed in range(5):
+            observed=dyn[(dyn['model']==name)&(dyn['rule']=='observed')&(dyn['seed']==seed)]
+            truth=order(np.array(list(empirical(sample,seed))))
+            for i,metric in enumerate(['M','B','B_null','majority','consensus','unanimous','undecided']):
+                np.testing.assert_allclose(observed[metric],truth[:,i],atol=1.e-9)
+        first=updates[(updates['model']==name)&(updates['visit']=='first')]
+        assert len(first)==10 and first['n'].sum()==2*39*40
+        for rule in ['observed','both','trust']:
+            runs=dyn[(dyn['model']==name)&(dyn['rule']==rule)&(dyn['seed']>=3)]
+            orig=curves[(curves['model']==name)&(curves['rule']==rule)]
+            np.testing.assert_allclose(runs['majority'].reshape(2,-1).mean(0)[1:],orig['mean_majority'],atol=6e-9)
+            if rule!='trust':
+                assert (runs['consensus'][runs['round']==runs['round'].max()]==(name=='haiku')).all()
+    for fig in ['phase_vectors','vote_structure','forecast_order']:
+        assert (HERE/(fig+'.pdf')).read_bytes().startswith(b'%PDF-')
+    print('Verified the phase grid, projections source data, shuffle, individual updates and held-out trajectories.')
+
+
+if __name__=='__main__':
+    check()
