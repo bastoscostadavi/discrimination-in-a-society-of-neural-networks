@@ -1,6 +1,5 @@
 """Make numbered single-exposure prompts for fresh Luna subagents."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import random
