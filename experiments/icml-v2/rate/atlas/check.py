@@ -30,7 +30,25 @@ def check_switches(name, sample):
     np.testing.assert_allclose(values,ref[name],atol=5e-8,rtol=0)
 
 
+def check_population_fits():
+    """Match each simulation to the unrounded fit for its one population."""
+    estimates = table('../sensitivity.csv')
+    simulations = table('population_fits.csv')
+    assert len(simulations) == 10 * len(SEEDS)
+    for name in ('haiku', 'luna'):
+        for index in range(5):
+            def select(data):
+                return data[(data['model']==name) & (data['case']==f'layout_{index}')]
+            fit, = select(estimates)
+            group = select(simulations)
+            np.testing.assert_array_equal(group['seed'], SEEDS)
+            assert np.all(group['a']==fit['a']) and np.all(group['m']==fit['mean_trust'])
+            assert np.all(group['t']==500) and np.all(group['unanimous']==1)
+            assert np.all(group['M']==1) and np.all(group['B']==0)
+
+
 def check():
+    check_population_fits()
     data = table('map.csv')
     assert len(data)==len(A)*len(M)*len(TIMES)
     np.testing.assert_allclose(np.array([data[k] for k in ['a','m','t']]).T,
