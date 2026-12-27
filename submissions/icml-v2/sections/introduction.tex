@@ -1,15 +1,17 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Forty agents debate whether to stand or sit at a weekly meeting. Just 18 favor standing at first, yet all 40 end up in favor. In another population given the same two arguments, all 40 end up against.
+A central challenge in multi-agent AI safety is to predict collective behavior from individual interactions \citep{hammond2025multiagent}. In a team checking a decision, one agent may convince the others to correct a mistake \citep{du2023debate}. The others may instead persuade that agent to drop a valid objection. Both processes can end in unanimity.
 
-A team of large language models (LLMs) can use debate to check a decision \citep{hammond2025multiagent,du2023debate}. Discussion can correct an error or silence the only agent to identify one. Can the way one listener responds to a speaker predict whether the team loses dissent?
+We ask whether the way one agent responds to another predicts the survival of dissent. An agent may agree with every speaker it trusts. If agents learn to trust only those who share their views, such local agreement can coexist with polarization into opposing camps.
 
-We call at least $90\%$ agreement on each issue \emph{consensus}. In \emph{polarization}, two camps repeatedly take opposite sides across issues. A Bayesian model in which strangers are equally likely to trust or distrust one another typically polarizes \citep{alves2016distrust,alves2021frustration}. Our Claude Haiku populations reach consensus. GPT-6 Luna populations move toward agreement but retain dissent.
+At the microscopic level we measure how a listener revises an opinion. At the macroscopic level we need \emph{order parameters} that capture how the population is organized. A vote count tells us how many agents dissent. It leaves open whether the same agents form a minority across issues.
 
-\textbf{Our main prediction is that both LLM populations move toward consensus.} Figure~\ref{fig:phase} shows how we obtain it. Mean initial trust $m$ controls a stranger's influence. Agreeableness $a$ shifts perceived agreement, so even mild disagreement can build trust. These effects reinforce each other. Fitting individual replies places both LLMs in the consensus region of the model's phase diagram, which maps $(a,m)$ to collective behavior.
+A Bayesian model links these scales by letting opinions and trust evolve together \citep{alves2016distrust,alves2021frustration}. When strangers are equally likely to trust or distrust one another, the model typically polarizes. In our controlled discussions among large language model (LLM) agents, agreement grows across the population. Some populations even reach unanimous but opposite decisions after considering the same arguments.
 
-The update rate $\lambda$ sets the size of each change in belief. We fit it separately for each LLM. We withheld two populations per LLM from fitting. All four move toward consensus. Only Haiku reaches the $90\%$ threshold on every issue. The speed of convergence poses a harder test.
+Figure~\ref{fig:phase} shows how two factors can explain this contrast. Mean initial trust $m$ governs a stranger's influence. Agreeableness $a$ lets a speaker earn trust despite mild disagreement. We fit both parameters and an update rate $\lambda$ separately for each LLM using individual replies alone.
+
+\textbf{Both Claude Haiku and GPT-6 Luna fall in the consensus region of the phase diagram.} We therefore predict increasing agreement in both. All four held-out populations move toward consensus. Only Haiku reaches our threshold of $90\%$ agreement on every issue.
 
 \begin{figure*}[t]
 \centering
@@ -19,7 +21,7 @@ The axes show mean initial distrust $\bar\mu_0=-m$ and agreeableness $a$. Color 
 \label{fig:phase}
 \end{figure*}
 
-Individual and collective agreement can move in opposite directions. Greater agreeableness can reduce the chance of copying the first speaker while favoring eventual consensus. To distinguish collective outcomes we need \emph{order parameters}, quantities that summarize how a population is organized. A head count tells us how many disagree. It cannot tell us whether the same people keep disagreeing.
+The model also shows why the distinction between scales matters. Greater agreeableness can reduce the chance of copying the first speaker while favoring eventual consensus.
 
 \paragraph{Related work.}
 Bounded-confidence models restrict the messages an agent accepts \citep{deffuant2000mixing,hegselmann2002opinion,castellano2009statistical}. Structural balance describes the organization of signed relationships into camps \citep{cartwright1956structural,marvel2011continuous}. In interacting neural networks, opinions and social ties evolve together \citep{caticha2011agent,alves2016distrust,alves2021frustration}.
