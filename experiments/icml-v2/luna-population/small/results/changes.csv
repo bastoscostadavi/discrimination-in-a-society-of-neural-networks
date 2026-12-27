@@ -1,0 +1,6 @@
+group,n,toward,away,unchanged,mean_toward,mean_absolute,mean_trust
+all,1400,44,3,1353,0.105714,0.118571,28.44
+first,56,1,1,54,0.0,0.178571,29.107143
+return,1344,43,2,1299,0.110119,0.116071,28.412202
+initially_opposed,788,38,1,749,0.170051,0.182741,28.329949
+initially_aligned,612,6,2,604,0.022876,0.035948,28.581699
