@@ -1,0 +1,27 @@
+\clearpage
+\section{Measuring collective order}
+\label{app:order}
+
+\subsection{A reference distribution at fixed margins}
+
+For a single population, let $z_p$ be the $N$-vector of centered votes on issue $p$. Then $G_{pq}=z_p^\top z_q/N$. Suppose agents belong to two fixed camps with opposite vote patterns $v$ and $-v$. If a fraction $x$ belongs to the first camp, $\bar s_p=(2x-1)v_p$ and $G_{pq}=4x(1-x)v_pv_q$. Averaging the squared margins and squared off-diagonal covariances gives $M=(2x-1)^2$ and $B=(1-M)^2$. This identity assumes strict votes. In general $B$ measures association across issues and does not identify the number of camps. It is undefined for a single issue, so we exclude the one-issue pilot from this analysis.
+
+Now fix the vote counts on every issue and independently permute each column across agents. The matrix $\mathbb E_\pi[z_q^\pi(z_q^\pi)^\top]$ has diagonal $G_{qq}$ by exchangeability. Its off-diagonal entries are $-G_{qq}/(N-1)$ because every row sums to zero. Conditioning on the permutation of issue $p$ and using $\mathbf 1^\top z_p^\pi=0$ gives, for $p\ne q$,
+\[
+ \mathbb E_\pi[(G_{pq}^\pi)^2\mid z_p^\pi]
+ =\frac{(z_p^\pi)^\top\mathbb E_\pi[z_q^\pi(z_q^\pi)^\top]z_p^\pi}{N^2}
+ =\frac{G_{pp}G_{qq}}{N-1}.
+\]
+Averaging yields Eq.~\eqref{eq:null}, including when there are undecided agents. Figure~\ref{fig:order} shows one draw with NumPy seed 42. We retain the original sorting by the first issue in both displays. For the five Luna populations, the final mean $B$ is $0.000448$ and the mean conditional null is $0.000528$. The small residual associations provide little evidence of two broad camps. A small minority confined to one topic can still be important.
+
+\subsection{Grid and vector projections}
+
+We simulate $a=0,0.05,\ldots,1$ and $m=-0.9,-0.8,\ldots,2.1$ with common seeds 2026121800 through 2026121811, reusing twelve seeds of the earlier sweep in Appendix~\ref{app:placement}. We record $t=10,50,500$. Each cell of Figure~\ref{fig:phase} uses the final snapshot of all 12 populations, including the outcomes that fail the $90\%$ criterion. The lowest color includes small negative values of $T_\mu$ down to $-0.0234$. At the 73 settings with mean $T_\mu<0.05$, mean $B$ exceeds $0.877$. At the 460 settings with mean $T_\mu>0.95$, mean $M$ exceeds $0.953$. These are descriptive checks on the sampled plane. Figures~\ref{fig:phase} and~\ref{fig:order} use the same simulations.
+
+For Eq.~\eqref{eq:bridge} we first average $T_\mu$ and $M$ over the same 12 populations at each cell. We take the absolute difference between the two sides for each of the 651 cells. The median is $0.11349$, $0.02771$ and $0.00550$ at the three times. The largest discrepancy at $t=500$ is at $(a,m)=(0.95,-0.8)$, where mean $T_\mu=0.510$ and $M=0.295$. Just four populations there have exactly two complementary vote patterns and none is unanimous. We do not use the relation to impute trust for an LLM.
+
+We select the first seed at I, $(a,m)=(0.10,-0.40)$, and II, $(0.40,0.60)$. An opinion arrow represents the full 30-dimensional vector $\mathbf w_I$, including the unchanged component orthogonal to the five issue directions. A trust arrow represents the row of 40 directed reliabilities $\eta_{J|I}$ with the self-entry set to zero. We normalize each row to unit length. For each matrix separately we project onto its first two right singular vectors without centering, preserving the origin and the projected lengths. A rigid rotation or reflection within each plane sets the display orientation. Only relative directions within a panel have meaning. The two dimensions retain $69.9\%$ and $61.4\%$ of the squared opinion norms for I and II and approximately $97.6\%$ of the trust norms in both. Nearly parallel arrows overlap.
+
+\subsection{Conditional responses and autonomous predictions}
+
+Figure~\ref{fig:forecast-order} uses the same two evaluation schedules for each LLM. Left panels contain $2\times39\times40=3{,}120$ responses per LLM. A point is the mean post-message support minus pre-message support in a bin, plotted at mean pre-message support. The first bin has just 9 Haiku and 14 Luna responses. The 40--49 bin has 209 and 320. Right panels average the order parameter within each round over initial trust draws and then over schedules. The simulations use simultaneous updates and orthogonal issues. Independent NumPy simulations reproduce the original mean majority curves throughout. The $B$ comparison with symmetric priors uses the same schedules and initial opinions with no shifts and unit gain.

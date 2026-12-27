@@ -27,14 +27,19 @@ the sign of $a_\mu+s y_i$ determines whether distrust falls or rises.
 Write $\tau_s(y)=\operatorname{sign}(a_\mu+s y)$. We take $k\to-\infty$
 for $\tau_s=1$ and $k\to+\infty$ for $\tau_s=-1$ before updating the
 opinion. Equation~\eqref{eq:w-modulation} gives
-\[
- \lim_{k\to-\tau_s(y)\infty}\Fw(a_w+s y,k)
+\begin{equation}\label{eq:saturated}
+ f_s(y)=\lim_{k\to-\tau_s(y)\infty}\Fw(a_w+s y,k)
  =\tau_s(y)\,r\bigl(\tau_s(y)(a_w+s y)\bigr),\qquad
  r(x)=g(x)/\Phi(x).
-\]
-This is Eq.~\eqref{eq:saturated}. Averaging over speakers other than
-$i$, taking continuous small steps in the opinion and absorbing the
-factor $1/(2P)$ into time gives Eq.~\eqref{eq:flow}. The reduction
+\end{equation}
+Let $p_i$ denote the fraction of positive speakers among agents other than $i$.
+Averaging over speakers, taking continuous small steps in the opinion and absorbing
+the factor $1/(2P)$ into time gives
+\begin{equation}
+ \dot y_i=p_i f_+(y_i)-(1-p_i) f_-(y_i).
+ \label{eq:flow}
+\end{equation}
+The reduction
 imposes rapid trust adjustment. We make no claim of convergence of the
 discrete dynamics to this flow at the original update rates.
 
@@ -66,7 +71,12 @@ $p_i\geq1/2$ even after excluding themselves. The drift at zero is
 $(2p_i-1)r(a_w)\geq0$. When equality holds, local Lipschitz uniqueness
 precludes arrival at zero in finite time from above. No positive listener
 can join the minority. For any negative listener in the interior,
-$p_i>1/2$ and Eq.~\eqref{eq:drift} bounds the time to switch by
+$p_i>1/2$ and the monotonicity of $r$ implies
+\begin{equation}
+ \dot y_i \geq (2p_i-1)r(a_w)>0 .
+ \label{eq:drift}
+\end{equation}
+This bounds the time to switch by
 $|y_i(0)|/[(2p_i(0)-1)r(a_w)]$, since the positive majority can only grow.
 After switching, the listener stays positive. Reversing all signs
 covers a negative majority. The surviving minority thus consists of
@@ -167,6 +177,13 @@ magnitudes at $N=9,10,40$. The theoretical curves use the exact law.
 \label{app:sweep}
 
 \subsection{A common shift across different population and agenda sizes}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.88\linewidth]{figures/crossover}
+\caption{\textbf{Testing the reduction at equal shifts $a_w=a_\mu=a$.}
+(a) Fraction of 40 populations meeting the consensus criterion on five issues. Points give the full model at 500 exchanges per ordered pair on average, with 95\% Wilson intervals. The curve includes initial ties. (b) The midpoint $a_{50}$ for 40 agents as the agenda varies. Bars span 95\% bootstrap intervals over simulation seeds. The curve uses the finite-population law without refitting.}
+\label{fig:slice}
+\end{figure}
 
 For Figure~\ref{fig:slice} we set $a_w=a_\mu=a$ in the discrete
 Gaussian moment updates and evolve both covariances. As in
@@ -204,6 +221,12 @@ We first inspected the five-issue data and varied $N$ at $P=5$ and $P$ at $1,3,1
 
 \subsection{Changing the opinion and trust shifts separately}
 \label{app:channels}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.88\linewidth]{figures/channels}
+\caption{\textbf{Separating opinion and trust shifts.} Each cell counts how many of the same 40 populations reach $90\%$ agreement on every issue at the indicated time. Columns vary the trust shift, rows the opinion shift. The grid spacing is nonuniform. The label $.79$ denotes $0.79196$. The rightmost column of (b) conceals reversals in the winning side.}
+\label{fig:channels}
+\end{figure}
 
 For Figure~\ref{fig:channels}, we set $h=\hw+a_w$ for $\Fw,\FC$ and
 $h=\hw+a_\mu$ for $\Fmu,\FV$ in Eqs.~\eqref{eq:app-modulation}--\eqref{eq:app-covariances}.
@@ -280,6 +303,12 @@ on average. Both conditions use random asynchronous schedules.
 
 \subsection{When trust stays within an issue}
 \label{app:transfer}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.59\linewidth]{figures/transfer}
+\caption{\textbf{Sharing trust across topics makes consensus easier.} With five issues, circles and squares give full-model frequencies over the same 40 seeds per point. Bars give 95\% Wilson intervals. Lines show the common-axis and independent-issue reductions. The vertical line marks the shift fitted to 36 isolated Haiku exchanges (Appendix~\ref{app:responses}).}
+\label{fig:transfer}
+\end{figure}
 
 \paragraph{An analytical comparison.}
 We keep $a_w=a_\mu=a$. Adding issues has two competing effects. Agents have more opportunities to learn about the same speaker, but they also have more questions on which they must agree. We can isolate the second effect exactly. Take $P$ orthogonal issues, retain one opinion coordinate per issue, and let trust adjust separately on each issue. In the same rapid-trust, fixed-susceptibility limit, each coordinate follows the one-issue version of Eq.~\eqref{eq:flow}. The initial coordinates are independent Gaussians, so the outcomes are independent. The probability of reaching consensus on all issues is

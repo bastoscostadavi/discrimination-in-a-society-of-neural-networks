@@ -1,6 +1,15 @@
 \section{Fitting and evaluating individual responses}
 \label{app:responses}
 
+A positive shared shift can improve predictions through the opinion update alone. To test the contribution of learned trust, we also fit a scalar rule on 36 isolated Haiku exchanges, 12 with a stranger and 24 with a short speaker history. Constant gains replace the evolving uncertainty factors,
+\begin{align}
+ \widehat u'&=100\,\Phi(z+\alpha_w\Fw(z+a_w,k)),\label{eq:observation}\\
+ k'&=k+\alpha_\mu\Fmu(z+a_\mu,k).\label{eq:latent-trust}
+\end{align}
+With equal shifts we estimate $\hat a=0.792$, $\alpha_w=1.08$, initial distrust field $k=h_0=-1.25$ and $\alpha_\mu=8$, the upper bound. This is the reference shift used in Section~\ref{sec:macro}.
+
+
+
 \paragraph{The 36 isolated exchanges.}
 We gave Haiku a constructed state in a ten-agent discussion with no group labels.
 For 12 first encounters, prior support $u$ for the speaker's side took values
@@ -260,6 +269,18 @@ and histories.
 
 \subsection{Design for a paired test of speaker identity}
 \label{app:paired}
+
+We propose a test unavailable in the population archive. Suppose a listener hears one argument, then hears a second on an unrelated issue. Give two copies the same updated opinions, first statement and trust report. Attribute the second argument to the returning speaker in one copy and to a stranger in the other.
+
+Write $\Delta$ for the predicted difference in movement toward the second statement, returning minus new. In Eqs.~\eqref{eq:observation}--\eqref{eq:latent-trust}, with positive gains and first-issue support $u_1\in[0.5,99.5]$,
+\begin{equation}
+ \operatorname{sign}(\Delta)=
+ \operatorname{sign}\big(\Phi^{-1}(u_1/100)+a_\mu\big).
+ \label{eq:contrast}
+\end{equation}
+Indeed $\Fmu$ changes sign at zero perceived agreement and $\partial_k\Fw=-g(h)g(k)/Z^2<0$. The predicted sign changes at $100\Phi(-a_\mu)$ independently of $a_w$.
+
+For a listener starting at 35 on the second issue, the scalar rule fitted to isolated Haiku responses predicts differences of $-7.82,+3.20,+3.90$ points at $u_1=15,35,65$. The predicted boundary is $21.4$. At 35 the first speaker gains influence despite disagreement. The zero-shift fit predicts $-0.07$ points there and frozen trust predicts zero. The magnitudes depend on a poorly identified gain. These predictions remain untested.
 
 The intervention in Section~\ref{sec:discussion} crosses 20 ordered pairs
 of distinct topics with the two possible sides on each topic. Within each

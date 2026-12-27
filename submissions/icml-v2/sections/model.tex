@@ -54,7 +54,7 @@ Two signs determine the direction of learning. When the receiver trusts the spea
 \subsection{Polarization under symmetric priors}
 \label{sec:no-disc}
 
-We draw independent $\mathbf w_I\sim\mathcal N(0,I_K)$ and directed $\mu_{J|I}\sim\mathrm{Unif}[-1,1]$, with $C_I=I_K$ and $V_{J|I}=1$. These are our symmetric priors. We relax the assumption about strangers when forecasting LLM populations. No side of any issue is favored, and strangers are equally likely to trust or distrust one another.
+We draw independent $\mathbf w_I\sim\mathcal N(0,I_K)$ and directed $\mu_{J|I}\sim\mathrm{Unif}[-1,1]$, with $C_I=I_K$ and $V_{J|I}=1$. These are our symmetric priors. No side of any issue is favored, and strangers are equally likely to trust or distrust one another.
 
 With no shifts, the learning rule has a symmetry under independent sign choices $s_I\in\{-1,+1\}$ for each agent,
 \begin{equation}
@@ -64,5 +64,5 @@ With no shifts, the learning rule has a symmetry under independent sign choices 
 \end{equation}
 Both fields in a given exchange acquire the same sign $s_rs_e$. Since $Z(-h,-k)=Z(h,k)$, the learning rule commutes with this transformation. Our initial distribution has the same symmetry, which therefore holds at every fixed time for any externally specified interaction schedule.
 
-On any one issue the symmetry connects all configurations of votes. The number of supporters is thus distributed as $\mathrm{Binomial}(N,1/2)$ even after extensive interaction. For $N=40$, the probability of consensus on all issues at a fixed time is at most $1.86\times10^{-7}$ (Appendix~\ref{app:zero-symmetry}). The bound leaves room for strong polarization. In simulations, agents organize into two mutually distrustful camps that take opposite sides across the agenda (Appendix~\ref{app:balance-d0}). The symmetry leaves camp membership random.
+On any one issue the symmetry connects all configurations of votes. The number of supporters is thus distributed as $\mathrm{Binomial}(N,1/2)$ even after extensive interaction. Hence $\mathbb E M=1/N$ at every fixed time, since each signed margin has variance $1/N$ and mean zero. For $N=40$, the probability of consensus on all issues at a fixed time is at most $1.86\times10^{-7}$ (Appendix~\ref{app:zero-symmetry}). The bound leaves room for strong polarization. In simulations, agents organize into two mutually distrustful camps that take opposite sides across the agenda (Appendix~\ref{app:balance-d0}). The symmetry constrains each vote margin but allows correlations across issues. Thus $B$ can grow while $\mathbb E M$ stays fixed.
 

@@ -1,9 +1,8 @@
-\section{Which dissenters will switch sides?}
+\section{How trust sustains a minority}
 \label{sec:macro}
-We now study repeated encounters. To isolate how trust affects a minority, we impose a common axis of disagreement, rapid trust adjustment, fixed opinion susceptibility and continuous mean drift. The resulting model admits an exact solution for the eventual votes. We test its predictions in the full vector model in Section~\ref{sec:vector}.
+The two camps in Figure~\ref{fig:order} suggest a solvable question. Once the axis of disagreement is fixed, which dissenters survive?
 
-\subsection{A solvable reduction}
-
+\paragraph{A common axis.}
 Let $v_p\in\{-1,1\}$ specify one camp's position on each of $P$ orthogonal issues. The other camp takes the opposite positions. We fix $v$ independently of the initial opinion weights and keep only the projection of the initial fields onto that axis,
 \begin{equation}
  y_i(0)=\frac1P\sum_{p=1}^P v_p
@@ -13,32 +12,12 @@ Let $v_p\in\{-1,1\}$ specify one camp's position on each of $P$ orthogonal issue
 \end{equation}
 Agent $i$ votes $v_p\,\operatorname{sign}(y_i)$ on issue $p$. This assumption fixes the pattern of disagreement while leaving camp membership and final sizes undetermined.
 
-A speaker on side $s=\pm1$ of this axis produces the same unshifted agreement $s y_i$ on every issue. Assume the listener's assessment adjusts instantly to its saturated value. It trusts this speaker if $a_\mu+s y_i>0$ and distrusts the speaker if $a_\mu+s y_i<0$. With $\tau_s=\operatorname{sign}(a_\mu+s y_i)$ and $r(u)=g(u)/\Phi(u)$, the limit $k\to-\tau_s\infty$ in Eq.~\eqref{eq:w-modulation} gives
-\begin{equation}
- f_s(y_i)=\tau_s\, r\big(\tau_s(a_w+s y_i)\big).
- \label{eq:saturated}
-\end{equation}
-Averaging over speakers, fixing the opinion covariance at the identity and absorbing a common rate into time gives
-\begin{equation}
- \dot y_i=p_i f_{+}(y_i)-(1-p_i)f_{-}(y_i),
- \label{eq:flow}
-\end{equation}
-where $p_i$ is the positive fraction among the other agents. Appendix~\ref{app:reduction} details the projection and switching conventions.
-
-\subsection{Final votes depend only on the trust shift}
+Let trust adjust instantly, hold opinion susceptibility fixed and take a continuous mean drift over speakers. A listener trusts a speaker on side $s$ when $a_\mu+s y_i>0$ and distrusts it otherwise.
 
 \paragraph{Proposition.}
-For any finite $a_w$ and $a_\mu\geq0$, suppose one side has a strict initial majority. Almost surely the final minority consists exactly of those initial minority members with $|y_i(0)|>a_\mu$. Changing $a_w$ can alter the switching times while preserving every eventual vote.
+For any finite $a_w$ and $a_\mu\geq0$, suppose one side has a strict initial majority. Almost surely the final minority consists exactly of those initial minority members with $|y_i(0)|>a_\mu$.
 
-\paragraph{Proof.}
-Take a positive majority. If $y_i>a_\mu$, the listener trusts positive speakers and distrusts negative speakers. Either message pushes it further up. Similarly $y_i<-a_\mu$ implies negative drift. Outside this interval the initial vote is fixed.
-
-Inside, both speakers are trusted. At zero the drift is $(2p_i-1)r(a_w)$. A majority member sees $p_i\geq1/2$ even after excluding itself. It cannot cross into the minority. A minority member sees $p_i>1/2$. Since $r$ decreases on the real line, for $-a_\mu<y_i<0$,
-\begin{equation}
- \dot y_i\geq (2p_i-1)r(a_w)>0 .
- \label{eq:drift}
-\end{equation}
-Each such listener switches in finite time, strengthening the drift for those remaining. Reversing signs proves the other case. For a tied start the member closest to zero switches first if anyone is inside the interval. This also leaves the final votes independent of $a_w$ (Appendix~\ref{app:law}).\hfill$\square$
+For $|y_i|>a_\mu$, messages from either side reinforce the listener's vote. For $|y_i|<a_\mu$, both sides are trusted. A member of the minority moves toward the majority at a rate bounded away from zero, and no member of the majority crosses in the opposite direction. The opinion shift $a_w$ changes the speed but preserves the eventual votes (proof and ties in Appendix~\ref{app:reduction}).
 
 \paragraph{A law for the surviving minority.}
 Let $L$ and $D$ denote the initial and final minority sizes. The signs and magnitudes in Eq.~\eqref{eq:projection} are independent. Conditional on a strict initial majority,
@@ -58,4 +37,9 @@ For fixed $1/2<q<1$, the probability of meeting the criterion approaches a step 
  \boxed{a_{\mu,q}(P)=\frac{\Phi^{-1}(q)}{\sqrt{2P}}.}
  \label{eq:threshold}
 \end{equation}
-The majority fraction itself varies smoothly. Quadrupling the number of independent issues halves the shift required for a fixed majority because the typical initial projection shrinks as $P^{-1/2}$. This scaling follows from the common-axis assumption. Whether trust carries influence across issues in the original dynamics requires a separate test.
+The majority fraction itself varies smoothly. For $P>1$ every outcome lies on $B=(1-M)^2$. The $P^{-1/2}$ scaling comes from the width of the initial projection onto the common axis.
+
+\paragraph{Where the reduction fails.}
+In the full model at $m=0$, increasing $P$ from one to ten lowers the shift at which half the simulations reach consensus from $0.84$ to $0.20$. The finite-population law predicts $0.79$ and $0.25$. With five issues, assigning a separate trust history to each topic raises this midpoint from $0.28$ to $1.16$ (Appendix~\ref{app:sweep}).
+
+However, the full model can change its axis of disagreement. With $a_\mu=0.792$, raising $a_w$ from zero to $0.792$ leaves all 40 populations unanimous but reverses the winning side on 32 of 200 population--issue pairs. At $a_\mu=0.30$ the same change reduces consensus from 26 to 8 of 40 populations (Appendix~\ref{app:channels}). Even perfect prediction of $M$ and $B$ would miss a reversal of the winning side.

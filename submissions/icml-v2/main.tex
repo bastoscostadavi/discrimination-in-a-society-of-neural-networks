@@ -41,18 +41,15 @@ Can we predict from individual responses whether a population of large language 
 In our experiments, populations exposed to the same arguments sometimes reach consensus on opposite sides of an issue.
 We study this behavior in a Bayesian model of opinion and trust that yields polarization under symmetric initial conditions.
 We introduce \emph{agreeableness}, a shift in perceived agreement that lets a speaker earn trust despite disagreement.
-We estimate agreeableness, initial trust and an update rate from individual opinion changes in three populations per LLM.
-With these parameters fixed, the model correctly predicts consensus in both held-out Claude Haiku populations and persistent dissent in both held-out GPT-6 Luna populations.
-The model underestimates how quickly Haiku converges and how far Luna moves toward agreement.
-Initial trust accounts for most of the improvement in forecasting Haiku's convergence. In the Bayesian model, initial trust and agreeableness reinforce each other near the transition to consensus.
+We fit agreeableness, initial trust and an update rate to individual opinion changes. Both Claude Haiku and GPT-6 Luna fall in the consensus region of the phase diagram at a common update rate. At their fitted rates, autonomous simulations predict consensus in both held-out Haiku populations and continued dissent in both Luna populations over the observed discussions. Two order parameters reveal what the binary prediction misses. Luna's dissent shows little evidence of opposing camps, and its vote alignment reaches $0.75$ on a unit scale, compared with $0.24$ predicted.
 \end{abstract}
 \input{sections/introduction}
 \input{sections/populations}
 \input{sections/model}
 \input{sections/shifts}
-\input{sections/reduction}
 \input{sections/vector}
 \input{sections/forecast}
+\input{sections/reduction}
 \input{sections/discussion}
 \input{sections/statements}
 
@@ -71,4 +68,5 @@ Initial trust accounts for most of the improvement in forecasting Haiku's conver
 \FloatBarrier
 \input{appendices/theory}
 \input{appendices/placement}
+\input{appendices/order}
 \end{document}

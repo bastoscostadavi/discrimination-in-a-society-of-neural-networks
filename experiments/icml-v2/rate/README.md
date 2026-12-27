@@ -2,6 +2,8 @@
 
 We fit the Bayesian model to individual opinion changes, fix its parameters, then predict agreement on held-out schedules. The model predicts which populations meet the consensus threshold, but it underestimates early convergence in Haiku and final agreement in Luna.
 
+The [main figures and order parameters](atlas/) use these fits for the revised manuscript. The earlier overview below shows the threshold frequencies and majority shares for comparison.
+
 ![The theoretical phase diagram and held-out LLM trajectories](overview.png)
 
 Panels (b) and (c) use only the [observations and forecasts from individual ratings](curves.csv). Each restricted model refits the remaining parameters to individual responses. The direct fits to majority curves appear in the appendix comparison below.

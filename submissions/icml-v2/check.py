@@ -1,10 +1,11 @@
-"""Cross-check the PDF, the two new figures and selected quantitative claims."""
+"""Cross-check the PDF, the main figures and selected quantitative claims."""
 import csv
 from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
 import re
 import subprocess
+from statistics import median, mean
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[1] / "experiments/icml-v2"
@@ -35,7 +36,45 @@ def check_build():
     assert "8. Conclusion" in pages[7] and "AI Disclosure Statement" in pages[7]
     assert "References" in pages[8] and "References" not in "".join(pages[:8])
     assert "??" not in "".join(pages)
+    excerpt = HERE / "icml-v2.pdf"
+    def extract(file, *opts):
+        return subprocess.check_output(["pdftotext", "-raw", *opts, str(file), "-"])
+    assert extract(excerpt) == extract(HERE/"main.pdf", "-f", "1", "-l", "8")
+    aux = (HERE / "main.aux").read_text()
+    for n, label in enumerate(["phase", "order", "forecast-order"], 1):
+        assert r"\newlabel{fig:" + label + "}{{" + str(n) + "}{" in aux
+    main_text = "".join(pages[:8])
+    assert all("Figure " + str(k) + "." in main_text for k in [1, 2, 3])
+    assert "Figure 4." not in main_text
     print("The main text ends on page 8. References begin on page 9.")
+
+
+def check_order():
+    directory = EXP / "rate/atlas"
+    for name in ("phase_vectors", "vote_structure", "forecast_order"):
+        file = name + ".pdf"
+        assert (HERE / "figures" / file).read_bytes() == (directory / file).read_bytes()
+    for time, expected in zip([10, 50, 500], [.11349, .02771, .00550]):
+        cells = rows("rate/atlas/map.csv", t=time)
+        assert len(cells) == 651
+        gaps = [abs(float(c["T_mu"])-(40*float(c["M"])-1)/39) for c in cells]
+        assert round(median(gaps), 5) == expected
+    assert round(max(gaps), 3) == .234
+    assert sum(float(c["T_mu"]) < .05 and float(c["B"]) > .877 for c in cells) == 73
+    assert sum(float(c["T_mu"]) > .95 and float(c["M"]) > .953 for c in cells) == 460
+    for llm, t, observed, predicted in [("haiku", 39, .920, .623), ("luna", 390, .751, .236)]:
+        for rule, value in [("observed", observed), ("both", predicted)]:
+            records = rows("rate/atlas/dynamics.csv", model=llm, round=t, rule=rule)
+            held = [r for r in records if int(r["seed"]) >= 3]
+            assert len(held) == 2
+            avg = mean(Decimal(r["M"]) for r in held)
+            assert avg.quantize(Decimal(".001"), rounding=ROUND_HALF_UP) == Decimal(str(value))
+        test = row("rate/rollouts.csv", model=llm, rule="trust", layout="pooled")
+        assert round(float(test["consensus_last"])*512) == (509 if llm=="haiku" else 0)
+    joint = rows("rate/phase/replicate.csv", mean_trust=.2, a=.2, time=500, consensus=1)
+    assert sum(int(r["two_patterns"]) for r in joint) == 54
+    assert sum(float(r["majority"]) == 1 for r in joint) == 25
+    print("Verified the order parameters, matched predictions and eight-page excerpt.")
 
 
 def check_tables():
@@ -138,3 +177,4 @@ def check_tables():
 if __name__ == "__main__":
     check_build()
     check_tables()
+    check_order()

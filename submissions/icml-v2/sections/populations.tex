@@ -1,21 +1,41 @@
-\section{Consensus before a speaker returns}
+\section{What counts as collective order?}
 \label{sec:llm-populations}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/populations}
-\caption{\textbf{Agreement within populations can coexist with opposite decisions.}
-(a) Mean majority share across five issues and five populations per model. Shading spans the five population means. Each cycle gives each listener 39 messages. (b) Support for standing meetings in the five Haiku populations. All end unanimously, four in favor and one against.}
-\label{fig:llm-populations}
-\end{figure*}
 
 We study five populations of 40 Claude Haiku agents and five of 40 GPT-6 Luna agents. Each agent begins with independently sampled ratings of support from 0 to 100 for five proposals about gardens, travel, note-taking, museums and meetings. The population sees one fixed argument per side of each issue. A speaker sends the argument in favor if its rating is at least 50 and the argument against otherwise. The listener sees its current opinions, its history with this speaker and its last rating of the speaker's judgment, if any. It updates its view of the current issue and its rating of the speaker. No prompt asks for consensus.
 
 Each round pairs all agents. Each member sends one message to its partner on an independently drawn issue, then both update simultaneously. Over a cycle of 39 rounds each agent hears from every other agent exactly once. The models share starting ratings and schedules for five cycles, giving 39,000 responses per model. Luna continued for five more cycles. The software and instructions differ across models (Appendix~\ref{app:llm-populations}).
 
-\paragraph{Three outcomes.}
-Let $m_p$ be the fraction of all agents on the more popular side of issue $p$. Ratings of 50 count toward neither side and remain in the denominator. We define consensus at level $q$ by $\min_p m_p\geq q$, using $q=0.9$ throughout unless stated otherwise. We also track the mean majority share $\bar m=P^{-1}\sum_{p=1}^P m_p$ over time and record which side wins each issue.
+\subsection{Two societies with the same majorities}
 
-Both models start at $\bar m=57.1\%$ averaged over populations (Figure~\ref{fig:llm-populations}). Haiku reaches $97.1\%$ after one cycle and $99.7\%$ after five. Four populations already meet the all-issue criterion at round 39. All five meet it from round 65 through round 195. Luna reaches $67.0\%$ after one cycle and $89.4\%$ after ten. At that endpoint, every Luna population is unanimous on trains and notebooks, but the average majority on gardens is only $65.5\%$. None meets the criterion at any recorded round.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/vote_structure}
+\caption{\textbf{The same 23--17 split on every issue can hide two very different societies.}
+Left, each column is one agent, each row an issue and dark and light cells indicate votes for and against. We sort the agents in population I from Figure~\ref{fig:phase} by its first vote, then independently shuffle each issue across agents. Every majority and $M$ stay fixed while $B$ falls sharply. Right, each colored point averages the order parameters over one cell of Figure~\ref{fig:phase}, using its trust color. Squares mark the two vote matrices at left. LLM markers average the five observed endpoints per model.}
+\label{fig:order}
+\end{figure*}
 
-\paragraph{A second test with one issue.}
-In a separate Haiku pilot, five 40-agent populations each discuss a single proposal. Each population reuses one topic's starting ratings and the corresponding pairings from one of the five earlier populations. All five reach unanimity by round 13. In all 730 exchanges between agents holding strictly opposing views, the listener moves toward the speaker. In 277 it crosses to the speaker's side. The pilot uses a different runtime wrapper and pairs each issue with just one seed (Appendix~\ref{app:pilot}). It demonstrates rapid consensus with strangers. It cannot isolate the effect of the number of issues.
+Suppose 23 of 40 agents take the majority side on each of five issues. The same 17 agents might oppose the majority every time. Or the dissenters might change from issue to issue. Even the full list of vote margins cannot tell these societies apart (Figure~\ref{fig:order}).
+
+We therefore keep agent identities when aggregating individual responses. Let $s_{ip}$ be the sign of agent $i$'s rating minus 50 on issue $p$. An undecided agent has $s_{ip}=0$. Given $\bar s_p=N^{-1}\sum_i s_{ip}$, define
+\begin{align}
+ M&=\frac1P\sum_p\bar s_p^2,\label{eq:alignment}\\
+ G_{pq}&=\frac1N\sum_i(s_{ip}-\bar s_p)(s_{iq}-\bar s_q),\nonumber\\
+ B&=\frac{1}{P(P-1)}\sum_{p\ne q}G_{pq}^2 .\label{eq:camps}
+\end{align}
+We compute both order parameters within each population before averaging. Squaring makes them invariant to reversing the labels of either side on any issue.
+
+\emph{Vote alignment} $M$ reaches one at unanimity. It is small both for a disorganized population and for two balanced camps. \emph{Camp structure} $B$ measures how consistently agents divide along the same lines across issues. If a fraction $x$ votes a fixed pattern and the rest vote its opposite, then $M=(2x-1)^2$ and $B=(1-M)^2$. Equal camps have $M=0,B=1$. Independently shuffling each issue preserves $M$ and gives
+\begin{equation}
+ \mathbb E_\pi B=\frac{\sum_{p\ne q}G_{pp}G_{qq}}{P(P-1)(N-1)} .
+ \label{eq:null}
+\end{equation}
+In Figure~\ref{fig:order}, $B$ falls from $0.956$ to $0.038$ in one shuffle, with null mean $0.025$. A large $B$ detects shared divisions. Other correlated patterns can also produce them (Appendix~\ref{app:order}).
+
+\subsection{Agreement without opposing camps}
+
+At the outset, the five populations average $M=0.027$ and $B=0.018$. After one cycle, $M$ rises to $0.912$ for Haiku and $0.181$ for Luna. At their respective endpoints the values are $0.989$ and $0.771$, with $B<0.001$ in each case. Luna's remaining dissent shows little evidence of a common division across issues.
+
+For an operational decision we also ask whether at least $90\%$ of all agents strictly favor the same side on \emph{each} issue. Write $m_p$ for the larger of the two strict vote fractions, retaining undecided agents in the denominator. We call $\min_p m_p\ge q$ consensus at level $q$, with $q=0.9$ unless specified. We track the mean majority share $\bar m=P^{-1}\sum_p m_p$ separately.
+
+Four Haiku populations meet this criterion before a speaker returns. All five meet it from round 65 through 195. None of the Luna populations meets it in 390 rounds, although all five end unanimously on trains and notebooks. The final majority on gardens averages only $65.5\%$ (Figure~\ref{fig:llm-populations}). A single binary decision thus obscures both the extent of agreement and the issues on which agents still disagree.
