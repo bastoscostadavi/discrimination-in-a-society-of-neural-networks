@@ -19,6 +19,9 @@ STEPS = {
     "populations": ["checks.py", "compare.py --check"],
     "initial-trust": ["-m unittest -v test_calibration", "archive.py --check", "forecast.py --check"],
     "initial-trust/luna": ["analyze.py --check", "shift.py --check"],
+    "variance": ["-m unittest -v test_variance", "first.py --check", "analyze.py --check",
+                 "robustness.py --check", "sweep.py --verify-seed 0"],
+    "variance/matched": ["phase.py --check", "extend.py --check"],
     "cross-topic": ["verify.py", "study.py check"],
 }
 
