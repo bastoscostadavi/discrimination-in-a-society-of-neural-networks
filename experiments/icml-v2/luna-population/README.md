@@ -4,7 +4,7 @@ The active exploratory design uses **one society of eight agents**. The earlier 
 
 ## Small experiment
 
-See the [small study plan](small/PLAN.md), [model forecasts](small/forecast.csv) and [runner](small/run.py). The schedule was chosen after comparing the model forecasts for four sizes. This one society is a discriminating example, not an estimate of how often consensus occurs. The initial SD of the model's link values is about 0.059. Luna sees only the assigned record on first contact. Its effective initial distrust might differ from the calibration.
+The [horizon analysis](small/HORIZON.md) assesses whether 105 rounds are enough and provides an optional continuation of the same society to 175. See the [small study plan](small/PLAN.md), [model forecasts](small/forecast.csv) and [runner](small/run.py). The schedule was chosen after comparing the model forecasts for four sizes. This one society is a discriminating example, not an estimate of how often consensus occurs. The initial SD of the model's link values is about 0.059. Luna sees only the assigned record on first contact. Its effective initial distrust might differ from the calibration.
 
 On the authenticated Mac, from the project root, run the following command to start or resume this study. It uses up to eight concurrent sessions. One isolated GPT-6 Luna session processes each incoming message. The first call tests the connection before the remaining calls are scheduled. The output is a checkpoint after every eight accepted replies.
 
