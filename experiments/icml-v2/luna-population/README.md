@@ -1,20 +1,20 @@
 # Luna with a private track record for each new speaker
 
-The active exploratory design uses **one society of eight agents**. The earlier large batch is paused. Its observations and the separate manual pilot do not enter the small society.
+The [eight-agent study](small/results/README.md) is complete. Luna retained every initial vote over 175 rounds and 1,400 messages. The earlier large batch is paused. Its observations and the separate manual pilot do not enter the small society.
 
 ## Small experiment
 
 The [horizon analysis](small/HORIZON.md) assesses whether 105 rounds are enough and provides an optional continuation of the same society to 175. See the [small study plan](small/PLAN.md), [model forecasts](small/forecast.csv) and [runner](small/run.py). The schedule was chosen after comparing the model forecasts for four sizes. This one society is a discriminating example, not an estimate of how often consensus occurs. The initial SD of the model's link values is about 0.059. Luna sees only the assigned record on first contact. Its effective initial distrust might differ from the calibration.
 
-On the authenticated Mac, from the project root, run the following command to start or resume this study. It uses up to eight concurrent sessions. One isolated GPT-6 Luna session processes each incoming message. The first call tests the connection before the remaining calls are scheduled. The output is a checkpoint after every eight accepted replies.
+The following command from the project root runs the full 175 rounds on an authenticated Mac and reuses any saved responses. It uses up to eight concurrent sessions. One isolated GPT-6 Luna session processes each incoming message. The first call tests the connection before the remaining calls are scheduled. The output is a checkpoint after every eight accepted replies.
 
 ```sh
-caffeinate -i python3 -B experiments/icml-v2/luna-population/small/run.py run
+caffeinate -i python3 -B experiments/icml-v2/luna-population/small/longer.py run
 ```
 
-Running the same script with `status` or `verify` replays the local receipts without making calls. Touch `small/.pause` to stop after a complete round. When ready to resume, remove that file and repeat the run command. The large experiment has its own independent pause file. No switch is needed between rounds 35, 70 and 105.
+Running the same script with `verify` replays the local receipts without making calls. The first 105 rounds use `small/.pause` and the continuation uses `small/extension/.pause` to stop after a complete round. When ready to resume, remove that file and repeat the run command. The large experiment has its own independent pause file. No switch is needed between rounds 35, 70 and 105.
 
-The ignored directory `small/live/` contains the local SQLite archive, per-round metrics and current progress. The command validates response format, model command, prompt, thread identity, completion events and hashes before replay. It refuses a different design fingerprint or concurrent writer. A valid reply from a partially collected round is reused. Only completed rounds affect opinions.
+The ignored directories `small/live/` and `small/extension/live/` contain the local SQLite archive, per-round metrics and current progress. The command validates response format, model command, prompt, thread identity, completion events and hashes before replay. It refuses a different design fingerprint or concurrent writer. A valid reply from a partially collected round is reused. Only completed rounds affect opinions.
 
 ## Earlier observations
 

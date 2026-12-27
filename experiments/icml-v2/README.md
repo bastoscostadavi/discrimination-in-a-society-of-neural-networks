@@ -1,6 +1,6 @@
 # What drives consensus in LLM populations?
 
-These experiments accompany the [ICML v2 manuscript](../../submissions/icml-v2/main.pdf). Each directory contains its own methods, inputs, scripts and outputs. The population analyses reuse archived model responses. The new vector trajectories are simulations. The paired speaker experiment and Haiku trust calibration remain open. The Luna first-contact study and the dispersion sweep below followed the manuscript.
+These experiments accompany the [ICML v2 manuscript](../../submissions/icml-v2/main.pdf). Each directory contains its own methods, inputs, scripts and outputs. The Haiku population analyses reuse archived model responses. The new vector trajectories are simulations. The paired speaker experiment and Haiku trust calibration remain open. The Luna first-contact study, dispersion sweep and eight-agent test followed the manuscript.
 
 | Question | Analysis and outputs | Main observation |
 |---|---|---|
@@ -12,6 +12,7 @@ These experiments accompany the [ICML v2 manuscript](../../submissions/icml-v2/m
 | Can we induce a symmetric distribution of trust in strangers? | [Initial trust calibration](initial-trust/) | A six-level approximation gives mean majority 75.0% in the matched model versus 74.3% under continuous uniform distrust. Haiku validation is pending. |
 | Can prompts bring mean initial trust close to zero? | [GPT-6 Luna first encounters](initial-trust/luna/) | In 440 replies, the six-level target failed. Two records gave mean fitted distrust +0.019 on new starting views, with SD 0.059 between levels. A positive opinion shift did not improve prediction. |
 | How much does initial trust variation matter? | [Consensus phase diagram](variance/) | The shared shift at 50% consensus moves from 0.285 under the original uniform prior to 0.304 at the narrow Luna spread. The effect reverses at short horizons. |
+| Would the calibrated record mixture lead to consensus in Luna? | [Eight-agent society](luna-population/small/results/) | Across 175 rounds and 1,400 replies, no agent switched sides. The zero-shift model tracked average agreement within 1.3 percentage points on average but predicted 33 switches. |
 
 The five 40-agent populations with five issues supply the same 39,000 exchanges for the response, history and schedule analyses. Those results are dependent. The one-issue pilot adds 7,800 exchanges and changes the wrapper. The additional simulations quantify variation under the model, without adding independent LLM populations.
 

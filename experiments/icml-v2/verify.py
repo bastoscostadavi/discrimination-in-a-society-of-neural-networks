@@ -22,6 +22,7 @@ STEPS = {
     "variance": ["-m unittest -v test_variance", "first.py --check", "analyze.py --check",
                  "robustness.py --check", "sweep.py --verify-seed 0"],
     "variance/matched": ["phase.py --check", "extend.py --check"],
+    "luna-population/small/results": ["analyze.py --check"],
     "cross-topic": ["verify.py", "study.py check"],
 }
 
