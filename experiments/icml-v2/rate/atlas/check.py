@@ -20,6 +20,11 @@ def check():
     late=data[data['t']==500]
     assert (late['T_mu']<.05).sum()==73 and late['B'][late['T_mu']<.05].min()>.877
     assert (late['T_mu']>.95).sum()==460 and late['M'][late['T_mu']>.95].min()>.953
+    # Figure 1 uses full opinion overlaps, with initial distrust on the x-axis.
+    high=late['mean_cosine']>.4
+    assert high.sum()==475 and late['M'][high].min()>.85
+    np.testing.assert_allclose([late['mean_cosine'].min(),late['mean_cosine'].max()],
+                               [-.01047172,.62275553],atol=1e-8)
     ex=table('examples.csv')
     portraits=np.load(HERE/'portraits.npz')
     for k,(a,m) in {**EXAMPLES,'origin':(0.,0.)}.items():
@@ -49,6 +54,7 @@ def check():
     for name in ('haiku','luna'):
         sub=ex[ex['setting']==name]
         a,m,_=fits()[name,'both']
+        assert min(-late['m']) < -m < max(-late['m']) and min(A) < a < max(A)
         assert (sub['a']==a).all() and (sub['m']==m).all()
         assert sub['unanimous'][sub['t']==500].sum()==len(SEEDS)
         sample=panel(name)

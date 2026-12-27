@@ -9,8 +9,12 @@ from matplotlib.lines import Line2D
 from measure import HERE, EXAMPLES, order, np
 
 ink, rust, green, muted = '#172431', '#b9502a', '#086d6b', '#6a737d'
-cmap = LinearSegmentedColormap.from_list('trust',[rust,'#efa56f','#faf0ce','#81c7bb',green])
-norm = mpl.colors.Normalize(0, 1, clip=True)
+navy, orange = '#172f42', '#fa843e'
+cmap = LinearSegmentedColormap.from_list(
+    'overlap', ['#f5f2e9','#cce8da','#80caba','#30aaa7','#077584','#004c65','#002e49'],N=512)
+# Full-space pairwise cosine can be slightly negative in a finite population.
+# Both figures use the same scale covering all 651 observed cell averages.
+norm = mpl.colors.Normalize(-1/39, .625)
 mpl.rcParams.update({'font.family':'DejaVu Sans','font.size':12,'axes.labelsize':13,
                      'text.color':ink, 'axes.labelcolor':ink,'xtick.color':ink,'ytick.color':ink,
                      'axes.edgecolor':muted,'axes.linewidth':.8,'pdf.fonttype':42,
@@ -29,60 +33,81 @@ def save(fig, name):
 
 
 def project(matrix):
-    # Preserve lengths after projection. Orient each plane deterministically.
+    """Directions on the unit circle in the leading uncentered SVD plane."""
     u = matrix / np.linalg.norm(matrix,axis=1)[:,None]
-    basis = np.linalg.svd(u,full_matrices=False)[2][:2].T
-    xy = u @ basis
-    xy *= np.sign(xy[np.abs(xy).argmax(0),np.arange(2)])
+    xy = u @ np.linalg.svd(u,full_matrices=False)[2][:2].T
+    # Orient the first axis toward the majority. Fix the arbitrary second sign.
     if xy[:,0].sum()<0:
         xy[:,0] *= -1
-    d = np.deg2rad(28)
-    return xy @ np.array([[np.cos(d),np.sin(d)],[-np.sin(d),np.cos(d)]])
+    if xy[np.abs(xy[:,1]).argmax(),1]<0:
+        xy[:,1] *= -1
+    return xy / np.linalg.norm(xy,axis=1)[:,None]
 
 
 def portrait(ax, mat):
-    ax.set(aspect='equal',xlim=(-1.09,1.09),ylim=(-1.09,1.09))
+    ax.set(aspect='equal', xlim=(-1.045,1.045),ylim=(-1.045,1.045))
     ax.axis('off')
-    ax.add_patch(Circle((0,0),1,ec='#b3babe',lw=.9,fc='#f8faf9'))
+    ax.add_patch(Circle((0,0),1,ec='#acb9be',lw=1.0,ls=(0,(1.9,2.1)),fc='#f9fbfc'))
     xy = project(mat)
-    for x,y in xy:
-        ax.annotate('',(x,y),(0,0),arrowprops=dict(arrowstyle='-|>',lw=1.03,
-                    color=ink,alpha=.62,mutation_scale=9,shrinkA=0,shrinkB=0))
-    ax.scatter(0,0,s=13,c=ink)
+    ax.plot(np.stack([np.zeros(len(xy)),xy[:,0]]),
+            np.stack([np.zeros(len(xy)),xy[:,1]]),c=navy,alpha=.49,lw=.77)
+    ax.scatter(*xy.T,s=7,c=navy,lw=0,zorder=3)
+    ax.scatter(0,0,s=15,c=navy,lw=0,zorder=4)
 
 
 def phase():
-    fig=plt.figure(figsize=(11,4.7))
-    ax=fig.add_axes([.06,.15,.411,.818])
-    d=table('map')
-    end=d[d['t']==500]
-    a,m=np.unique(end['a']),np.unique(end['m'])
-    artist=ax.imshow(end['T_mu'].reshape(len(a),len(m)).T,extent=(a[0]-.025,a[-1]+.025,m[0]-.05,m[-1]+.05),
-                     origin='lower',aspect='auto',cmap=cmap,norm=norm,interpolation='none')
-    ax.set(xlabel='Agreeableness  $a$',ylabel='Initial trust  $m$',
-           yticks=[-.8,-.4,0,.4,.8,1.2,1.6,2],xticks=np.arange(0,1.1,.2))
-    cbar=fig.colorbar(artist,cax=fig.add_axes([.489,.15,.014,.818]),ticks=np.linspace(0,1,6))
-    cbar.set_label('Mean signed trust  $T_\\mu$',labelpad=6)
-    for label,(x,y) in EXAMPLES.items():
-        ax.scatter(x,y,s=390,color='white',edgecolor=ink,lw=.8,zorder=4)
-        ax.text(x,y,label,va='center',ha='center',fontsize=13,weight='bold',zorder=5)
-    d=table('examples')
+    """Plot the measured grid with distrust increasing left to right."""
+    from scipy.interpolate import RegularGridInterpolator
+    fig = plt.figure(figsize=(11.2,5.4))
+    serif = dict(fontfamily='DejaVu Serif',math_fontfamily='dejavuserif')
+    ax = fig.add_axes([.068,.136,.402,.696])
+    d = table('map')
+    end = d[d['t']==500]
+    a = np.unique(end['a'])
+    distrust = np.unique(-end['m'])
+    grid = np.full((len(a),len(distrust)), np.nan)
+    grid[np.searchsorted(a,end['a']),np.searchsorted(distrust,-end['m'])] = end['mean_cosine']
+    assert np.isfinite(grid).all() and grid.min()>=norm.vmin and grid.max()<=norm.vmax
+    # Interpolate the scalar, then apply the colormap. Never extrapolate.
+    interp = RegularGridInterpolator((a,distrust),grid,method='linear')
+    x = np.linspace(distrust[0],distrust[-1],1501)
+    y = np.linspace(a[0],a[-1],1251)
+    img = ax.imshow(interp((y[:,None], x[None,:])),
+                    extent=(x[0],x[-1],y[0],y[-1]), origin='lower',aspect='auto',
+                    cmap=cmap,norm=norm,interpolation='none')
+    for edge in ax.spines.values():
+        edge.set(visible=True,edgecolor=ink)
+    ax.set(yticks=np.arange(0,1.01,.2),xticks=np.arange(-2.,1.,.5))
+    ax.set_xlabel(r'Initial distrust  $\bar{\mu}_0=-m$',**serif,fontsize=15,labelpad=4)
+    ax.set_ylabel(r'Agreeableness  $a$',**serif,fontsize=15,labelpad=4)
+    ax.tick_params(labelsize=12.5,length=4,width=.9)
+    cb = fig.colorbar(img,cax=fig.add_axes([.085,.923,.368,.026]),orientation='horizontal',
+                      ticks=[0,.15,.30,.45,.60])
+    cb.ax.set_xticklabels(['0','0.15','0.30','0.45','0.60'])
+    cb.ax.tick_params(labelsize=11.5,pad=2,length=3)
+    cb.ax.set_title(r'Mean opinion overlap  $C_w$',weight='normal',fontsize=13.7,pad=6,**serif)
+    cb.outline.set_edgecolor(ink)
+    for label,(shift,trust) in EXAMPLES.items():
+        ax.text(-trust,shift,label,va='center',ha='center',color=navy if label=='I' else 'white',
+                fontsize=22,**serif)
+    examples=table('examples')
     for name,mark in [('haiku','D'),('luna','o')]:
-        r=d[d['setting']==name][0]
-        ax.scatter(r['a'],r['m'],marker=mark,s=88,c=ink,edgecolor='white',lw=1.6)
-        ax.annotate(name.title(),(r['a'],r['m']),(-11,0),textcoords='offset points',
-                    ha='right',va='center',weight='bold',fontsize=14,color='white')
-    ax.scatter(0,0,c='white',s=88,marker='+',lw=1.7,clip_on=False)
-    ax.annotate('Symmetric prior',(0,0),(.03,.74),color='white',weight='bold',
-                arrowprops=dict(arrowstyle='-',color='white',lw=1.3,shrinkB=6))
+        row=examples[examples['setting']==name][0]
+        pos=(-row['m'],row['a'])
+        ax.scatter(*pos,marker=mark,s=75,c=orange,edgecolor=navy,lw=.8,zorder=3)
+        ax.annotate(name.title(),pos,(10,0),textcoords='offset points',
+                    ha='left',va='center',weight='bold',fontsize=14.5,color='white',**serif)
     p=np.load(HERE/'portraits.npz')
-    for row,(key,title) in enumerate([('I','Polarization'),('II','Consensus')]):
-        y=.515-row*.50
-        fig.text(.813,y+.438,key+'.  '+title,ha='center',va='center',fontsize=15,weight='bold')
-        for col,kind in enumerate(['opinion','trust']):
-            x=.713+col*.199
-            portrait(fig.add_axes([x-.09,y+.041,.18,.358]),p[key+'_'+kind])
-            fig.text(x,y+.014,('Opinions','Trust')[col],ha='center',va='center',fontsize=13)
+    size=.418
+    width=size*fig.get_figheight()/fig.get_figwidth()
+    for row,(kind,y) in enumerate([('opinion',.676),('trust',.224)]):
+        fig.text(.523,y,kind.title(),ha='center',va='center',fontsize=15,rotation=90,color=navy)
+        for col,(key,title) in enumerate([('I','Polarization'),('II','Consensus')]):
+            x=.664+col*.238
+            if row==0:
+                fig.text(x,.938,key+'. '+title,ha='center',va='center',fontsize=15,
+                         weight='bold',color=navy)
+            portrait(fig.add_axes([x-width/2,y-size/2,width,size]),p[key+'_'+kind])
     save(fig,'phase_vectors')
 
 
@@ -112,14 +137,14 @@ def structure():
     ax=fig.add_axes([.641,.17,.345,.706])
     ax.set(xlim=(-.045,1.045),ylim=(-.045,1.05),xticks=np.arange(0,1.1,.25),
            yticks=np.arange(0,1.1,.25),xlabel='Vote alignment  $M$',ylabel='Camp structure  $B$')
-    ax.scatter(d['M'],d['B'],c=d['T_mu'],s=15,cmap=cmap,norm=norm,lw=0,alpha=.8)
+    ax.scatter(d['M'],d['B'],c=d['mean_cosine'],s=15,cmap=cmap,norm=norm,lw=.25,edgecolors='#a4babb')
     ax.set_title('Collective order',fontsize=14,pad=7)
     data=table('dynamics')
     for name,x,y in [('haiku',.88,.37),('luna',.59,.123)]:
         sub=data[(data['rule']=='observed')&(data['model']==name)]
         end=sub[sub['round']==sub['round'].max()]
         point=(end['M'].mean(),end['B'].mean())
-        ax.scatter(*point,marker='o' if name=='luna' else 'D',color=ink,edgecolors='white',s=67,zorder=3)
+        ax.scatter(*point,marker='o' if name=='luna' else 'D',color=orange,edgecolors=navy,lw=.9,s=67,zorder=3)
         ax.annotate(name.title(),point,(x,y),ha='center',va='center',weight='bold',
                     arrowprops=dict(arrowstyle='-',shrinkB=7,color=ink))
     for s,text,y in [(votes,'Two camps',.93),(shuffle(votes),'Shuffled',.19)]:

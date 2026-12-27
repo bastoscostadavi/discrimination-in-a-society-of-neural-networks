@@ -3,9 +3,9 @@
 
 What happens when agents can act on what they have learned about one another? We set $a_w=a_\mu=a$ and vary $a$ and $m$ independently. Each of 40 agents discusses five random unit directions in 30 dimensions. At each step we choose a listener, a different speaker and an issue uniformly at random. Only the listener updates. Time $t$ counts exchanges per ordered pair on average.
 
-\paragraph{Measuring order in the trust network.}
-The model exposes a quantity unavailable in the LLM discussions. Each directed link has a signed reliability
-$\eta_{J|I}=1-2\Phi(h_{\mu,J|I})$ in $[-1,1]$. With $\rho_{IJ}$ the cosine between the two opinion vectors, define
+\paragraph{Opinion and trust order parameters.}
+Each directed link has a signed reliability
+$\eta_{J|I}=1-2\Phi(h_{\mu,J|I})$ in $[-1,1]$. For opinion vectors with pairwise cosine $\rho_{IJ}$, we define mean opinion overlap $C_w=\langle\rho_{IJ}\rangle$ and two measures of trust,
 \begin{equation}
  T_\mu=\langle\eta_{J|I}\rangle,\qquad
  R_{w,\mu}=\langle\rho_{IJ}\eta_{J|I}\rangle,
@@ -22,9 +22,9 @@ In the ideal case, each agent votes a common pattern or its opposite. Write $c_i
 This connects latent trust to an observable vote statistic under explicit assumptions. Across the grid the median absolute deviation of cell means from Eq.~\eqref{eq:bridge} falls from $0.113$ at $t=10$ to $0.0055$ at $t=500$. It can still reach $0.234$ (Appendix~\ref{app:order}).
 
 \paragraph{Reading the map.}
-Figure~\ref{fig:phase} shows $T_\mu$ at $t=500$ for 651 settings, each averaging the same 12 seeds. At the symmetric origin $T_\mu=0.018$ and $R_{w,\mu}=0.577$. Votes show strong polarization, with $M=0.043$ and $B=0.919$. In region I, trust points in opposite directions for agents on opposite sides. In region II, trust and opinions align across agents. At the illustrated setting $(0.4,0.6)$ all 12 populations are unanimous and average $T_\mu=0.993$.
+Figure~\ref{fig:phase} shows $C_w$ at $t=500$ for 651 settings, each averaging the same 12 seeds. At the symmetric origin, $C_w=0.011$ and $T_\mu=0.018$. Despite these small averages, $R_{w,\mu}=0.577$ and the votes show strong polarization ($M=0.043$, $B=0.919$). The opposing camps in I illustrate this cancellation. At II, $(a,m)=(0.4,0.6)$, all 12 populations are unanimous. Even here $C_w=0.550$ because agents can agree on all five issues while differing in other directions.
 
-We use the term phase to describe these finite-population regimes. Intermediate colors can arise from unequal camp sizes or from averaging different outcomes. We check the vote structure behind the colors (Figure~\ref{fig:order}). All 73 settings with $T_\mu<0.05$ have $B>0.877$. All 460 with $T_\mu>0.95$ have $M>0.953$. These comparisons use cell means.
+We use the term phase for these finite-population regimes. Intermediate colors can reflect unequal camps or variation across populations. Figure~\ref{fig:order} checks the votes behind the map. Across all 475 cells with $C_w>0.4$, mean $M$ exceeds $0.85$.
 
 \paragraph{How the two factors interact.}
 After inspecting an initial sweep we ran 100 fresh matched simulations at each of four points. Starting at $(0,0)$, no population reaches the $90\%$ criterion at $t=500$. Raising $m$ alone to $0.2$ gives three such populations and raising $a$ alone to $0.2$ gives six. Raising both gives 79, an excess of 70 percentage points over the sum of the separate increases (paired bootstrap 95\% interval, 60--79).
