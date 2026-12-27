@@ -1,5 +1,6 @@
 """Cross-check the PDF, the two new figures and selected quantitative claims."""
 import csv
+from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
 import re
@@ -20,6 +21,12 @@ def row(path, **keys):
 
 
 def check_build():
+    draft = (HERE / "main.tex").read_text()
+    original = (HERE.parent / "icml" / "main.tex").read_text()
+    for tag in (r"\icmltitle{",r"\icmltitlerunning{"):
+        assert next(line for line in original.splitlines() if line.startswith(tag)) in draft
+    opening = original.split(r"\begin{abstract}")[1].split("The shift slightly")[0]
+    assert draft.split(r"\begin{abstract}")[1].startswith(opening)
     log = (HERE / "main.log").read_text()
     for error in ("Overfull", "undefined", "multiply defined", "Rerun to get", "Missing character"):
         assert error not in log, error
@@ -104,6 +111,21 @@ def check_tables():
         table_values(pair("test","rmse",3,layout="pooled",sample="all")
                      +pair("rollouts","trajectory_mae_pp",2,layout="pooled")
                      +pair("aggregate","test_mae_pp",2))
+    def percent(v):
+        rounded = (100*Decimal(v)).quantize(Decimal(".1"), rounding=ROUND_HALF_UP)
+        return str(rounded) + r"\%"
+
+    for llm in ("haiku", "luna"):
+        est = row("rate/fit.csv", model=llm, rule="both")
+        stats = [row("rate/rollouts.csv", model=llm, layout="pooled", rule=k)
+                 for k in ("both", "observed")]
+        table_values([f"{float(est[k]):.2f}" for k in ("a","mean_trust","rate")]
+                     + [percent(r["last"]) for r in stats])
+        assert all(float(r["consensus_last"]) == (llm=="haiku") for r in stats)
+    issues = rows("rate/issues.csv", model="luna", layout="pooled", round=390)
+    assert len(issues) == 5
+    for r in issues:
+        assert r["issue"].title()+"&"+percent(r["predicted"])+"&"+percent(r["observed"])+r"\\" in compact
     for name in ("placement","overview","profile"):
         assert (HERE/"figures"/(name+".pdf")).read_bytes()==(EXP/"rate"/(name+".pdf")).read_bytes()
     for m,a,expected in [(0.,0.,0),(.2,0.,3),(0.,.2,6),(.2,.2,79)]:

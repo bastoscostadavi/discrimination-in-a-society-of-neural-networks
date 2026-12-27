@@ -20,10 +20,10 @@
 \newcommand{\Tmu}{T_{\mu}}
 \newcommand{\fb}{f_{b}}
 
-\icmltitlerunning{Can Agreeableness Explain Consensus in LLM Populations?}
+\icmltitlerunning{From LLM Agreeableness to Multi-Agent Consensus}
 \begin{document}
 \twocolumn[
-\icmltitle{Can Agreeableness Explain Consensus in LLM Populations?}
+\icmltitle{From LLM Agreeableness to Multi-Agent Consensus}
 \begin{icmlauthorlist}
 \icmlauthor{Anonymous Authors}{anon}
 \end{icmlauthorlist}
@@ -35,7 +35,16 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-In a Bayesian model of social learning, agents with symmetric beliefs about strangers polarize into opposing camps. In contrast, four of five Claude Haiku populations reached consensus on five issues before any speaker returned. GPT-6 Luna populations converged more slowly and retained dissent. We use the contrast to investigate two routes to agreement. Listeners can trust strangers from the outset, or perceive arguments as closer to their views than they are. Across 100 matched model populations, modest increases in each factor alone give consensus in three and six populations, respectively. Together they give at least 90\% agreement on every issue in 79 populations, with unanimity in 25. We fit both factors to individual opinion updates, allowing the response rate to vary by language model. Both fits favor positive initial trust and a positive agreement shift. Initial trust explains most of the improvement in predicting held-out responses. Fitting the collective trajectories directly leaves the shift poorly constrained for Haiku and favors a negative shift for Luna. These results show why consensus alone provides limited evidence about how agents learn whom to trust.
+Even when AI agents are individually aligned, new capabilities and safety risks can emerge in multi-agent systems from their interactions.
+One such risk is the loss of dissent in teams that rely on independent judgments.
+Can we predict from individual responses whether a population of large language model (LLM) agents will reach consensus?
+In our experiments, populations exposed to the same arguments sometimes reach consensus on opposite sides of an issue.
+We study this behavior in a Bayesian model of opinion and trust that yields polarization under symmetric initial conditions.
+We introduce \emph{agreeableness}, a shift in perceived agreement that lets a speaker earn trust despite disagreement.
+We estimate agreeableness, initial trust and an update rate from individual opinion changes in three populations per LLM.
+With these parameters fixed, the model correctly predicts consensus in both held-out Claude Haiku populations and persistent dissent in both held-out GPT-6 Luna populations.
+The model underestimates how quickly Haiku converges and how far Luna moves toward agreement.
+Initial trust accounts for most of the improvement in forecasting Haiku's convergence. In the Bayesian model, initial trust and agreeableness reinforce each other near the transition to consensus.
 \end{abstract}
 \input{sections/introduction}
 \input{sections/populations}

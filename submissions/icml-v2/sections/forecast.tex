@@ -1,71 +1,81 @@
-\section{What can individual responses predict?}
+\section{From individual updates to collective behavior}
 \label{sec:forecast}
 
-Do LLM populations converge because listeners learn to trust speakers they initially oppose? We first evaluate individual opinion changes. We then let the models generate entire discussions from the same starting states and schedules as Haiku. All comparisons are retrospective. We start with isolated exchanges, then fit population responses directly.
+Can a model fitted to a listener's next response predict the fate of dissent in an entire population? We estimate the parameters separately for Haiku and Luna. We then keep them fixed and let the Bayesian agents generate every message in two other populations per LLM.
 
-\subsection{From an opinion report to a predicted update}
+\subsection{Fitting the microscopic update}
 
-In 36 isolated Haiku exchanges without group labels, 12 listeners encounter a stranger and 24 receive a short speaker history. The five issues and arguments match those in the population study. In 13 of 16 probes with assigned trust ratings below 50, the listener moves toward the speaker. Positive distrust in Eq.~\eqref{eq:w-modulation} would preclude that direction at any shift. We therefore infer trust from behavior. We made this choice after examining the responses.
+\paragraph{Two parameters and an update rate.}
+Let $m=-\mathbb E[\mu(0)]$ denote mean initial trust. We draw each directed distrust from $\mathrm{Unif}[-1-m,1-m]$. Positive $m$ shifts the population toward trusting strangers. We use a common agreeableness shift $a_w=a_\mu=a$ and multiply both mean updates in Eqs.~\eqref{eq:update-ideo}--\eqref{eq:update-aff} by $\lambda$. This gain lets the size of an opinion or trust update vary across LLMs. The uncertainties $C,V$ still update once per message. At $\lambda=1$ we recover the original update rate.
 
-Let $u$ be the listener's support for the speaker's position in points, and $z=\Phi^{-1}(u/100)$ after clipping probabilities to $[0.005,0.995]$. A scalar approximation predicts the revised support and updates latent distrust by
-\begin{align}
- \widehat u'&=100\,\Phi(z+\alpha_w\Fw(z+a_w,k)),\label{eq:observation}\\
- k'&=k+\alpha_\mu\Fmu(z+a_\mu,k).\label{eq:latent-trust}
-\end{align}
-The initial value is $k=h_0$ for each ordered pair. We process the supplied history before the focal statement. Constant gains replace the evolving uncertainty factors of the vector model.
+The two factors reinforce each other near the transition in the random-agenda model (Figure~\ref{fig:routes}a). After inspecting the phase diagram, we select four points and run 100 fresh, matched populations at each. At $t=500$, none reach consensus at $(a,m)=(0,0)$. Raising $m$ alone to $0.2$ gives three, and raising $a$ alone to $0.2$ gives six. Raising both gives 79, of which 25 are unanimous.
 
-With $a_w=a_\mu=a$, least squares gives $\hat a=0.792$, $\alpha_w=1.08$, $h_0=-1.25$ and $\alpha_\mu=8$, the upper bound. The inferred starting reliability $\Phi(-h_0)$ is $89.4\%$. Only $a_w$ enters the prediction for a stranger. Equating $a_\mu$ to $a_w$ is a modeling assumption. With separate shifts the estimates are $1.057$ for opinions and $0.774$ for trust, with little change in training error (Appendix~\ref{app:responses}).
+\paragraph{Inferring trust from opinion changes.}
+For each exchange, let $u$ be the listener's support for the speaker's side on a 0--100 scale. We set $\hw=z=\Phi^{-1}(u/100)$ after clipping probabilities to $[0.005,0.995]$. We use the actual pre-message opinion and argument, while the model tracks the trust it assigns to the speaker and the uncertainties in both beliefs. We average the predicted next rating over initial trust draws. We use only opinion ratings to estimate the parameters, excluding reported trust.
+
+For each LLM we minimize squared prediction error on the first 78 rounds of three populations, or 9,360 responses. This gives two encounters per directed pair. We reserve the remaining two populations for evaluation. The split is retrospective, since earlier analyses examined all five populations (Appendix~\ref{app:placement}).
 
 \begin{table}[t]
 \centering\small
-\caption{\textbf{Predicting Haiku's next opinion.} Root mean squared error in points. The first 7,800 encounters involve strangers. The remaining 31,200 involve returning speakers. A frozen fit switches off trust learning without changing any other estimate. The last row refits with trust fixed throughout.}
-\label{tab:prediction}
-\begin{tabular}{@{}lrrr@{}}
+\caption{\textbf{From fitted responses to predicted majorities.} We estimate $(a,m,\lambda)$ from individual responses. The last two columns show the predicted and observed mean majority shares in the two held-out populations at the final round, 195 for Haiku and 390 for Luna.}
+\label{tab:microforecast}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Rule & First & Repeat & All\\
+LLM & $a$ & $m$ & $\lambda$ & Predicted & Observed\\
 \midrule
-Keep current rating &12.26&3.65&6.38\\
-Move a fixed fraction &6.69&5.13&5.48\\
-Zero shift, refitted &6.80&4.58&5.10\\
-Shared shift &5.91&4.14&4.55\\
-Shared shift, frozen &5.91&3.74&4.26\\
-Opinion shift, fixed trust refit &6.22&3.67&4.30\\
+Haiku &0.84&1.37&2.94&100.0\%&100.0\%\\
+Luna &0.67&1.87&0.42&70.1\%&88.8\%\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Do previous encounters improve predictions?}
+Both fits give positive initial trust and a positive shift (Table~\ref{tab:microforecast}). On the held-out responses, allowing $a$ to vary lowers the root mean squared error relative to refitting with $a=0$ from $3.97$ to $3.90$ points for Haiku and from $1.453$ to $1.448$ for Luna. The estimated shift depends on the response rate. Fixing $\lambda=1$ changes Haiku's estimated shift from $0.84$ to $-0.22$.
 
-For each of 39,000 exchanges we supply the actual prior opinion and speaker position. Each model updates its own latent trust through the observed history. A shared shift improves on the refitted zero-shift model in all five populations (Table~\ref{tab:prediction}). Freezing the shared fit's trust at $h_0$ leaves first encounters unchanged and reduces repeat-encounter error in all five populations. Freezing each of the other four adaptive fits also lowers its pooled error on returns (Appendix~\ref{app:responses}). By then most agents already agree, and simply keeping the current rating performs well.
-
-\paragraph{Where the evidence is thin.}
-Among 1,984 messages received by an initially opposing listener, 1,877 come from strangers. In 1,875 of these the listener moves toward the speaker. In the remaining two it stays put. Of the 107 opposing messages from returning speakers, 80 occur in a single population. Even on these 107 exchanges, freezing trust reduces error from 10.53 to 8.95 points. The exchanges share agents and histories. Only five populations contribute to the comparison.
-
-\paragraph{Does it matter which speaker returns?}
-We isolate 6,269 second encounters that concern a different issue from the first. We permute first-encounter histories within the same population, current issue, message side and exact current support. The square root of expected squared error is 4.510, compared with 4.509 using the actual history and 3.782 with frozen trust. Just 63 of these messages encounter opposition. The history comparison tests the fitted rule's use of speaker information. It cannot tell us what the listener would have done had a different speaker delivered the same statement (Appendix~\ref{app:history}).
-
-\subsection{From individual forecasts to entire discussions}
+\subsection{Predicting whole discussions}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/overview}
-\caption{\textbf{Two routes to consensus.} (a) Color shows consensus frequency at $t=500$ in 20 Bayesian populations per cell. The line interpolates 50\%. Labels give results on 100 fresh seeds at four selected points. (b,c) We fit the mean majority curves on three populations per LLM and forecast two held-out populations. Each restriction refits the response gain. The two-factor fit gives a positive shift for Haiku and a negative one for Luna.}
+\caption{\textbf{Predicting collective agreement from individual responses.} (a) Color shows the frequency of consensus at $t=500$ across 20 Bayesian populations per cell. The line marks 50\%. Labels give results on 100 fresh seeds per point. (b,c) Observed and predicted mean majority shares for two held-out populations per LLM. Each model fits individual ratings only. The two restricted models fix $a=0$ or $m=0$ and reestimate the other parameters. Shown are averages over 256 draws of initial trust per schedule.}
 \label{fig:routes}
 \end{figure*}
 
-We now withhold all intermediate Haiku responses. The models see only starting ratings, who speaks to whom and on which issue. Each generates both the votes and the subsequent messages. This is a harder test than supplying the actual message at every step.
+Each simulation starts from the held-out population's initial ratings and schedule of speakers, listeners and issues. We use orthogonal issue vectors so that a message changes only the opinion on the issue discussed. Agents choose sides from their own current ratings and update simultaneously. From the first round onward, the simulation receives no further LLM responses. We draw 256 initial trust matrices per schedule. These draws quantify variation under the model. Only two held-out populations per LLM contribute independent observations.
 
-\paragraph{Scalar forecasts.}
-After the first cycle, the shared shift predicts a mean majority of $89.3\%$, compared with $89.7\%$ at zero shift, $91.0\%$ for the fixed-fraction rule and $97.1\%$ in Haiku. At round 195 the shared fit predicts consensus in four of five populations. The refitted zero-shift and fixed-fraction rules predict all five. The shared fit predicts 20 of 25 winning sides. Always predicting the positive side would score 23 of 25.
+\paragraph{Consensus and its timing.}
+At the final round, all 512 simulations on the two Haiku schedules meet the 90\% criterion on every issue. None of the 512 Luna simulations do. The outcome matches both held-out populations of each LLM. Yet the model misses how quickly agreement develops (Figure~\ref{fig:routes}b,c). After 39 rounds both Haiku populations already meet the criterion, compared with only $5.5\%$ of simulations. The predicted mean majority is $86.8\%$, compared with $97.5\%$ observed. For Luna, a gap of nearly 19 percentage points persists at round 390.
 
-\paragraph{Vector forecasts.}
-The symmetric vector simulations in Section~\ref{sec:vector} draw new initial opinions and sample encounters with replacement. For a closer comparison we initialize each issue from its observed rating, using the same probit map as above, and update all receivers simultaneously. Orthogonal issue vectors ensure that a message changes only the current opinion, as in the LLM protocol. We retain evolving covariances and compare two initializations of directed trust (Appendix~\ref{app:matched}).
+\paragraph{Where does dissent survive?}
+The model predicts the smallest final majority on train travel, yet both held-out Luna populations are unanimous on that issue (Table~\ref{tab:luna-issues}). Conversely, gardens elicit the most dissent in Luna. A single response rule across issues misses this distinction. The model receives each argument's side but has no representation of its content.
 
-With symmetric initial trust and both shifts at $\hat a$, none of 1,000 five-issue simulations reaches consensus by round 195 (Figure~\ref{fig:matched}). With every speaker starting at the fitted $h_0$, four of five reach it. Keeping this initialization and allowing trust to evolve, we set both shifts to zero. All five populations then reach consensus. Mean absolute error in $\bar m$ over the five trajectories and all 195 rounds falls from 10.63 to 5.40 percentage points. The fitted and zero shifts predict 17 and 18 of the 25 winning sides, respectively.
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Dissent across issues in Luna.} Final majority shares at round 390, averaged over the same two held-out schedules.}
+\label{tab:luna-issues}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Issue & Predicted & Observed\\
+\midrule
+Gardens &76.9\%&66.3\%\\
+Trains &58.0\%&100.0\%\\
+Notebooks &84.4\%&100.0\%\\
+Museums &69.0\%&98.8\%\\
+Meetings &62.3\%&78.8\%\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\paragraph{Locating the LLM populations.}
-In the full model we translate the uniform prior so that initial trust $m=-\mathbb E[\mu(0)]$ can vary. The two factors reinforce each other near the transition (Figure~\ref{fig:routes}a). In 100 fresh simulations, raising $m$ from zero to $0.2$ alone gives consensus in three populations. Raising $a$ to $0.2$ alone gives six. Raising both gives 79, of which 25 are unanimous. Where do the LLMs lie in this plane?
+\paragraph{How much does each factor contribute?}
+We compare mean majority shares in every round, averaging the absolute error over rounds and held-out populations. With $m=0$, the errors are $41.91$ percentage points for Haiku and $27.36$ for Luna. Allowing initial trust while fixing $a=0$ gives $3.69$ and $24.10$ points. Estimating both gives $3.48$ and $21.26$ points. Initial trust accounts for most of the improvement in Haiku. Both factors together still leave much of Luna's convergence unexplained. Allowing a shift reduces Luna's error on both schedules. For Haiku it reduces the error on one schedule and increases it on the other.
 
-We fit the first 78 rounds of three populations per LLM. A gain $\lambda$ scales both mean updates. The fitted $(a,m,\lambda)$ are $(0.84,1.37,2.94)$ for Haiku and $(0.67,1.87,0.42)$ for Luna. On two held-out populations each, adding $a$ to a refitted trust-only model reduces rating error from $3.97$ to $3.90$ and from $1.453$ to $1.448$ points, respectively. Both estimates of $a$ are positive, but fixing $\lambda=1$ reverses the sign for Haiku.
+\subsection{Does the listener learn whom to trust?}
+\label{sec:scalar-probes}
 
-The limited gains in rating accuracy do not carry over uniformly to the collective predictions. The Luna fit predicts only $70.1\%$ mean agreement at round 390, versus $88.8\%$ observed. Fitting the majority curves directly favors a negative shift for Luna (Figure~\ref{fig:routes}c). For Haiku, a refit using initial trust alone predicts the held-out curves within $1.52$ percentage points on average, compared with $1.76$ using both factors (Appendix~\ref{app:placement}).
+A positive shared shift can improve predictions through the opinion update alone. To test the contribution of learned trust, we also fit a scalar rule on 36 isolated Haiku exchanges, 12 with a stranger and 24 with a short speaker history. Constant gains replace the evolving uncertainty factors,
+\begin{align}
+ \widehat u'&=100\,\Phi(z+\alpha_w\Fw(z+a_w,k)),\label{eq:observation}\\
+ k'&=k+\alpha_\mu\Fmu(z+a_\mu,k).\label{eq:latent-trust}
+\end{align}
+With equal shifts we estimate $\hat a=0.792$, $\alpha_w=1.08$, initial distrust field $k=h_0=-1.25$ and $\alpha_\mu=8$, the upper bound. This is the reference shift used in Section~\ref{sec:vector}.
+
+We apply the rule to all five Haiku populations. Holding trust fixed at $h_0$ leaves first encounters unchanged and reduces rating error on repeat encounters from $4.14$ to $3.74$ points (Table~\ref{tab:prediction}). Only 107 of 1,984 opposing messages come from returning speakers, and 80 of those occur in one population. Permuting speaker histories among comparable second encounters on new issues barely changes the error (Appendix~\ref{app:history}). The archive provides little evidence that learning about a particular speaker accounts for convergence.

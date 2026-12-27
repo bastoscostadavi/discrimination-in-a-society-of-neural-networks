@@ -1,12 +1,10 @@
-# Can Agreeableness Explain Consensus in LLM Populations?
+# From LLM Agreeableness to Multi-Agent Consensus
 
 [Read the manuscript](main.pdf) · [LaTeX entry point](main.tex) · [Experiments and data](../../experiments/icml-v2/) · [Earlier ICML version](../icml/)
 
-The eight-page main text asks when an opinion changes because the speaker is already trusted and when a listener has learned to trust that particular speaker. The first cycle of a round-robin schedule distinguishes these explanations because no listener has heard the same speaker twice. Four of five Haiku populations met the consensus threshold during that cycle. A separate pilot with one issue reached unanimity within 13 rounds in all five populations.
+We estimate initial trust, agreeableness and an update rate from individual opinion changes in the first 78 rounds of three populations per LLM. We freeze the parameters and forecast two other populations per LLM from their initial ratings and schedules alone. The model predicts Haiku's consensus and Luna's persistent dissent, but underestimates Haiku's early convergence and Luna's eventual agreement.
 
-The revision separates the two agreement shifts in the equations, proves which shift determines limiting votes in the reduction and tests both shifts in the full vector dynamics. It distinguishes the speed of consensus from the identity of the winning side. It also adds controls that freeze or permute trust, compares autonomous forecasts using the observed starting states and schedules, and moves the group-label results to Appendix I.
-
-The population fits use the unprompted Haiku and Luna archives. Figure 5 shows how initial trust and perceived agreement reinforce each other in a separate 100-seed simulation and compares forecasts for the two LLMs. Appendix J checks whether the same parameters explain both individual ratings and population trajectories.
+Figure 5 compares these autonomous forecasts with the held-out discussions. Its theory panel shows the joint effect of trust and agreeableness on 100 fresh seeds. Appendix J reports the individual fits and tests how results change when the objective is the population trajectory itself.
 
 ## Evidence and scope
 

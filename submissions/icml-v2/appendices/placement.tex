@@ -2,14 +2,31 @@
 \label{app:placement}
 
 \paragraph{A reference fit from isolated exchanges.}
-We first illustrate the effect of the prior in the matched Haiku schedules of Appendix~\ref{app:matched}. The one-issue pilot involves only first encounters. With the same initial reliability of $89.4\%$ for every speaker, the vector model reaches consensus in all five pilot populations with or without the shift. Both versions predict three of the five winning sides. We next allow the initial trust, shift and rate to vary jointly and estimate them from population responses.
+We first illustrate the effect of the prior in the matched Haiku schedules of Appendix~\ref{app:matched}. The one-issue pilot involves only first encounters. With the same initial reliability of $89.4\%$ for every speaker, the vector model reaches consensus in all five pilot populations with or without the shift. Both versions predict three of the five winning sides. Table~\ref{tab:prediction} evaluates the scalar rules fitted to the same 36 probes.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.91\linewidth]{figures/matched}
 \caption{\textbf{The speed of consensus depends on how agents treat strangers.}
-Observed Haiku trajectories and autonomous vector simulations use identical starting ratings and schedules within each panel. The fitted prior sets the initial reliability of every speaker to $89.4\%$. The symmetric curves average 1,000 draws per schedule in (a) and 200 in (b). Panels differ in wrapper and topic assignment. Each contains five populations.}
+Observed Haiku trajectories and autonomous vector simulations use identical starting ratings and schedules within each panel. The fit to 36 isolated probes sets the initial reliability of every speaker to $89.4\%$. The symmetric curves average 1,000 draws per schedule in (a) and 200 in (b). Panels differ in wrapper and topic assignment. Each contains five populations.}
 \label{fig:matched}
 \end{figure}
+\begin{table}[H]
+\centering\small
+\caption{\textbf{Predicting Haiku's next opinion from isolated probes.} Root mean squared error in points. The first 7,800 encounters involve strangers. The remaining 31,200 involve returning speakers. A frozen fit switches off trust learning without changing any other estimate. The last row refits with trust fixed throughout.}
+\label{tab:prediction}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & First & Repeat & All\\
+\midrule
+Keep current rating &12.26&3.65&6.38\\
+Move a fixed fraction &6.69&5.13&5.48\\
+Zero shift, refitted &6.80&4.58&5.10\\
+Shared shift &5.91&4.14&4.55\\
+Shared shift, frozen &5.91&3.74&4.26\\
+Opinion shift, fixed trust refit &6.22&3.67&4.30\\
+\bottomrule
+\end{tabular}
+\end{table}
 \clearpage
 \paragraph{Two routes to consensus.}
 We draw initial raw distrust on each directed link as $\mu(0)=U-m$, with $U\sim\mathrm{Unif}[-1,1]$. Positive $m$ indicates mean initial trust. It is a location parameter in field units, so it can exceed one. We vary $a_w=a_\mu=a$ while holding the width of this distribution fixed. On the random agendas of Section~\ref{sec:vector}, we simulate 20 common seeds per cell. At 500 exchanges per directed pair on average, the symmetric baseline $(a,m)=(0,0)$ gives two exactly opposite vote patterns in all 20 populations and consensus in none. Moving to either $(0.5,0)$ or $(0,0.5)$ gives consensus in all 20. At time 10 those counts are 14 and 19. After inspecting this sweep we tested $m,a\in\{0,0.2\}$ on 100 new matched seeds. At $t=500$ the joint effect exceeds the sum of the individual effects by 70 percentage points (95\% paired bootstrap interval 60--79, 10,000 resamples). Of the 79 joint-condition populations reaching 90\% on every issue, 25 are unanimous and 54 retain a small camp opposed on every issue. None reaches unanimity with either change alone.
@@ -30,7 +47,7 @@ We fit the first 78 rounds of layouts 0--2, comprising 9,360 messages per LLM, a
 \centering
 \includegraphics[width=.89\linewidth]{figures/placement}
 \caption{\textbf{The effect of initial trust depends on the response rate and the horizon.}
-The horizontal axes in the top panels show $m=-\mathbb{E}[\mu(0)]$. Red dots mark the rating fits. Colors show the fraction reaching consensus at the last round across 24 independent prior draws per held-out schedule. Lines interpolate 50\%. Bottom panels show mean majority shares on these same two schedules, with autonomous predictions averaged over 256 draws each. Each fit generates every message after initialization.}
+The horizontal axes in the top panels show $m=-\mathbb{E}[\mu(0)]$. Red dots mark the rating fits. Colors show the fraction reaching consensus at the last round across 24 independent prior draws per held-out schedule. Lines interpolate 50\%. Bottom panels compare the forecasts from individual ratings with the direct fits to majority curves described in Appendix~\ref{app:aggregate}. We average 256 simulations per held-out schedule. Each fit generates every message after initialization.}
 \label{fig:placement}
 \end{figure}
 
