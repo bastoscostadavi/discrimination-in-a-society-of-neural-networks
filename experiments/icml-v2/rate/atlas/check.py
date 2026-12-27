@@ -8,6 +8,28 @@ def table(path):
     return np.genfromtxt(HERE/path, delimiter=',', names=True, dtype=None, encoding='utf8')
 
 
+def check_switches(name, sample):
+    """Verify first-contact trials directly against the recorded ratings."""
+    from data import observations
+    before, after, _ = observations(sample)
+    records = table("switching.csv")
+    group = records[records["model"]==name]
+    assert len(group)==10 and set(group["seed"])=={3,4}
+    for row in group:
+        k, lower = row["seed"], row["lower"]
+        u, y = before[k,:39], after[k,:39]
+        keep = (u>=lower)&(u<lower+10)
+        assert keep.sum()==row["n"]
+        assert (y[keep]>50).sum()==row["switched"]
+        assert (y[keep]==50).sum()==row["undecided"]
+        assert 0 <= row["expected"] <= row["n"]
+    near = group[group["lower"]==40]
+    ref = {"haiku":(209,197,195.770833333,711,391,436.708333333),
+           "luna":(320,79,17.604166667,1527,79,17.604166667)}
+    values=[g[key].sum() for g in (near,group) for key in ("n","switched","expected")]
+    np.testing.assert_allclose(values,ref[name],atol=5e-8,rtol=0)
+
+
 def check():
     data = table('map.csv')
     assert len(data)==len(A)*len(M)*len(TIMES)
@@ -58,6 +80,7 @@ def check():
         assert (sub['a']==a).all() and (sub['m']==m).all()
         assert sub['unanimous'][sub['t']==500].sum()==len(SEEDS)
         sample=panel(name)
+        check_switches(name,sample)
         for seed in range(5):
             observed=dyn[(dyn['model']==name)&(dyn['rule']=='observed')&(dyn['seed']==seed)]
             truth=order(np.array(list(empirical(sample,seed))))
@@ -73,7 +96,7 @@ def check():
                 assert (runs['consensus'][runs['round']==runs['round'].max()]==(name=='haiku')).all()
     for fig in ['phase_vectors','vote_structure','forecast_order']:
         assert (HERE/(fig+'.pdf')).read_bytes().startswith(b'%PDF-')
-    print('Verified the phase grid, projections source data, shuffle, individual updates and held-out trajectories.')
+    print('Verified the phase grid, projections source data, shuffle, individual updates, switches and held-out trajectories.')
 
 
 if __name__=='__main__':

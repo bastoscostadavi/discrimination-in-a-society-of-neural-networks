@@ -156,41 +156,65 @@ def structure():
 
 
 def forecast():
-    fig,axes=plt.subplots(2,2,figsize=(10.45,5.1))
-    fig.subplots_adjust(hspace=.42,wspace=.27,top=.86)
-    updates=table('updates')
-    data=table('dynamics')
-    colors=[ink,green,rust]
-    styles=['-','-','--']
-    labels=['Observed','Fitted $a,m,\\lambda$','Refitted with $a=0$']
+    '''Show the joint fit, from individual replies through strict vote changes to M.'''
+    updates, switches, data = (table(name) for name in ('updates','switching','dynamics'))
+    fig,axes = plt.subplots(2,3,figsize=(12.5,5.6),
+                           gridspec_kw={'width_ratios':[1.08,.62,1.42]})
+    fig.subplots_adjust(left=.1,right=.987,bottom=.135,top=.812,wspace=.365,hspace=.35)
+    observed, model = navy, '#00887e'
     for i,name in enumerate(['haiku','luna']):
-        left,right=axes[i]
-        u=updates[(updates['model']==name)&(updates['visit']=='first')]
-        left.set(xlim=(0,100),ylim=(-1,30) if not i else (-.16,5),ylabel='Change (points)',
-                 yticks=[0,10,20,30] if not i else [0,1,2,3,4,5])
-        right.set(xlim=(0,5*(i+1)),ylim=(-.03,1.04),ylabel='Vote alignment  $M$',
-                  yticks=[0,.25,.50,.75,1],xticks=range(0,5*(i+1)+1,1+i))
-        for ax in (left,right):
-            ax.grid(axis='y',color='#d9e1e2',lw=.65)
+        left, middle, right = axes[i]
+        u = updates[(updates['model']==name)&(updates['visit']=='first')]
+        for ax in axes[i]:
+            ax.grid(axis='y',color='#dae3e6',lw=.65)
             ax.set_axisbelow(True)
-        for j,rule in enumerate(['observed','both','trust']):
-            d=data[(data['model']==name)&(data['rule']==rule)&(data['seed']>=3)]
-            paths=d['M'].reshape(2,-1)
-            options=dict(c=colors[j],ls=styles[j],lw=2,zorder=5-j)
-            if j:
-                left.plot(u['support'],u[rule],**options)
-            else:
-                left.scatter(u['support'],u[rule],s=40,color=ink,zorder=5,edgecolors='white',lw=.85)
-            right.plot(np.arange(paths.shape[1])/39,paths.mean(0),**options)
-        left.text(-.285,.5,name.title(),rotation=90,ha='center',va='center',fontsize=15,
-                  transform=left.transAxes,weight='bold')
-    axes[0,0].set_title('Individual response',pad=9)
-    axes[0,1].set_title('Autonomous forecast',pad=9)
+            ax.tick_params(length=3,pad=3)
+        left.axvspan(40,50,facecolor='#e0e7e9',lw=0,zorder=0)
+        left.set(xlim=(0,100),xticks=[0,20,40,60,80,100],ylabel='Change (points)',
+                 ylim=(-1,30) if not i else (-.16,5),yticks=[0,10,20,30] if not i else range(6))
+        left.plot(u['support'],u['both'],c=model,lw=2.5,ls='--')
+        left.scatter(u['support'],u['observed'],s=48,color=observed,zorder=5,
+                     edgecolors='white',lw=.8)
+        left.text(-.31,.5,name.title(),rotation=90,ha='center',va='center',fontsize=16,
+                  transform=left.transAxes,weight='bold',color=navy)
+
+        # Pool trials in the highlighted bin. Preserve the real count of messages
+        # on each schedule and integrate over unobserved trust for each trial.
+        s = switches[(switches['model']==name)&(switches['lower']==40)]
+        rates = np.array([s['switched'].sum(),s['expected'].sum()])/s['n'].sum()
+        middle.set(xlim=(-.64,1.64),ylim=(0,1.1),xticks=[],yticks=[0,.5,1],
+                   yticklabels=['0%','50%','100%'])
+        middle.bar([0,1],rates,color=[observed,model],width=.69)
+        for j,rate in enumerate(rates):
+            middle.text(j,rate+.022,f'{rate:.1%}',ha='center',va='bottom',
+                        fontsize=12.4,color=(observed,model)[j],weight='bold')
+
+        d = data[(data['model']==name)&(data['seed']>=3)]
+        finish = d['round'].max()
+        times = np.arange(finish+1)
+        right.set(xlim=(0,finish),ylim=(-.025,1.065),ylabel='Vote alignment  $M$',
+                  yticks=[0,.25,.50,.75,1],
+                  xticks=[0,39,100,150,195] if i==0 else [0,100,200,300,390])
+        for j,(rule,color) in enumerate([('observed',observed),('both',model)]):
+            paths = np.stack([d['M'][(d['rule']==rule)&(d['seed']==seed)]
+                              for seed in (3,4)])
+            avg = paths.mean(0)
+            right.fill_between(times,paths.min(0),paths.max(0),color=color,lw=0,alpha=.11)
+            right.plot(times,avg,c=color,lw=2.4,ls='--' if j else '-',zorder=3)
+            t = finish if i else 39
+            right.scatter(t,avg[t],s=36,fc=color,ec='white',lw=.7,clip_on=False,zorder=5)
+            offset = [(-6,8),(-6,-21)][j] if i else [(-6,1),(6,-13)][j]
+            right.annotate(f'{avg[t]:.2f}',(t,avg[t]),offset,textcoords='offset points',
+                           ha='right' if i or j==0 else 'left',color=color,weight='bold',fontsize=12)
+    for ax,title in zip(axes[0],['Individual response','Switching sides','Collective forecast']):
+        ax.set_title(title,pad=9,color=navy,fontsize=15)
     axes[1,0].set_xlabel('Prior support for speaker’s side')
-    axes[1,1].set_xlabel('Cycles of 39 rounds')
-    fig.legend([Line2D([],[],color=c,ls=s,lw=2,marker=None if i else 'o')
-                for i,(c,s) in enumerate(zip(colors,styles))],labels,
-               loc='lower center',bbox_to_anchor=(.51,.95),ncol=3,frameon=False)
+    axes[1,1].set_xlabel('Prior support 40–49',labelpad=22)
+    axes[1,2].set_xlabel('Round')
+    fig.legend([Line2D([],[],color=observed,lw=2.4,marker='o'),
+                Line2D([],[],color=model,lw=2.4,ls='--')],
+               ['Observed LLM','Bayesian prediction'],loc='upper center',
+               bbox_to_anchor=(.54,1.015),ncol=2,frameon=False,fontsize=13)
     save(fig,'forecast_order')
 
 
