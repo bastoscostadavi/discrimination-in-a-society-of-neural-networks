@@ -1,6 +1,6 @@
 # Calibrating first-contact trust
 
-**Status.** The historical comparisons and matched simulations are complete. The live Haiku calibration has no verified responses yet. The first call failed before any response was received. No six-record mapping has been validated. Keep this follow-up separate from the results reported in ICML v2.
+**Status.** The historical comparisons and matched simulations are complete. The first live Haiku call failed before any response was received. A separate [GPT-6 Luna experiment](luna/README.md) obtained 440 first encounters. Its six-level calibration failed. A two-record follow-up brought mean fitted distrust close to zero on new starting views (+0.019), with little spread between records (SD 0.059). These results are separate from the ICML v2 manuscript.
 
 ## Prompt
 

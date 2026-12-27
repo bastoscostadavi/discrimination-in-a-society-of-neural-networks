@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+from math import erf
 from pathlib import Path
 from statistics import mean
 
@@ -61,8 +62,12 @@ def centered(e, w, field):
     a, b = (e[k][field] for k in (25, 35))
     average = w*a + (1-w)*b
     spread = (w*(1-w))**0.5*abs(a-b)
+    # 2 Phi(-mu / sqrt(2)) - 1 = erf(-mu / 2). Average after transforming.
+    signed = w*erf(-a/2) + (1-w)*erf(-b/2)
+    delta = w*e[25]["mean_delta"] + (1-w)*e[35]["mean_delta"]
     signs = a>0>b and e[25]["mean_delta"]<0<e[35]["mean_delta"]
     return dict(probability_25=w, mu25=a, mu35=b, mean_mu=average, sd_mu=spread,
+                mean_signed_trust=signed, mean_delta=delta,
                 signs=signs, passes=signs and abs(average)<=1/12)
 
 

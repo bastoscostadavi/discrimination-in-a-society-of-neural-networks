@@ -18,6 +18,7 @@ STEPS = {
     "history": ["-m unittest -v", "history.py --check"],
     "populations": ["checks.py", "compare.py --check"],
     "initial-trust": ["-m unittest -v test_calibration", "archive.py --check", "forecast.py --check"],
+    "initial-trust/luna": ["analyze.py --check", "shift.py --check"],
     "cross-topic": ["verify.py", "study.py check"],
 }
 
@@ -31,8 +32,8 @@ def main():
                 print(f"\n[{module}] {command}", flush=True)
                 subprocess.run([sys.executable, "-B", *command.split()],
                                cwd=ROOT / module, env=env, check=True)
-    print("\nAll offline checks passed. No model responses were collected. "
-          "The initial-trust runner is tested with synthetic replies only.")
+    print("\nAll offline checks passed. The checks replay archived Luna responses "
+          "and test the Haiku calibration runner with synthetic replies. No live calls were made.")
 
 
 if __name__ == "__main__":
